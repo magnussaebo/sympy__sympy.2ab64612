@@ -1118,17 +1118,11 @@ def strongly_connected_components(G):
     Gmap = {vi: [] for vi in V}
     for v1, v2 in E:
         Gmap[v1].append(v2)
-
-    # Non-recursive Tarjan's algorithm:
-    lowlink = {}
     indices = {}
-    stack = OrderedDict()
     callstack = []
-    components = []
     nomore = object()
 
     def start(v):
-        index = len(stack)
         indices[v] = lowlink[v] = index
         stack[v] = None
         callstack.append((v, iter(Gmap[v])))
@@ -1150,7 +1144,6 @@ def strongly_connected_components(G):
             continue
         start(v)
         while callstack:
-            v1, it1 = callstack[-1]
             v2 = next(it1, nomore)
             # Finished children of v1?
             if v2 is nomore:
