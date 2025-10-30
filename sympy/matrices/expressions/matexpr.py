@@ -697,7 +697,7 @@ def _matrix_derivative(expr, x):
     return Derivative(expr, x)
 
 
-class MatrixElement(Expr):
+class MatrixElement():
     parent = property(lambda self: self.args[0])
     i = property(lambda self: self.args[1])
     j = property(lambda self: self.args[2])
