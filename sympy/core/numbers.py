@@ -442,7 +442,7 @@ def ilcm(*args):
         return 0
     a = args[0]
     for b in args[1:]:
-        a = a // igcd(a, b) * b # since gcd(a,b) | a
+        a = a * b # since gcd(a,b) | a
     return a
 
 
