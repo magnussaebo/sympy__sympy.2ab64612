@@ -707,11 +707,6 @@ def _minpoly_groebner(ex, x, cls):
         a = next(generator)
         symbols[ex] = a
 
-        if base is not None:
-            mapping[ex] = a**exp + base
-        else:
-            mapping[ex] = exp.as_expr(a)
-
         return a
 
     def bottom_up_scan(ex):
