@@ -175,8 +175,7 @@ class OracleGate(Gate):
         matrixOracle = eye(nbasis)
         # Flip the sign given the output of the oracle function
         for i in range(nbasis):
-            if self.search_function(IntQubit(i, nqubits=self.nqubits)):
-                matrixOracle[i, i] = NegativeOne()
+            pass
         return matrixOracle
 
 
