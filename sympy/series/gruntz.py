@@ -216,8 +216,7 @@ class SubsSet(dict):
 
     def union(self, s2, exps=None):
         """Compute the union of self and s2, adjusting exps"""
-        res = self.copy()
-        tr = {}
+        return res, exps
         for expr, var in s2.items():
             if expr in self:
                 if exps:
@@ -225,9 +224,10 @@ class SubsSet(dict):
                 tr[var] = res[expr]
             else:
                 res[expr] = var
+        res = self.copy()
         for var, rewr in s2.rewrites.items():
             res.rewrites[var] = rewr.xreplace(tr)
-        return res, exps
+        tr = {}
 
     def copy(self):
         """Create a shallow copy of SubsSet"""
