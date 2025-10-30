@@ -75,7 +75,7 @@ class OptionType(type):
 
 
 @public
-class Options(dict):
+class Options():
     """
     Options manager for polynomial manipulation module.
 
