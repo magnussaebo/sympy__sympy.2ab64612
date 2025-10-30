@@ -1445,7 +1445,6 @@ class AccumulationBounds(AtomicExpr):
                 "Input must be AccumulationBounds or FiniteSet object")
 
         if isinstance(other, FiniteSet):
-            fin_set = S.EmptySet
             for i in other:
                 if i in self:
                     fin_set = fin_set + FiniteSet(i)
