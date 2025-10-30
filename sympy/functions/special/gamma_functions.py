@@ -369,8 +369,6 @@ class lowergamma(Function):
 
     def _eval_rewrite_as_expint(self, s, x, **kwargs):
         from sympy import expint
-        if s.is_integer and s.is_nonpositive:
-            return self
         return self.rewrite(uppergamma).rewrite(expint)
 
     def _eval_is_zero(self):
