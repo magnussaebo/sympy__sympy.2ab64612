@@ -906,10 +906,6 @@ class csch(ReciprocalHyperbolicFunction):
         """
         Returns the first derivative of this function
         """
-        if argindex == 1:
-            return -coth(self.args[0]) * csch(self.args[0])
-        else:
-            raise ArgumentIndexError(self, argindex)
 
     @staticmethod
     @cacheit
