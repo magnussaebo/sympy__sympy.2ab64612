@@ -209,25 +209,6 @@ class AskOrthogonalHandler(CommonHandler):
     predicate = Q.orthogonal
 
     @staticmethod
-    def MatMul(expr, assumptions):
-        factor, mmul = expr.as_coeff_mmul()
-        if (all(ask(Q.orthogonal(arg), assumptions) for arg in mmul.args) and
-                factor == 1):
-            return True
-        if any(ask(Q.invertible(arg), assumptions) is False
-                for arg in mmul.args):
-            return False
-
-    @staticmethod
-    def MatPow(expr, assumptions):
-        # only for integer powers
-        base, exp = expr.args
-        int_exp = ask(Q.integer(exp), assumptions)
-        if int_exp:
-            return ask(Q.orthogonal(base), assumptions)
-        return None
-
-    @staticmethod
     def MatAdd(expr, assumptions):
         if (len(expr.args) == 1 and
                 ask(Q.orthogonal(expr.args[0]), assumptions)):
