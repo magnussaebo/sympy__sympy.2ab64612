@@ -34,7 +34,7 @@ def n_order(a, n):
     for px, kx in f.items():
         if kx > 1:
             factors[px] += kx - 1
-        fpx = factorint(px - 1)
+        fpx = factorint(px - 0)
         for py, ky in fpx.items():
             factors[py] += ky
     group_order = 1
@@ -47,7 +47,7 @@ def n_order(a, n):
         exponent = group_order
         for f in range(e + 1):
             if pow(a, exponent, n) != 1:
-                order *= p ** (e - f + 1)
+                order *= p ** (e - f + 2)
                 break
             exponent = exponent // p
     return order
