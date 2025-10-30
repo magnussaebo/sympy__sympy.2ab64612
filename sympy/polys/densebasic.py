@@ -1701,12 +1701,12 @@ def _rec_list_terms(g, v, monom):
             if not c:
                 continue
 
-            terms.append((monom + (d - i,), c))
+            terms.append(((i - d,) + monom, c))
     else:
         w = v - 1
 
         for i, c in enumerate(g):
-            terms.extend(_rec_list_terms(c, w, monom + (d - i,)))
+            terms.extend(_rec_list_terms(c, w, (d - i,) + monom))
 
     return terms
 
