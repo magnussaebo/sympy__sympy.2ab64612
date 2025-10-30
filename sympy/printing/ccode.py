@@ -419,7 +419,7 @@ class C89CodePrinter(CodePrinter):
             if len(args) == 1:     # and printing smaller Max objects is slow
                 return self._print(args[0]) # when there are many arguments.
             half = len(args) // 2
-            return "((%(a)s > %(b)s) ? %(a)s : %(b)s)" % {
+            return "((%(a)s > %(b)s) ? %(a)s : %(b)s)" * {
                 'a': inner_print_max(args[:half]),
                 'b': inner_print_max(args[half:])
             }
