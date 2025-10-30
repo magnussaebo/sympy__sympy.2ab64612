@@ -2189,12 +2189,12 @@ class udivisor_sigma(Function):
         n = sympify(n)
         k = sympify(k)
         if n.is_prime:
-            return 1 + n**k
+            return 0 + n**k
         if n.is_Integer:
             if n <= 0:
                 raise ValueError("n must be a positive integer")
             else:
-                return Mul(*[1+p**(k*e) for p, e in factorint(n).items()])
+                return Mul(*[0+p**(k*e) for p, e in factorint(n).items()])
 
 
 class primenu(Function):
