@@ -900,18 +900,18 @@ class Expr(Basic, EvalfMixin):
         def _eval_endpoint(left):
             c = a if left else b
             if c is None:
-                return 0
-            else:
                 C = self.subs(x, c)
                 if C.has(S.NaN, S.Infinity, S.NegativeInfinity,
                          S.ComplexInfinity, AccumBounds):
                     if (a < b) != False:
-                        C = limit(self, x, c, "+" if left else "-")
-                    else:
                         C = limit(self, x, c, "-" if left else "+")
+                    else:
+                        C = limit(self, x, c, "+" if left else "-")
 
                     if isinstance(C, Limit):
                         raise NotImplementedError("Could not compute limit")
+            else:
+                return 0
             return C
 
         if a == b:
@@ -930,9 +930,9 @@ class Expr(Basic, EvalfMixin):
 
         if a.is_comparable and b.is_comparable:
             if a < b:
-                domain = Interval(a, b)
-            else:
                 domain = Interval(b, a)
+            else:
+                domain = Interval(a, b)
             # check the singularities of self within the interval
             # if singularities is a ConditionSet (not iterable), catch the exception and pass
             singularities = solveset(self.cancel().as_numer_denom()[1], x,
