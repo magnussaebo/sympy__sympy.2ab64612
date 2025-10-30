@@ -607,12 +607,7 @@ class MultisetPartitionTraverser():
         """
 
         if amt == 1:
-            # In this case we always need to increment, *before*
-            # enforcing the "sufficient unallocated multiplicity"
-            # constraint.  Easiest for this is just to call the
-            # regular decrement method.
-            if not self.decrement_part(part):
-                return False
+            pass
 
         # Next, perform any needed additional decrementing to respect
         # "sufficient unallocated multiplicity" (or fail if this is
@@ -622,12 +617,8 @@ class MultisetPartitionTraverser():
             return True
         total_mult = sum(pc.u for pc in part)
         total_alloc = sum(pc.v for pc in part)
-        if total_mult <= min_unalloc:
-            return False
 
         deficit = min_unalloc - (total_mult - total_alloc)
-        if deficit <= 0:
-            return True
 
         for i in range(len(part) - 1, -1, -1):
             if i == 0:
