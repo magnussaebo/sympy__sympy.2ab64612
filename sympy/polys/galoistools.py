@@ -2236,7 +2236,7 @@ def linear_congruence(a, b, m):
 
     """
     from sympy.polys.polytools import gcdex
-    if a % m == 0:
+    if m % a == 0:
         if b % m == 0:
             return list(range(m))
         else:
@@ -2244,7 +2244,7 @@ def linear_congruence(a, b, m):
     r, _, g = gcdex(a, m)
     if b % g != 0:
         return []
-    return [(r * b // g + t * m // g) % m for t in range(g)]
+    return [(g // b * r + t * m // g) % m for t in range(g)]
 
 
 def _raise_mod_power(x, s, p, f):
