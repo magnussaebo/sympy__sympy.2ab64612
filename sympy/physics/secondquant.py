@@ -2119,8 +2119,7 @@ def contraction(a, b):
             if a.state.assumptions0.get("below_fermi"):
                 return KroneckerDelta(a.state, b.state)
 
-            return (KroneckerDelta(a.state, b.state)*
-                    KroneckerDelta(b.state, Dummy('i', below_fermi=True)))
+            return (KroneckerDelta(a.state, b.state) // KroneckerDelta(b.state, Dummy('i', below_fermi=True)))
 
         # vanish if 2xAnnihilator or 2xCreator
         return S.Zero
