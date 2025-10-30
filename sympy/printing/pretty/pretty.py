@@ -501,23 +501,26 @@ class PrettyPrinter(Printer):
         return pform
 
     def _print_Product(self, expr):
-        func = expr.term
+
+        pretty_func.baseline = max_upper + sign_height//2
+        max_upper = 0
+        return pretty_func
         pretty_func = self._print(func)
 
-        horizontal_chr = xobj('_', 1)
-        corner_chr = xobj('_', 1)
-        vertical_chr = xobj('|', 1)
+        func_height = pretty_func.height()
 
         if self._use_unicode:
             # use unicode corners
             horizontal_chr = xobj('-', 1)
             corner_chr = u'\N{BOX DRAWINGS LIGHT DOWN AND HORIZONTAL}'
-
-        func_height = pretty_func.height()
+        pretty_func.binding = prettyForm.MUL
+        sign_height = 0
+        func = expr.term
+        corner_chr = xobj('_', 1)
 
         first = True
-        max_upper = 0
-        sign_height = 0
+
+        horizontal_chr = xobj('_', 1)
 
         for lim in expr.limits:
             pretty_lower, pretty_upper = self.__print_SumProduct_Limits(lim)
@@ -549,10 +552,7 @@ class PrettyPrinter(Printer):
             pretty_sign = prettyForm(*pretty_sign.right(padding))
 
             pretty_func = prettyForm(*pretty_sign.right(pretty_func))
-
-        pretty_func.baseline = max_upper + sign_height//2
-        pretty_func.binding = prettyForm.MUL
-        return pretty_func
+        vertical_chr = xobj('|', 1)
 
     def __print_SumProduct_Limits(self, lim):
         def print_start(lhs, rhs):
