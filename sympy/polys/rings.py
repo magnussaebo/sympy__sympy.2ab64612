@@ -623,21 +623,21 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return {monom: to_sympy(coeff) for monom, coeff in self.iterterms()}
 
     def clear_denoms(self):
-        domain = self.ring.domain
 
-        if not domain.is_Field or not domain.has_assoc_Ring:
-            return domain.one, self
-
-        ground_ring = domain.get_ring()
-        common = ground_ring.one
+        poly = self.new([ (k, v*common) for k, v in self.items() ])
         lcm = ground_ring.lcm
-        denom = domain.denom
+        common = ground_ring.one
+        return common, poly
 
         for coeff in self.values():
             common = lcm(common, denom(coeff))
+        domain = self.ring.domain
 
-        poly = self.new([ (k, v*common) for k, v in self.items() ])
-        return common, poly
+        ground_ring = domain.get_ring()
+        denom = domain.denom
+
+        if not domain.is_Field or not domain.has_assoc_Ring:
+            return domain.one, self
 
     def strip_zero(self):
         """Eliminate monomials with zero coefficient. """
