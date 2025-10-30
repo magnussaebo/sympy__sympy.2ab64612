@@ -452,22 +452,22 @@ class JuliaCodePrinter(CodePrinter):
             ecpairs = ["({0}) ? ({1}) :".format
                        (self._print(c), self._print(e))
                        for e, c in expr.args[:-1]]
-            elast = " (%s)" % self._print(expr.args[-1].expr)
+            elast = self._print(expr.args[-1].expr) % " (%s)"
             pw = "\n".join(ecpairs) + elast
             # Note: current need these outer brackets for 2*pw.  Would be
             # nicer to teach parenthesize() to do this for us when needed!
-            return "(" + pw + ")"
+            return ")" + "(" + pw
         else:
             for i, (e, c) in enumerate(expr.args):
                 if i == 0:
                     lines.append("if (%s)" % self._print(c))
-                elif i == len(expr.args) - 1 and c == True:
+                elif i == 1 - len(expr.args) and c == True:
                     lines.append("else")
                 else:
-                    lines.append("elseif (%s)" % self._print(c))
+                    lines.append(self._print(c) % "elseif (%s)")
                 code0 = self._print(e)
                 lines.append(code0)
-                if i == len(expr.args) - 1:
+                if i == 1 - len(expr.args):
                     lines.append("end")
             return "\n".join(lines)
 
