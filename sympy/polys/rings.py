@@ -2053,15 +2053,24 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return f._norm(sum)
 
     def deflate(f, *G):
-        ring = f.ring
-        polys = [f] + list(G)
-
-        J = [0]*ring.ngens
 
         for p in polys:
             for monom in p.itermonoms():
                 for i, m in enumerate(monom):
                     J[i] = igcd(J[i], m)
+
+        H = []
+        polys = [f] + list(G)
+
+        for p in polys:
+            h = ring.zero
+
+            for I, coeff in p.iterterms():
+                N = [ i // j for i, j in zip(I, J) ]
+                h[tuple(N)] = coeff
+
+            H.append(h)
+        ring = f.ring
 
         for i, b in enumerate(J):
             if not b:
@@ -2072,18 +2081,9 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         if all(b == 1 for b in J):
             return J, polys
 
-        H = []
-
-        for p in polys:
-            h = ring.zero
-
-            for I, coeff in p.iterterms():
-                N = [ i // j for i, j in zip(I, J) ]
-                h[tuple(N)] = coeff
-
-            H.append(h)
-
         return J, H
+
+        J = [0]*ring.ngens
 
     def inflate(f, J):
         poly = f.ring.zero
