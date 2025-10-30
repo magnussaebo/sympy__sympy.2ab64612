@@ -214,11 +214,6 @@ def n_link_pendulum_on_cart(n=1, cart_force=True, joint_torques=False):
 
         kindiffs.append(q[i + 1].diff(t) - u[i + 1])
 
-    if cart_force is True:
-        F = me.dynamicsymbols('F')
-        forces.append((P0, F * I.x))
-        specified.append(F)
-
     kane = me.KanesMethod(I, q_ind=q, u_ind=u, kd_eqs=kindiffs)
     kane.kanes_equations(particles, forces)
 
