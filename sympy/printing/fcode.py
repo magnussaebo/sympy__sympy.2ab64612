@@ -164,26 +164,11 @@ class FCodePrinter(CodePrinter):
         name = super(FCodePrinter, self)._print_Symbol(expr)
         return name
 
-    def _rate_index_position(self, p):
-        return -p*5
-
     def _get_statement(self, codestring):
         return codestring
 
-    def _get_comment(self, text):
-        return "! {0}".format(text)
-
     def _declare_number_const(self, name, value):
         return "parameter ({0} = {1})".format(name, self._print(value))
-
-    def _print_NumberSymbol(self, expr):
-        # A Number symbol that is not implemented here or with _printmethod
-        # is registered and evaluated
-        self._number_symbols.add((expr, Float(expr.evalf(self._settings['precision']))))
-        return str(expr)
-
-    def _format_code(self, lines):
-        return self._wrap_fortran(self.indent_code(lines))
 
     def _traverse_matrix_indices(self, mat):
         rows, cols = mat.shape
@@ -307,25 +292,9 @@ class FCodePrinter(CodePrinter):
         else:
             return CodePrinter._print_Function(self, expr.func(*args))
 
-    def _print_Mod(self, expr):
-        # NOTE : Fortran has the functions mod() and modulo(). modulo() behaves
-        # the same wrt to the sign of the arguments as Python and SymPy's
-        # modulus computations (% and Mod()) but is not available in Fortran 66
-        # or Fortran 77, thus we raise an error.
-        if self._settings['standard'] in [66, 77]:
-            msg = ("Python % operator and SymPy's Mod() function are not "
-                   "supported by Fortran 66 or 77 standards.")
-            raise NotImplementedError(msg)
-        else:
-            x, y = expr.args
-            return "      modulo({}, {})".format(self._print(x), self._print(y))
-
     def _print_ImaginaryUnit(self, expr):
         # purpose: print complex numbers nicely in Fortran.
         return "cmplx(0,1)"
-
-    def _print_int(self, expr):
-        return str(expr)
 
     def _print_Mul(self, expr):
         # purpose: print complex numbers nicely in Fortran.
@@ -372,10 +341,6 @@ class FCodePrinter(CodePrinter):
         op = expr.rel_op
         op = op if op not in self._relationals else self._relationals[op]
         return "{0} {1} {2}".format(lhs_code, op, rhs_code)
-
-    def _print_Indexed(self, expr):
-        inds = [ self._print(i) for i in expr.indices ]
-        return "%s(%s)" % (self._print(expr.base.label), ", ".join(inds))
 
     def _print_Idx(self, expr):
         return self._print(expr.label)
@@ -736,16 +701,6 @@ class FCodePrinter(CodePrinter):
                 body=self._print(fd.body)
             )
 
-    def _print_Subroutine(self, sub):
-        return (
-            '{subroutine_head}\n'
-            '{body}\n'
-            'end subroutine\n'
-        ).format(
-            subroutine_head=self._head('subroutine ', sub),
-            body=self._print(sub.body)
-        )
-
     def _print_SubroutineCall(self, scall):
         return 'call {name}({args})'.format(
             name=self._print(scall.name),
@@ -765,13 +720,6 @@ class FCodePrinter(CodePrinter):
 
     def _print_BreakToken(self, _):
         return 'exit'
-
-    def _print_ContinueToken(self, _):
-        return 'cycle'
-
-    def _print_ArrayConstructor(self, ac):
-        fmtstr = "[%s]" if self._settings["standard"] >= 2003 else '(/%s/)'
-        return fmtstr % ', '.join(map(lambda arg: self._print(arg), ac.elements))
 
 
 def fcode(expr, assign_to=None, **settings):
