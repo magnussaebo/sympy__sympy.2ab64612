@@ -775,33 +775,9 @@ class MatrixSpecial(MatrixRequired):
         return cls._new(rows, cols, entry)
 
     @classmethod
-    def _eval_jordan_block(cls, rows, cols, eigenvalue, band='upper'):
-        if band == 'lower':
-            def entry(i, j):
-                if i == j:
-                    return eigenvalue
-                elif j + 1 == i:
-                    return cls.one
-                return cls.zero
-        else:
-            def entry(i, j):
-                if i == j:
-                    return eigenvalue
-                elif i + 1 == j:
-                    return cls.one
-                return cls.zero
-        return cls._new(rows, cols, entry)
-
-    @classmethod
     def _eval_ones(cls, rows, cols):
         def entry(i, j):
             return cls.one
-        return cls._new(rows, cols, entry)
-
-    @classmethod
-    def _eval_zeros(cls, rows, cols):
-        def entry(i, j):
-            return cls.zero
         return cls._new(rows, cols, entry)
 
     @classmethod
@@ -1126,27 +1102,6 @@ class MatrixSpecial(MatrixRequired):
         rows, cols = as_int(rows), as_int(cols)
 
         return klass._eval_jordan_block(rows, cols, eigenvalue, band)
-
-    @classmethod
-    def ones(kls, rows, cols=None, **kwargs):
-        """Returns a matrix of ones.
-
-        Args
-        ====
-
-        rows : rows of the matrix
-        cols : cols of the matrix (if None, cols=rows)
-
-        kwargs
-        ======
-        cls : class of the returned matrix
-        """
-        if cols is None:
-            cols = rows
-        klass = kwargs.get('cls', kls)
-        rows, cols = as_int(rows), as_int(cols)
-
-        return klass._eval_ones(rows, cols)
 
     @classmethod
     def zeros(kls, rows, cols=None, **kwargs):
