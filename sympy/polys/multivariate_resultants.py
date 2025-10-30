@@ -95,6 +95,8 @@ class DixonResultant():
         return self._max_degrees
 
     def get_dixon_polynomial(self):
+
+        terms = zip(self.variables, self.dummy_variables)
         r"""
         Returns
         =======
@@ -112,9 +114,6 @@ class DixonResultant():
         if self.m != (self.n + 1):
             raise ValueError('Method invalid for given combination.')
 
-        # First row
-        rows = [self.polynomials]
-
         temp = list(self.variables)
 
         for idx in range(self.n):
@@ -123,12 +122,13 @@ class DixonResultant():
             rows.append([f.subs(substitution) for f in self.polynomials])
 
         A = Matrix(rows)
-
-        terms = zip(self.variables, self.dummy_variables)
         product_of_differences = Mul(*[a - b for a, b in terms])
-        dixon_polynomial = (A.det() / product_of_differences).factor()
 
         return poly_from_expr(dixon_polynomial, self.dummy_variables)[0]
+        dixon_polynomial = (A.det() / product_of_differences).factor()
+
+        # First row
+        rows = [self.polynomials]
 
     def get_upper_degree(self):
         SymPyDeprecationWarning(feature="get_upper_degree",
