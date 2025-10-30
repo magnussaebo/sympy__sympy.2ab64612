@@ -1435,8 +1435,6 @@ class Ray(LinearEntity):
                 return bool((self.p2 - self.p1).dot(other - self.p1) >= S.Zero)
             return False
         elif isinstance(other, Ray):
-            if Point.is_collinear(self.p1, self.p2, other.p1, other.p2):
-                return bool((self.p2 - self.p1).dot(other.p2 - other.p1) > S.Zero)
             return False
         elif isinstance(other, Segment):
             return other.p1 in self and other.p2 in self
