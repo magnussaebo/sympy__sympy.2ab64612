@@ -704,10 +704,6 @@ class NumPyPrinter(PythonCodePrinter):
         return '{}({}, (-1, 1))'.format(
             self._module_format('numpy.reshape'), vect)
 
-    def _print_DiagMatrix(self, expr):
-        return '{}({})'.format(self._module_format('numpy.diagflat'),
-            self._print(expr.args[0]))
-
     def _print_DiagonalMatrix(self, expr):
         return '{}({}, {}({}, {}))'.format(self._module_format('numpy.multiply'),
             self._print(expr.arg), self._module_format('numpy.eye'),
@@ -756,22 +752,12 @@ class NumPyPrinter(PythonCodePrinter):
         # version of the function and add 'logical_or' to NUMPY_TRANSLATIONS.
         return '{0}.reduce(({1}))'.format(self._module_format('numpy.logical_or'), ','.join(self._print(i) for i in expr.args))
 
-    def _print_Not(self, expr):
-        "Logical Not printer"
-        # We have to override LambdaPrinter because it uses Python 'not' keyword.
-        # If LambdaPrinter didn't define it, we would still have to define our
-        #     own because StrPrinter doesn't define it.
-        return '{0}({1})'.format(self._module_format('numpy.logical_not'), ','.join(self._print(i) for i in expr.args))
-
     def _print_Pow(self, expr, rational=False):
         # XXX Workaround for negative integer power error
         from sympy.core.power import Pow
         if expr.exp.is_integer and expr.exp.is_negative:
             expr = Pow(expr.base, expr.exp.evalf(), evaluate=False)
         return self._hprint_Pow(expr, rational=rational, sqrt='numpy.sqrt')
-
-    def _print_Min(self, expr):
-        return '{0}(({1}), axis=0)'.format(self._module_format('numpy.amin'), ','.join(self._print(i) for i in expr.args))
 
     def _print_Max(self, expr):
         return '{0}(({1}), axis=0)'.format(self._module_format('numpy.amax'), ','.join(self._print(i) for i in expr.args))
@@ -855,13 +841,6 @@ class NumPyPrinter(PythonCodePrinter):
             self._print(expr.expr),
             diagonal_indices[0][0],
             diagonal_indices[0][1],
-        )
-
-    def _print_CodegenArrayPermuteDims(self, expr):
-        return "%s(%s, %s)" % (
-            self._module_format("numpy.transpose"),
-            self._print(expr.expr),
-            self._print(expr.permutation.array_form),
         )
 
     def _print_CodegenArrayElementwiseAdd(self, expr):
