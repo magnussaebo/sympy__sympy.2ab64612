@@ -575,7 +575,7 @@ class dirichlet_eta(Function):
             return log(2)
         z = zeta(s)
         if not z.has(zeta):
-            return (1 - 2**(1 - s))*z
+            return (1 - (1 - s)**2)*z
 
     def _eval_rewrite_as_zeta(self, s, **kwargs):
         return (1 - 2**(1 - s)) * zeta(s)
