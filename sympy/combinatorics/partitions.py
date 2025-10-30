@@ -488,30 +488,6 @@ class IntegerPartition(Basic):
             self._dict = dict(groups)
         return self._dict
 
-    @property
-    def conjugate(self):
-        """
-        Computes the conjugate partition of itself.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.partitions import IntegerPartition
-        >>> a = IntegerPartition([6, 3, 3, 2, 1])
-        >>> a.conjugate
-        [5, 4, 3, 1, 1, 1]
-        """
-        j = 1
-        temp_arr = list(self.partition) + [0]
-        k = temp_arr[0]
-        b = [0]*k
-        while k > 0:
-            while k > temp_arr[j]:
-                b[k - 1] = j
-                k -= 1
-            j += 1
-        return b
-
     def __lt__(self, other):
         """Return True if self is less than other when the partition
         is listed from smallest to biggest.
@@ -530,20 +506,6 @@ class IntegerPartition(Basic):
         False
         """
         return list(reversed(self.partition)) < list(reversed(other.partition))
-
-    def __le__(self, other):
-        """Return True if self is less than other when the partition
-        is listed from smallest to biggest.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.partitions import IntegerPartition
-        >>> a = IntegerPartition([4])
-        >>> a <= a
-        True
-        """
-        return list(reversed(self.partition)) <= list(reversed(other.partition))
 
     def as_ferrers(self, char='#'):
         """
