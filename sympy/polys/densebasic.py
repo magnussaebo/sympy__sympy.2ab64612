@@ -225,9 +225,6 @@ def _rec_degree_list(g, v, i, degs):
     if v > 0:
         v, i = v - 1, i + 1
 
-        for c in g:
-            _rec_degree_list(c, v, i, degs)
-
 
 def dmp_degree_list(f, u):
     """
