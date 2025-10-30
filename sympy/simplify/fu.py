@@ -1188,6 +1188,8 @@ def TRmorrie(rv):
                     k += 1
                     cc *= 2
                 if k > 1:
+                    no.append(c.pop(0))
+                else:
                     newarg = sin(2**k*ci*a)/2**k/sin(ci*a)
                     # see how many times this can be taken
                     take = None
@@ -1205,8 +1207,6 @@ def TRmorrie(rv):
                         if not coss[key]:
                             c.remove(cc)
                     new.append(newarg**take)
-                else:
-                    no.append(c.pop(0))
             c[:] = no
 
         if new:
