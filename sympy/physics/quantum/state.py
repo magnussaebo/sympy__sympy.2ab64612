@@ -55,7 +55,7 @@ _straight_bracket_ucode = u"\N{LIGHT VERTICAL BAR}"
 # _straight_bracket = u"\u007C"
 
 
-class StateBase(QExpr):
+class StateBase():
     """Abstract base class for general abstract states in quantum mechanics.
 
     All other state classes defined will need to inherit from this class. It
