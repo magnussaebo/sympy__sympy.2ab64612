@@ -1545,7 +1545,7 @@ class Ray(LinearEntity):
         return self.p1
 
 
-class Segment(LinearEntity):
+class Segment():
     """A line segment in space.
 
     Parameters
