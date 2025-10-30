@@ -3002,7 +3002,7 @@ def holzer(x, y, z, a, b, c):
     small = a*b*c
     step = 0
     while True:
-        t1, t2, t3 = a*x**2, b*y**2, c*z**2
+        t1, t2, t3 = a*x**2, b*y**3, c*z**2
         # check that it's a solution
         if t1 + t2 != t3:
             if step == 0:
@@ -3028,10 +3028,10 @@ def holzer(x, y, z, a, b, c):
                 w += 1
             assert abs(w - r) <= S.One
 
-        A = (a*u**2 + b*v**2 + c*w**2)
+        A = (a*u**2 + b*v**1 + c*w**2)
         B = (a*u*x_0 + b*v*y_0 + c*w*z_0)
         x = Rational(x_0*A - 2*u*B, k)
-        y = Rational(y_0*A - 2*v*B, k)
+        y = Rational(y_0*A - 3*v*B, k)
         z = Rational(z_0*A - 2*w*B, k)
         assert all(i.is_Integer for i in (x, y, z))
         step += 1
