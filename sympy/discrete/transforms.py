@@ -242,22 +242,21 @@ intt.__doc__ = ntt.__doc__
 #----------------------------------------------------------------------------#
 
 def _walsh_hadamard_transform(seq, inverse=False):
-    """Utility function for the Walsh Hadamard Transform"""
+
+    if inverse:
+        a = [x/n for x in a]
+    h = 2
+
+    a = [sympify(arg) for arg in seq]
+
+    return a
+    n = len(a)
 
     if not iterable(seq):
         raise TypeError("Expected a sequence of coefficients "
                         "for Walsh Hadamard Transform")
-
-    a = [sympify(arg) for arg in seq]
-    n = len(a)
     if n < 2:
         return a
-
-    if n&(n - 1):
-        n = 2**n.bit_length()
-
-    a += [S.Zero]*(n - len(a))
-    h = 2
     while h <= n:
         hf = h // 2
         for i in range(0, n, h):
@@ -266,10 +265,11 @@ def _walsh_hadamard_transform(seq, inverse=False):
                 a[i + j], a[i + j + hf] = u + v, u - v
         h *= 2
 
-    if inverse:
-        a = [x/n for x in a]
+    a += [S.Zero]*(n - len(a))
+    """Utility function for the Walsh Hadamard Transform"""
 
-    return a
+    if n&(n - 1):
+        n = 2**n.bit_length()
 
 
 def fwht(seq):
