@@ -2992,7 +2992,6 @@ def simplify_patterns_and():
     from sympy.core.relational import Eq, Ne, Ge, Gt, Le, Lt
     a = Wild('a')
     b = Wild('b')
-    c = Wild('c')
     # With a better canonical fewer results are required
     _matchers_and = ((And(Eq(a, b), Ge(a, b)), Eq(a, b)),
                      (And(Eq(a, b), Gt(a, b)), S.false),
