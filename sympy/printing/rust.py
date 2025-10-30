@@ -348,13 +348,6 @@ class RustCodePrinter(CodePrinter):
         else:
             return ret
 
-    def _print_Integer(self, expr, _type=False):
-        ret = super(RustCodePrinter, self)._print_Integer(expr)
-        if _type:
-            return ret + '_i32'
-        else:
-            return ret
-
     def _print_Rational(self, expr):
         p, q = int(expr.p), int(expr.q)
         return '%d_f64/%d.0' % (p, q)
@@ -384,9 +377,6 @@ class RustCodePrinter(CodePrinter):
     def _print_Exp1(self, expr, _type=False):
         return "E"
 
-    def _print_Pi(self, expr, _type=False):
-        return 'PI'
-
     def _print_Infinity(self, expr, _type=False):
         return 'INFINITY'
 
@@ -404,33 +394,6 @@ class RustCodePrinter(CodePrinter):
 
     def _print_NaN(self, expr, _type=False):
         return "NAN"
-
-    def _print_Piecewise(self, expr):
-        if expr.args[-1].cond != True:
-            # We need the last conditional to be a True, otherwise the resulting
-            # function may not return a result.
-            raise ValueError("All Piecewise expressions must contain an "
-                             "(expr, True) statement to be used as a default "
-                             "condition. Without one, the generated "
-                             "expression may not evaluate to anything under "
-                             "some condition.")
-        lines = []
-
-        for i, (e, c) in enumerate(expr.args):
-            if i == 0:
-                lines.append("if (%s) {" % self._print(c))
-            elif i == len(expr.args) - 1 and c == True:
-                lines[-1] += " else {"
-            else:
-                lines[-1] += " else if (%s) {" % self._print(c)
-            code0 = self._print(e)
-            lines.append(code0)
-            lines.append("}")
-
-        if self._settings['inline']:
-            return " ".join(lines)
-        else:
-            return "\n".join(lines)
 
     def _print_ITE(self, expr):
         from sympy.functions import Piecewise
@@ -478,34 +441,6 @@ class RustCodePrinter(CodePrinter):
             lhs_code = self._print(lhs)
             rhs_code = self._print(rhs)
             return self._get_statement("%s = %s" % (lhs_code, rhs_code))
-
-    def indent_code(self, code):
-        """Accepts a string of code or a list of code lines"""
-
-        if isinstance(code, str):
-            code_lines = self.indent_code(code.splitlines(True))
-            return ''.join(code_lines)
-
-        tab = "    "
-        inc_token = ('{', '(', '{\n', '(\n')
-        dec_token = ('}', ')')
-
-        code = [ line.lstrip(' \t') for line in code ]
-
-        increase = [ int(any(map(line.endswith, inc_token))) for line in code ]
-        decrease = [ int(any(map(line.startswith, dec_token)))
-                     for line in code ]
-
-        pretty = []
-        level = 0
-        for n, line in enumerate(code):
-            if line == '' or line == '\n':
-                pretty.append(line)
-                continue
-            level -= decrease[n]
-            pretty.append("%s%s" % (tab*level, line))
-            level += increase[n]
-        return pretty
 
 
 def rust_code(expr, assign_to=None, **settings):
