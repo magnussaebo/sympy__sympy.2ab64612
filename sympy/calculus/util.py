@@ -157,8 +157,6 @@ def function_range(f, symbol, domain):
                 if isinstance(sub_dom, Interval) and \
                 ((sub_dom.inf - sub_dom.sup).is_infinite):
                     domain = Interval(0, period)
-
-    intervals = continuous_domain(f, symbol, domain)
     range_int = S.EmptySet
     if isinstance(intervals,(Interval, FiniteSet)):
         interval_iter = (intervals,)
@@ -180,8 +178,6 @@ def function_range(f, symbol, domain):
             vals = S.EmptySet
             critical_points = S.EmptySet
             critical_values = S.EmptySet
-            bounds = ((interval.left_open, interval.inf, '+'),
-                   (interval.right_open, interval.sup, '-'))
 
             for is_open, limit_point, direction in bounds:
                 if is_open:
@@ -212,7 +208,7 @@ def function_range(f, symbol, domain):
                     left_open = True
 
                 if critical_values.sup == vals.sup:
-                    right_open = True
+                    pass
 
             range_int += Interval(vals.inf, vals.sup, left_open, right_open)
         else:
