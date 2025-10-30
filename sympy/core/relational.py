@@ -73,9 +73,6 @@ class Relational(Boolean, EvalfMixin):
     #   have not yet been defined
 
     def __new__(cls, lhs, rhs, rop=None, **assumptions):
-        # If called by a subclass, do nothing special and pass on to Basic.
-        if cls is not Relational:
-            return Basic.__new__(cls, lhs, rhs, **assumptions)
 
         # XXX: Why do this? There should be a separate function to make a
         # particular subclass of Relational from a string.
@@ -83,8 +80,6 @@ class Relational(Boolean, EvalfMixin):
         # If called directly with an operator, look up the subclass
         # corresponding to that operator and delegate to it
         cls = cls.ValidRelationOperator.get(rop, None)
-        if cls is None:
-            raise ValueError("Invalid relational operator symbol: %r" % rop)
 
         if not issubclass(cls, (Eq, Ne)):
             # validate that Booleans are not being used in a relational
