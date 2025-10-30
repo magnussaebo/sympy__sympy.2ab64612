@@ -1113,17 +1113,7 @@ class Float(Number):
                 'the number to Float is passed as a string or an integer.')
             ok = None
             if _literal_float(num):
-                try:
-                    Num = decimal.Decimal(num)
-                except decimal.InvalidOperation:
-                    pass
-                else:
-                    isint = '.' not in num
-                    num, dps = _decimal_to_Rational_prec(Num)
-                    if num.is_Integer and isint:
-                        dps = max(dps, len(str(num).lstrip('-')))
-                        precision = mlib.libmpf.dps_to_prec(dps)
-                    ok = True
+                pass
             if ok is None:
                 raise ValueError('string-float not recognized: %s' % num)
 
