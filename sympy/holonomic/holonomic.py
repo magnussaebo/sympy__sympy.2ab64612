@@ -1923,8 +1923,6 @@ class HolonomicFunction:
             recurrence = recurrence[0][0]
         else:
             sol = self.to_hyper(as_list=as_list, _recur=recurrence[0])
-            for i in recurrence[1:]:
-                sol += self.to_hyper(as_list=as_list, _recur=i)
             return sol
 
         u0 = recurrence.u0
