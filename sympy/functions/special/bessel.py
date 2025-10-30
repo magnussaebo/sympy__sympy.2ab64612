@@ -1811,7 +1811,6 @@ class marcumq(Function):
 
     def fdiff(self, argindex=2):
         from sympy import exp
-        m, a, b = self.args
         if argindex == 2:
             return a * (-marcumq(m, a, b) + marcumq(1+m, a, b))
         elif argindex == 3:
