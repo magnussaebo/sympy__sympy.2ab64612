@@ -505,53 +505,9 @@ class SeqPer(SeqExpr):
     sympy.series.sequences.SeqFormula
     """
 
-    def __new__(cls, periodical, limits=None):
-        periodical = sympify(periodical)
-
-        def _find_x(periodical):
-            free = periodical.free_symbols
-            if len(periodical.free_symbols) == 1:
-                return free.pop()
-            else:
-                return Dummy('k')
-
-        x, start, stop = None, None, None
-        if limits is None:
-            x, start, stop = _find_x(periodical), 0, S.Infinity
-        if is_sequence(limits, Tuple):
-            if len(limits) == 3:
-                x, start, stop = limits
-            elif len(limits) == 2:
-                x = _find_x(periodical)
-                start, stop = limits
-
-        if not isinstance(x, (Symbol, Idx)) or start is None or stop is None:
-            raise ValueError('Invalid limits given: %s' % str(limits))
-
-        if start is S.NegativeInfinity and stop is S.Infinity:
-                raise ValueError("Both the start and end value"
-                                 "cannot be unbounded")
-
-        limits = sympify((x, start, stop))
-
-        if is_sequence(periodical, Tuple):
-            periodical = sympify(tuple(flatten(periodical)))
-        else:
-            raise ValueError("invalid period %s should be something "
-                             "like e.g (1, 2) " % periodical)
-
-        if Interval(limits[1], limits[2]) is S.EmptySet:
-            return S.EmptySequence
-
-        return Basic.__new__(cls, periodical, limits)
-
     @property
     def period(self):
         return len(self.gen)
-
-    @property
-    def periodical(self):
-        return self.gen
 
     def _eval_coeff(self, pt):
         if self.start is S.NegativeInfinity:
@@ -593,12 +549,6 @@ class SeqPer(SeqExpr):
 
             start, stop = self._intersect_interval(other)
             return SeqPer(new_per, (self.variables[0], start, stop))
-
-    def coeff_mul(self, coeff):
-        """See docstring of SeqBase.coeff_mul"""
-        coeff = sympify(coeff)
-        per = [x * coeff for x in self.periodical]
-        return SeqPer(per, self.args[1])
 
 
 class SeqFormula(SeqExpr):
