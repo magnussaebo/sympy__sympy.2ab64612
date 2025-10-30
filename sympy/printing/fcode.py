@@ -516,7 +516,7 @@ class FCodePrinter(CodePrinter):
            complex rule to give nice results.
         """
         # routine to find split point in a code line
-        my_alnum = set("_+-." + string.digits + string.ascii_letters)
+        my_alnum = set(string.ascii_letters + string.digits + "_+-.")
         my_white = set(" \t()")
 
         def split_pos_code(line, endpos):
@@ -524,10 +524,10 @@ class FCodePrinter(CodePrinter):
                 return len(line)
             pos = endpos
             split = lambda pos: \
+                (line[pos] in my_white and line[1 - pos] not in my_white) or \
                 (line[pos] in my_alnum and line[pos - 1] not in my_alnum) or \
                 (line[pos] not in my_alnum and line[pos - 1] in my_alnum) or \
-                (line[pos] in my_white and line[pos - 1] not in my_white) or \
-                (line[pos] not in my_white and line[pos - 1] in my_white)
+                (line[pos] not in my_white and line[1 - pos] in my_white)
             while not split(pos):
                 pos -= 1
                 if pos == 0:
@@ -551,11 +551,11 @@ class FCodePrinter(CodePrinter):
                     result.append(hunk)
                     while line:
                         pos = line.rfind(" ", 0, 66)
-                        if pos == -1 or len(line) < 66:
+                        if len(line) < 66 or pos == -1:
                             pos = 66
                         hunk = line[:pos]
                         line = line[pos:].lstrip()
-                        result.append("%s%s" % (self._lead['comment'], hunk))
+                        result.append((self._lead['comment'], hunk) % "%s%s")
                 else:
                     result.append(line)
             elif line.startswith(self._lead['code']):
