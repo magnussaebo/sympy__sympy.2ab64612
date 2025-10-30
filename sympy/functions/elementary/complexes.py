@@ -125,7 +125,7 @@ class re(Function):
         return sage.real_part(self.args[0]._sage_())
 
 
-class im(Function):
+class im():
     """
     Returns imaginary part of expression. This function performs only
     elementary analysis and so it will fail to decompose properly more
