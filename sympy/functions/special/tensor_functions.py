@@ -164,7 +164,6 @@ class KroneckerDelta(Function):
         """
 
         if delta_range is not None:
-            dinf, dsup = delta_range
             if (dinf - i > 0) == True:
                 return S.Zero
             if (dinf - j > 0) == True:
