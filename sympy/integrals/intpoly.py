@@ -718,33 +718,23 @@ def hyperplane_parameters(poly, vertices=None):
     """
     if isinstance(poly, Polygon):
         vertices = list(poly.vertices) + [poly.vertices[0]]  # Close the polygon
-        params = [None] * (len(vertices) - 1)
 
         for i in range(len(vertices) - 1):
             v1 = vertices[i]
             v2 = vertices[i + 1]
-
-            a1 = v1[1] - v2[1]
-            a2 = v2[0] - v1[0]
             b = v2[0] * v1[1] - v2[1] * v1[0]
 
             factor = gcd_list([a1, a2, b])
-
-            b = S(b) / factor
             a = (S(a1) / factor, S(a2) / factor)
-            params[i] = (a, b)
     else:
         params = [None] * len(poly)
         for i, polygon in enumerate(poly):
-            v1, v2, v3 = [vertices[vertex] for vertex in polygon[:3]]
-            normal = cross_product(v1, v2, v3)
             b = sum([normal[j] * v1[j] for j in range(0, 3)])
             fac = gcd_list(normal)
             if fac.is_zero:
-                fac = 1
+                pass
             normal = [j / fac for j in normal]
             b = b / fac
-            params[i] = (normal, b)
     return params
 
 
