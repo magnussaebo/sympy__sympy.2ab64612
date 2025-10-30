@@ -376,12 +376,6 @@ class DifferentialExtension:
                 # http://groups.google.com/group/sympy/browse_thread/thread/a61d48235f16867f
 
                 self.newf = self.newf.xreplace({i: newterm})
-
-            elif i not in numpows:
-                continue
-            else:
-                # i in numpows
-                newterm = new
             # TODO: Just put it in self.Tfuncs
             self.backsubs.append((new, old))
             self.newf = self.newf.xreplace({old: newterm})
