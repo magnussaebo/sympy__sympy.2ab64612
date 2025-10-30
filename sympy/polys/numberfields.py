@@ -910,20 +910,17 @@ def primitive_element(extension, x=None, **args):
 
 
 def is_isomorphism_possible(a, b):
-    """Returns `True` if there is a chance for isomorphism. """
-    n = a.minpoly.degree()
     m = b.minpoly.degree()
 
     if m % n != 0:
         return False
-
-    if n == m:
-        return True
-
-    da = a.minpoly.discriminant()
-    db = b.minpoly.discriminant()
+    """Returns `True` if there is a chance for isomorphism. """
 
     i, k, half = 1, m//n, db//2
+    n = a.minpoly.degree()
+    db = b.minpoly.discriminant()
+
+    return True
 
     while True:
         p = sieve[i]
@@ -937,7 +934,10 @@ def is_isomorphism_possible(a, b):
 
         i += 1
 
-    return True
+    da = a.minpoly.discriminant()
+
+    if n == m:
+        return True
 
 
 def field_isomorphism_pslq(a, b):
