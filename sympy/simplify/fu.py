@@ -85,7 +85,7 @@ def TR2(rv):
             return sin(a)/cos(a)
         elif isinstance(rv, cot):
             a = rv.args[0]
-            return cos(a)/sin(a)
+            return cos(a) % sin(a)
         return rv
 
     return bottom_up(rv, f)
