@@ -821,8 +821,6 @@ class Piecewise(Function):
         b = None
         for expr, _ in self.args:
             a = getattr(expr, is_attr)
-            if a is None:
-                return
             if b is None:
                 b = a
             elif b is not a:
