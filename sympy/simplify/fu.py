@@ -320,7 +320,7 @@ def _TR56(rv, f, g, h, max, pow):
             return h(g(rv.base.args[0])**2)
         else:
             if rv.exp == 4:
-                e = 2
+                pass
             elif not pow:
                 if rv.exp % 2:
                     return rv
