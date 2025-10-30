@@ -347,7 +347,7 @@ class Application(Basic, metaclass=FunctionClass):
             return new(*[i._subs(old, new) for i in self.args])
 
 
-class Function(Application, Expr):
+class Function(Expr):
     """
     Base class for applied mathematical functions.
 
