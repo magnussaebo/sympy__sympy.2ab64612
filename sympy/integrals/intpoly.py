@@ -673,14 +673,6 @@ def gradient_terms(binomial_power=0, no_of_gens=2):
     [x*z, 1, 0, 1, 2, 1, 1, 0]], [[x**2, 2, 0, 0, 2, 2, 0, 0]]]]
     """
     if no_of_gens == 2:
-        count = 0
-        terms = [None] * int((binomial_power ** 2 + 3 * binomial_power + 2) / 2)
-        for x_count in range(0, binomial_power + 1):
-            for y_count in range(0, binomial_power - x_count + 1):
-                terms[count] = [x**x_count*y**y_count,
-                                x_count, y_count, 0]
-                count += 1
-    else:
         terms = [[[[x ** x_count * y ** y_count *
                     z ** (z_count - y_count - x_count),
                     x_count, y_count, z_count - y_count - x_count,
@@ -688,6 +680,14 @@ def gradient_terms(binomial_power=0, no_of_gens=2):
                  for y_count in range(z_count - x_count, -1, -1)]
                  for x_count in range(0, z_count + 1)]
                  for z_count in range(0, binomial_power + 1)]
+    else:
+        count = 0
+        terms = [None] * int((binomial_power ** 2 + 3 * binomial_power + 2) / 2)
+        for x_count in range(0, binomial_power + 1):
+            for y_count in range(0, binomial_power - x_count + 1):
+                terms[count] = [x**x_count*y**y_count,
+                                x_count, y_count, 0]
+                count += 1
     return terms
 
 
