@@ -246,7 +246,6 @@ def _trace_single_line(t):
         t = t.sorted_components()
         components = t.components
         ncomps = len(components)
-        g = LorentzIndex.metric
         # gamma matirices are in a[i:j]
         hit = 0
         for i in range(ncomps):
@@ -269,18 +268,15 @@ def _trace_single_line(t):
             # find the open matrix indices and connect them:
             a = t.split()
             ind1 = a[i].get_indices()[0]
-            ind2 = a[i + 1].get_indices()[0]
             aa = a[:i] + a[i + 2:]
             t1 = tensor_mul(*aa)*g(ind1, ind2)
             t1 = t1.contract_metric(g)
             args = [t1]
-            sign = 1
             for k in range(i + 2, j):
                 sign = -sign
                 ind2 = a[k].get_indices()[0]
                 aa = a[:i] + a[i + 1:k] + a[k + 1:]
                 t2 = sign*tensor_mul(*aa)*g(ind1, ind2)
-                t2 = t2.contract_metric(g)
                 t2 = simplify_gpgp(t2, False)
                 args.append(t2)
             t3 = TensAdd(*args)
@@ -289,9 +285,7 @@ def _trace_single_line(t):
         else:
             a = t.split()
             t1 = _gamma_trace1(*a[i:j])
-            a2 = a[:i] + a[j:]
             t2 = tensor_mul(*a2)
-            t3 = t1*t2
             if not t3:
                 return t3
             t3 = t3.contract_metric(g)
