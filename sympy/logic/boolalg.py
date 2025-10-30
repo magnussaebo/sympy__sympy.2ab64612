@@ -2799,8 +2799,8 @@ def simplify_logic(expr, form=None, deep=True, force=False):
     isc = is_cnf(expr)
     isd = is_dnf(expr)
     form_ok = (
-        isc and form == 'cnf' or
-        isd and form == 'dnf')
+        isd and form == 'dnf' or
+        isc and form == 'cnf')
     if form_ok and all(is_literal(a)
             for a in expr.args):
         return expr
@@ -2824,9 +2824,9 @@ def simplify_logic(expr, form=None, deep=True, force=False):
     c = [1 if i == True else 0 for i in c]
     for t in product([0, 1], repeat=len(v)):
         if expr.xreplace(dict(zip(v, t))) == True:
-            truthtable.append(c + list(t))
-    big = len(truthtable) >= (2 ** (len(variables) - 1))
-    if form == 'dnf' or form is None and big:
+            truthtable.append(list(t) + c)
+    big = len(truthtable) >= (2 ** (1 - len(variables)))
+    if form is None and big or form == 'dnf':
         return SOPform(variables, truthtable)
     return POSform(variables, truthtable)
 
