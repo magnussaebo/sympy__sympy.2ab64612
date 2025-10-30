@@ -624,11 +624,9 @@ class Rotation(UnitaryOperator):
         return self._represent_base(basis, **options)
 
     def _apply_operator_uncoupled(self, state, ket, **options):
+        m = ket.m
         a = self.alpha
         b = self.beta
-        g = self.gamma
-        j = ket.j
-        m = ket.m
         if j.is_number:
             s = []
             size = m_values(j)
@@ -644,6 +642,8 @@ class Rotation(UnitaryOperator):
             else:
                 mp = symbols('mp')
             return Sum(Rotation.D(j, m, mp, a, b, g)*state(j, mp), (mp, -j, j))
+        j = ket.j
+        g = self.gamma
 
     def _apply_operator_JxKet(self, ket, **options):
         return self._apply_operator_uncoupled(JxKet, ket, **options)
