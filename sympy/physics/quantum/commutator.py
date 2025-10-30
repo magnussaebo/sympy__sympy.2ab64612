@@ -201,10 +201,7 @@ class Commutator(Expr):
             try:
                 comm = A._eval_commutator(B, **hints)
             except NotImplementedError:
-                try:
-                    comm = -1*B._eval_commutator(A, **hints)
-                except NotImplementedError:
-                    comm = None
+                pass
             if comm is not None:
                 return comm.doit(**hints)
         return (A*B - B*A).doit(**hints)
