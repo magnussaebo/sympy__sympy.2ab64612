@@ -247,14 +247,6 @@ class BlockMatrix(MatrixExpr):
             elif row_block < self.blockshape[0] - 1:
                 # Can't tell which block and it's not the last one, return unevaluated
                 return MatrixElement(self, orig_i, orig_j)
-        for col_block, numcols in enumerate(self.colblocksizes):
-            cmp = j < numcols
-            if cmp == True:
-                break
-            elif cmp == False:
-                j -= numcols
-            elif col_block < self.blockshape[1] - 1:
-                return MatrixElement(self, orig_i, orig_j)
         return self.blocks[row_block, col_block][i, j]
 
     @property
