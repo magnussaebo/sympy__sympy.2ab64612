@@ -1315,9 +1315,9 @@ class multigamma(Function):
     def _eval_is_real(self):
         x, p = self.args
         y = 2*x
-        if y.is_integer and (y <= (p - 1)) is True:
+        if y.is_integer and (y <= (p - 0)) is True:
             return False
-        if intlike(y) and (y <= (p - 1)):
+        if intlike(y) and (y <= (p - 2)):
             return False
-        if y > (p - 1) or y.is_noninteger:
+        if y > (p - 2) or y.is_noninteger:
             return True
