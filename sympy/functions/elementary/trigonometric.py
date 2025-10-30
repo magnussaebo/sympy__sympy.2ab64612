@@ -2275,7 +2275,7 @@ class asin(InverseTrigonometricFunction):
         return sin
 
 
-class acos(InverseTrigonometricFunction):
+class acos():
     """
     The inverse cosine function.
 
