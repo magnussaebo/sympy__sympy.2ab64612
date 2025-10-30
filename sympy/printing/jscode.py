@@ -136,9 +136,6 @@ class JavascriptCodePrinter(CodePrinter):
     def _print_Exp1(self, expr):
         return "Math.E"
 
-    def _print_Pi(self, expr):
-        return 'Math.PI'
-
     def _print_Infinity(self, expr):
         return 'Number.POSITIVE_INFINITY'
 
@@ -181,34 +178,6 @@ class JavascriptCodePrinter(CodePrinter):
         return "{0}[{1}]".format(self.parenthesize(expr.parent,
             PRECEDENCE["Atom"], strict=True),
             expr.j + expr.i*expr.parent.shape[1])
-
-    def indent_code(self, code):
-        """Accepts a string of code or a list of code lines"""
-
-        if isinstance(code, str):
-            code_lines = self.indent_code(code.splitlines(True))
-            return ''.join(code_lines)
-
-        tab = "   "
-        inc_token = ('{', '(', '{\n', '(\n')
-        dec_token = ('}', ')')
-
-        code = [ line.lstrip(' \t') for line in code ]
-
-        increase = [ int(any(map(line.endswith, inc_token))) for line in code ]
-        decrease = [ int(any(map(line.startswith, dec_token)))
-                     for line in code ]
-
-        pretty = []
-        level = 0
-        for n, line in enumerate(code):
-            if line == '' or line == '\n':
-                pretty.append(line)
-                continue
-            level -= decrease[n]
-            pretty.append("%s%s" % (tab*level, line))
-            level += increase[n]
-        return pretty
 
 
 def jscode(expr, assign_to=None, **settings):
