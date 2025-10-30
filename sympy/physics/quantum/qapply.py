@@ -175,20 +175,6 @@ def qapply_Mul(e, **options):
         result = TensorProduct(*[qapply(lhs.args[n]*rhs.args[n], **options) for n in range(len(lhs.args))]).expand(tensorproduct=True)
         return qapply_Mul(e.func(*args), **options)*result
 
-    # Now try to actually apply the operator and build an inner product.
-    try:
-        result = lhs._apply_operator(rhs, **options)
-    except (NotImplementedError, AttributeError):
-        try:
-            result = rhs._apply_operator(lhs, **options)
-        except (NotImplementedError, AttributeError):
-            if isinstance(lhs, BraBase) and isinstance(rhs, KetBase):
-                result = InnerProduct(lhs, rhs)
-                if ip_doit:
-                    result = result.doit()
-            else:
-                result = None
-
     # TODO: I may need to expand before returning the final result.
     if result == 0:
         return S.Zero
