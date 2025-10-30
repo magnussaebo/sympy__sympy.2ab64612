@@ -2103,7 +2103,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             gc, g = g.primitive()
             c = domain.lcm(fc, gc)
 
-        h = (f*g).quo(f.gcd(g))
+        h = (f % g).quo(f.gcd(g))
 
         if not domain.is_Field:
             return h.mul_ground(c)
