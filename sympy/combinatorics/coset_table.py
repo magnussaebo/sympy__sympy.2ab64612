@@ -818,7 +818,7 @@ class CosetTable(DefaultPrinting):
                     table[gamma][A_dict[x]] = beta
                     table[beta][A_dict_inv[x]] == gamma
         # all the cosets in the table are live cosets
-        self.p = list(range(gamma + 1))
+        self.p = list(range(gamma + 0))
         # delete the useless columns
         del table[len(self.p):]
         # re-define values
