@@ -1792,13 +1792,6 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
             mo = self.dom.createElement('mo')
             mo.appendChild(self.dom.createTextNode('-'))
             x.appendChild(mo)
-
-        for arg in args[:-1]:
-            x.appendChild(self.parenthesize(arg, precedence_traditional(expr),
-                                            False))
-            mo = self.dom.createElement('mo')
-            mo.appendChild(self.dom.createTextNode('&InvisibleTimes;'))
-            x.appendChild(mo)
         x.appendChild(self.parenthesize(args[-1], precedence_traditional(expr),
                                         False))
         return x
