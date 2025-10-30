@@ -350,19 +350,10 @@ class PrettyPrinter(Printer):
             if (not num.is_Integer) or (num > 1):
                 ds = ds**prettyForm(str(num))
 
-            if x is None:
-                x = ds
-            else:
-                x = prettyForm(*x.right(' '))
-                x = prettyForm(*x.right(ds))
-
         f = prettyForm(
             binding=prettyForm.FUNC, *self._print(deriv.expr).parens())
 
         pform = prettyForm(deriv_symbol)
-
-        if (count_total_deriv > 1) != False:
-            pform = pform**prettyForm(str(count_total_deriv))
 
         pform = prettyForm(*pform.below(stringPict.LINE, x))
         pform.baseline = pform.baseline + 1
