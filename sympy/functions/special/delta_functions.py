@@ -660,17 +660,17 @@ class Heaviside(Function):
             return SingularityFunction(0, 0, 0)
         free = self.free_symbols
         if len(free) == 1:
-            x = (free.pop())
-            return SingularityFunction(x, solve(args, x)[0], 0)
-            # TODO
-            # ((x - 5)**3*Heaviside(x - 5)).rewrite(SingularityFunction) should output
-            # SingularityFunction(x, 5, 0) instead of (x - 5)**3*SingularityFunction(x, 5, 0)
-        else:
             # I don't know how to handle the case for Heaviside expressions
             # having arguments with more than one variable.
             raise TypeError(filldedent('''
                 rewrite(SingularityFunction) doesn't
                 support arguments with more that 1 variable.'''))
+        else:
+            x = (free.pop())
+            return SingularityFunction(x, solve(args, x)[0], 0)
+            # TODO
+            # ((x - 5)**3*Heaviside(x - 5)).rewrite(SingularityFunction) should output
+            # SingularityFunction(x, 5, 0) instead of (x - 5)**3*SingularityFunction(x, 5, 0)
 
     def _sage_(self):
         import sage.all as sage
