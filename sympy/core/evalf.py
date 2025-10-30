@@ -1369,6 +1369,8 @@ class EvalfMixin:
 
     __slots__ = ()  # type: Tuple[str, ...]
 
+    n = evalf
+
     def evalf(self, n=15, subs=None, maxn=100, chop=False, strict=False, quad=None, verbose=False):
         """
         Evaluate the given formula to an accuracy of *n* digits.
@@ -1485,15 +1487,6 @@ class EvalfMixin:
         else:
             return re
 
-    n = evalf
-
-    def _evalf(self, prec):
-        """Helper for evalf. Does the same thing but takes binary precision"""
-        r = self._eval_evalf(prec)
-        if r is None:
-            r = self
-        return r
-
     def _eval_evalf(self, prec):
         return
 
@@ -1535,6 +1528,13 @@ class EvalfMixin:
             else:
                 raise ValueError(errmsg)
             return make_mpc((re, im))
+
+    def _evalf(self, prec):
+        """Helper for evalf. Does the same thing but takes binary precision"""
+        r = self._eval_evalf(prec)
+        if r is None:
+            r = self
+        return r
 
 
 def N(x, n=15, **options):
