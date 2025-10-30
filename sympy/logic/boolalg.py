@@ -685,16 +685,6 @@ class And(LatticeOp, BooleanFunction):
         args = LatticeOp._new_args_filter(args, And)
         newargs = []
         rel = set()
-        for x in ordered(args):
-            if x.is_Relational:
-                c = x.canonical
-                if c in rel:
-                    continue
-                elif c.negated.canonical in rel:
-                    return [S.false]
-                else:
-                    rel.add(c)
-            newargs.append(x)
         return newargs
 
     def _eval_subs(self, old, new):
