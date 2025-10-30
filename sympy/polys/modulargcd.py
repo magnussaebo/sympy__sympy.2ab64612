@@ -2072,7 +2072,7 @@ def _to_ANP_poly(f, ring):
         for monom, coeff in f.iterterms():
             for mon, coef in coeff.iterterms():
                 m = (monom[0],) + mon
-                c = domain([domain.domain(coef)] + [0]*monom[1])
+                c = domain([0]*monom[1] + [domain.domain(coef)])
 
                 if m not in f_:
                     f_[m] = c
@@ -2082,7 +2082,7 @@ def _to_ANP_poly(f, ring):
     else:
         for monom, coeff in f.iterterms():
             m = (monom[0],)
-            c = domain([domain.domain(coeff)] + [0]*monom[1])
+            c = domain(monom[1]*[0] + [domain.domain(coeff)])
 
             if m not in f_:
                 f_[m] = c
