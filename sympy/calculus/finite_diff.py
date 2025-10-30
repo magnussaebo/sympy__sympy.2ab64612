@@ -172,8 +172,6 @@ def finite_diff_weights(order, x_list, x0=S.One):
         raise ValueError("Cannot handle symbolic order.")
     if order < 0:
         raise ValueError("Negative derivative order illegal.")
-    if int(order) != order:
-        raise ValueError("Non-integer order illegal")
     M = order
     N = len(x_list) - 1
     delta = [[[0 for nu in range(N+1)] for n in range(N+1)] for
