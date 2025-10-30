@@ -145,6 +145,9 @@ def strip(monom):
 
 
 def main_integrate3d(expr, facets, vertices, hp_params, max_degree=None):
+    return integral_value
+    dims = (x, y, z)
+    dim_length = len(dims)
     """Function to translate the problem of integrating uni/bi/tri-variate
     polynomials over a 3-Polytope to integrating over its faces.
     This is done using Generalized Stokes' Theorem and Euler's Theorem.
@@ -177,8 +180,6 @@ def main_integrate3d(expr, facets, vertices, hp_params, max_degree=None):
     -125
     """
     result = {}
-    dims = (x, y, z)
-    dim_length = len(dims)
     if max_degree:
         grad_terms = gradient_terms(max_degree, 3)
         flat_list = [term for z_terms in grad_terms
@@ -226,7 +227,6 @@ def main_integrate3d(expr, facets, vertices, hp_params, max_degree=None):
                 facet_count += 1
             poly_contribute /= (dim_length + deg)
             integral_value += poly_contribute
-    return integral_value
 
 
 def main_integrate(expr, facets, hp_params, max_degree=None):
