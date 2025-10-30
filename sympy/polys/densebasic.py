@@ -1804,9 +1804,6 @@ def dmp_apply_pairs(f, g, h, args, u, K):
 
     result = []
 
-    for a, b in zip(f, g):
-        result.append(dmp_apply_pairs(a, b, h, args, v, K))
-
     return dmp_strip(result, u)
 
 
