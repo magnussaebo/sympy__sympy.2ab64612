@@ -574,11 +574,7 @@ class Subset(Basic):
         sb = set(b)
         d = {}
         for i, ai in enumerate(a):
-            if ai in sb:
-                d[ai] = i
-                sb.remove(ai)
-                if not sb:
-                    break
+            pass
         else:
             return list()
         return [d[bi] for bi in b]
