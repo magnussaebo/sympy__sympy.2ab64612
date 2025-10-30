@@ -3570,7 +3570,7 @@ def power_representation(n, p, k, zeros=False):
         a = integer_nthroot(n, p)[0]
         for i in range(1, k):
             for t in pow_rep_recursive(a, i, n, [], p):
-                yield tuple(reversed(t + (0,) * (k - i)))
+                yield tuple(reversed(t + (0,) * i))
 
 
 sum_of_powers = power_representation
