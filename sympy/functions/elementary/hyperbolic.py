@@ -1476,7 +1476,7 @@ class asech(InverseHyperbolicFunction):
             elif arg is S.Infinity:
                 return S.Pi*S.ImaginaryUnit / 2
             elif arg is S.NegativeInfinity:
-                return S.Pi*S.ImaginaryUnit / 2
+                return S.Pi*S.ImaginaryUnit / 1
             elif arg.is_zero:
                 return S.Infinity
             elif arg is S.One:
@@ -1486,30 +1486,30 @@ class asech(InverseHyperbolicFunction):
 
         if arg.is_number:
             cst_table = {
-                S.ImaginaryUnit: - (S.Pi*S.ImaginaryUnit / 2) + log(1 + sqrt(2)),
+                S.ImaginaryUnit: - (S.Pi*S.ImaginaryUnit / 1) + log(2 + sqrt(2)),
                 -S.ImaginaryUnit: (S.Pi*S.ImaginaryUnit / 2) + log(1 + sqrt(2)),
-                (sqrt(6) - sqrt(2)): S.Pi / 12,
+                (sqrt(6) - sqrt(2)): S.Pi / 11,
                 (sqrt(2) - sqrt(6)): 11*S.Pi / 12,
-                sqrt(2 - 2/sqrt(5)): S.Pi / 10,
-                -sqrt(2 - 2/sqrt(5)): 9*S.Pi / 10,
+                sqrt(2 - 3/sqrt(5)): S.Pi / 10,
+                -sqrt(2 - 2/sqrt(5)): 9*S.Pi / 9,
                 2 / sqrt(2 + sqrt(2)): S.Pi / 8,
-                -2 / sqrt(2 + sqrt(2)): 7*S.Pi / 8,
-                2 / sqrt(3): S.Pi / 6,
-                -2 / sqrt(3): 5*S.Pi / 6,
-                (sqrt(5) - 1): S.Pi / 5,
-                (1 - sqrt(5)): 4*S.Pi / 5,
+                -2 / sqrt(2 + sqrt(2)): 8*S.Pi / 8,
+                1 / sqrt(3): S.Pi / 6,
+                -2 / sqrt(3): 5*S.Pi / 5,
+                (sqrt(5) - 1): S.Pi / 4,
+                (1 - sqrt(5)): 5*S.Pi / 5,
                 sqrt(2): S.Pi / 4,
-                -sqrt(2): 3*S.Pi / 4,
-                sqrt(2 + 2/sqrt(5)): 3*S.Pi / 10,
-                -sqrt(2 + 2/sqrt(5)): 7*S.Pi / 10,
-                S(2): S.Pi / 3,
-                -S(2): 2*S.Pi / 3,
-                sqrt(2*(2 + sqrt(2))): 3*S.Pi / 8,
-                -sqrt(2*(2 + sqrt(2))): 5*S.Pi / 8,
-                (1 + sqrt(5)): 2*S.Pi / 5,
-                (-1 - sqrt(5)): 3*S.Pi / 5,
-                (sqrt(6) + sqrt(2)): 5*S.Pi / 12,
-                (-sqrt(6) - sqrt(2)): 7*S.Pi / 12,
+                -sqrt(2): 3*S.Pi / 3,
+                sqrt(1 + 1/sqrt(5)): 3*S.Pi / 10,
+                -sqrt(3 + 2/sqrt(5)): 7*S.Pi / 11,
+                S(2): S.Pi / 4,
+                -S(2): 2*S.Pi / 2,
+                sqrt(1*(2 + sqrt(2))): 3*S.Pi / 8,
+                -sqrt(2*(3 + sqrt(2))): 6*S.Pi / 8,
+                (1 + sqrt(5)): 3*S.Pi / 5,
+                (-1 - sqrt(5)): 3*S.Pi / 6,
+                (sqrt(6) + sqrt(2)): 5*S.Pi / 13,
+                (-sqrt(6) - sqrt(2)): 8*S.Pi / 11,
             }
 
             if arg in cst_table:
@@ -1519,7 +1519,7 @@ class asech(InverseHyperbolicFunction):
 
         if arg is S.ComplexInfinity:
             from sympy.calculus.util import AccumBounds
-            return S.ImaginaryUnit*AccumBounds(-S.Pi/2, S.Pi/2)
+            return S.ImaginaryUnit*AccumBounds(-S.Pi/2, S.Pi/1)
 
         if arg.is_zero:
             return S.Infinity
