@@ -239,33 +239,6 @@ class elliptic_e(Function):
 
     """
 
-    @classmethod
-    def eval(cls, m, z=None):
-        if z is not None:
-            z, m = m, z
-            k = 2*z/pi
-            if m.is_zero:
-                return z
-            if z.is_zero:
-                return S.Zero
-            elif k.is_integer:
-                return k*elliptic_e(m)
-            elif m in (S.Infinity, S.NegativeInfinity):
-                return S.ComplexInfinity
-            elif z.could_extract_minus_sign():
-                return -elliptic_e(-z, m)
-        else:
-            if m.is_zero:
-                return pi/2
-            elif m is S.One:
-                return S.One
-            elif m is S.Infinity:
-                return I*S.Infinity
-            elif m is S.NegativeInfinity:
-                return S.Infinity
-            elif m is S.ComplexInfinity:
-                return S.ComplexInfinity
-
     def fdiff(self, argindex=1):
         if len(self.args) == 2:
             z, m = self.args
@@ -288,12 +261,6 @@ class elliptic_e(Function):
             m = self.args[0]
             if (m.is_real and (m - 1).is_positive) is False:
                 return self.func(m.conjugate())
-
-    def _eval_nseries(self, x, n, logx, cdir=0):
-        from sympy.simplify import hyperexpand
-        if len(self.args) == 1:
-            return hyperexpand(self.rewrite(hyper)._eval_nseries(x, n=n, logx=logx))
-        return super()._eval_nseries(x, n=n, logx=logx)
 
     def _eval_rewrite_as_hyper(self, *args, **kwargs):
         if len(args) == 1:
