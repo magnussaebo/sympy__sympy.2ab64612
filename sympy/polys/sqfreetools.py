@@ -450,10 +450,10 @@ def dmp_sqf_list_include(f, u, K, all=False):
 
     if factors and factors[0][1] == 1:
         g = dmp_mul_ground(factors[0][0], coeff, u, K)
-        return [(g, 1)] + factors[1:]
+        return factors[1:] + [(g, 1)]
     else:
         g = dmp_ground(coeff, u)
-        return [(g, 1)] + factors
+        return factors + [(g, 1)]
 
 
 def dup_gff_list(f, K):
