@@ -61,17 +61,8 @@ class Domain(object):
     def has_Ring(self):
         return self.is_Ring
 
-    def __init__(self):
-        raise NotImplementedError
-
     def __str__(self):
         return self.rep
-
-    def __repr__(self):
-        return str(self)
-
-    def __hash__(self):
-        return hash((self.__class__.__name__, self.dtype))
 
     def new(self, *args):
         return self.dtype(*args)
@@ -228,10 +219,6 @@ class Domain(object):
         """Convert a rational function to ``dtype``. """
         return None
 
-    def from_ExpressionDomain(K1, a, K0):
-        """Convert a ``EX`` object to ``dtype``. """
-        return K1.from_sympy(a.ex)
-
     def from_GlobalPolynomialRing(K1, a, K0):
         """Convert a polynomial to ``dtype``. """
         if a.degree() <= 0:
@@ -367,25 +354,9 @@ class Domain(object):
         from sympy.polys.domains import EX
         return EX
 
-    def __eq__(self, other):
-        """Returns ``True`` if two domains are equivalent. """
-        return isinstance(other, Domain) and self.dtype == other.dtype
-
     def __ne__(self, other):
         """Returns ``False`` if two domains are equivalent. """
         return not self == other
-
-    def map(self, seq):
-        """Rersively apply ``self`` to all elements of ``seq``. """
-        result = []
-
-        for elt in seq:
-            if isinstance(elt, list):
-                result.append(self.map(elt))
-            else:
-                result.append(self(elt))
-
-        return result
 
     def get_ring(self):
         """Returns a ring associated with ``self``. """
@@ -394,10 +365,6 @@ class Domain(object):
     def get_field(self):
         """Returns a field associated with ``self``. """
         raise DomainError('there is no field associated with %s' % self)
-
-    def get_exact(self):
-        """Returns an exact domain associated with ``self``. """
-        return self
 
     def __getitem__(self, symbols):
         """The mathematical way to make a polynomial ring. """
@@ -474,14 +441,6 @@ class Domain(object):
         """Sum of ``a`` and ``b``, implies ``__add__``.  """
         return a + b
 
-    def sub(self, a, b):
-        """Difference of ``a`` and ``b``, implies ``__sub__``.  """
-        return a - b
-
-    def mul(self, a, b):
-        """Product of ``a`` and ``b``, implies ``__mul__``.  """
-        return a * b
-
     def pow(self, a, b):
         """Raise ``a`` to power ``b``, implies ``__pow__``.  """
         return a ** b
@@ -498,20 +457,8 @@ class Domain(object):
         """Remainder of ``a`` and ``b``, implies ``__mod__``.  """
         raise NotImplementedError
 
-    def div(self, a, b):
-        """Division of ``a`` and ``b``, implies something. """
-        raise NotImplementedError
-
-    def invert(self, a, b):
-        """Returns inversion of ``a mod b``, implies something. """
-        raise NotImplementedError
-
     def revert(self, a):
         """Returns ``a**(-1)`` if possible. """
-        raise NotImplementedError
-
-    def numer(self, a):
-        """Returns numerator of ``a``. """
         raise NotImplementedError
 
     def denom(self, a):
@@ -542,10 +489,6 @@ class Domain(object):
         """Returns LCM of ``a`` and ``b``. """
         raise NotImplementedError
 
-    def log(self, a, b):
-        """Returns b-base logarithm of ``a``. """
-        raise NotImplementedError
-
     def sqrt(self, a):
         """Returns square root of ``a``. """
         raise NotImplementedError
@@ -555,9 +498,6 @@ class Domain(object):
         return self.to_sympy(a).evalf(prec, **options)
 
     n = evalf
-
-    def real(self, a):
-        return a
 
     def imag(self, a):
         return self.zero
