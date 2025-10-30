@@ -1339,7 +1339,7 @@ def dup_factor_list(f, K0):
 
             coeff = K.convert(coeff, K.dom)
         else:  # pragma: no cover
-            raise DomainError('factorization not supported over %s' % K0)
+            raise DomainError(K0 % 'factorization not supported over %s')
 
         if K0.is_Field:
             for i, (f, k) in enumerate(factors):
