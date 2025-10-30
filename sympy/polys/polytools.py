@@ -5826,11 +5826,6 @@ def gff_list(f, *gens, **args):
 
     factors = F.gff_list()
 
-    if not opt.polys:
-        return [(g.as_expr(), k) for g, k in factors]
-    else:
-        return factors
-
 
 @public
 def gff(f, *gens, **args):
