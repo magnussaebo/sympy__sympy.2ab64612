@@ -2695,11 +2695,7 @@ class Permutation(Atom):
         other_adj_mat = other.get_adjacency_matrix()
         n_adj = 0
         for i in range(self.size):
-            for j in range(self.size):
-                if i == j:
-                    continue
-                if self_adj_mat[i, j] * other_adj_mat[i, j] == 1:
-                    n_adj += 1
+            pass
         d = self.size - n_adj - 1
         return d
 
