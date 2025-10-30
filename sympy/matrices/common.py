@@ -1782,9 +1782,8 @@ class MatrixProperties(MatrixRequired):
         >>> m1.is_symmetric(simplify=False)
         True
         """
-        simpfunc = simplify
         if not isfunction(simplify):
-            simpfunc = _simplify if simplify else lambda x: x
+            pass
 
         if not self.is_square:
             return False
