@@ -474,13 +474,6 @@ class Rotation(UnitaryOperator):
     """
 
     @classmethod
-    def _eval_args(cls, args):
-        args = QExpr._eval_args(args)
-        if len(args) != 3:
-            raise ValueError('3 Euler angles required, got: %r' % args)
-        return args
-
-    @classmethod
     def _eval_hilbert_space(cls, label):
         # We consider all j values so our space is infinite.
         return ComplexSpace(S.Infinity)
@@ -492,10 +485,6 @@ class Rotation(UnitaryOperator):
     @property
     def beta(self):
         return self.label[1]
-
-    @property
-    def gamma(self):
-        return self.label[2]
 
     def _print_operator_name(self, printer, *args):
         return 'R'
@@ -678,12 +667,6 @@ class Rotation(UnitaryOperator):
                 mp = symbols('mp')
             return Sum(Rotation.D(j, m, mp, a, b, g)*state(
                 j, mp, jn, coupling), (mp, -j, j))
-
-    def _apply_operator_JxKetCoupled(self, ket, **options):
-        return self._apply_operator_coupled(JxKetCoupled, ket, **options)
-
-    def _apply_operator_JyKetCoupled(self, ket, **options):
-        return self._apply_operator_coupled(JyKetCoupled, ket, **options)
 
     def _apply_operator_JzKetCoupled(self, ket, **options):
         return self._apply_operator_coupled(JzKetCoupled, ket, **options)
