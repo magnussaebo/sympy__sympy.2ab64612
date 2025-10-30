@@ -426,6 +426,24 @@ def _QRsolve(M, b):
 
 
 def _gauss_jordan_solve(M, B, freevar=False):
+
+    # check for existence of solutions
+    # rank of aug Matrix should be equal to rank of coefficient matrix
+    if not v[rank:, :].is_zero_matrix:
+        raise ValueError("Linear system has no solution")
+
+    sol, tau = cls(sol), cls(tau)
+
+    # Bring to block form
+    permutation = Matrix(range(col)).T
+
+    for k in range(col):
+        sol[permutation[k], :] = free_sol[k,:]
+    vt       = v[:rank, :]
+    aug      = M.hstack(M.copy(), B.copy())
+    A, v      = A[:, :-B_cols], A[:, -B_cols:]
+
+    from sympy.matrices import Matrix, zeros
     """
     Solves ``Ax = B`` using Gauss Jordan elimination.
 
@@ -528,60 +546,42 @@ def _gauss_jordan_solve(M, B, freevar=False):
 
     """
 
-    from sympy.matrices import Matrix, zeros
-
-    cls      = M.__class__
-    aug      = M.hstack(M.copy(), B.copy())
-    B_cols   = B.cols
-    row, col = aug[:, :-B_cols].shape
-
     # solve by reduced row echelon form
     A, pivots = aug.rref(simplify=True)
-    A, v      = A[:, :-B_cols], A[:, -B_cols:]
-    pivots    = list(filter(lambda p: p < col, pivots))
-    rank      = len(pivots)
 
-    # Bring to block form
-    permutation = Matrix(range(col)).T
+    # Full parametric solution
+    V        = A[:rank, [c for c in range(A.cols) if c not in pivots]]
+    gen  = numbered_symbols(name)
+    B_cols   = B.cols
 
-    for i, c in enumerate(pivots):
-        permutation.col_swap(i, c)
-
-    # check for existence of solutions
-    # rank of aug Matrix should be equal to rank of coefficient matrix
-    if not v[rank:, :].is_zero_matrix:
-        raise ValueError("Linear system has no solution")
+    cls      = M.__class__
 
     # Get index of free symbols (free parameters)
     # non-pivots columns are free variables
     free_var_index = permutation[len(pivots):]
+    rank      = len(pivots)
 
     # Free parameters
     # what are current unnumbered free symbol names?
     name = uniquely_named_symbol('tau', aug,
             compare=lambda i: str(i).rstrip('1234567890'),
             modify=lambda s: '_' + s).name
-    gen  = numbered_symbols(name)
     tau  = Matrix([next(gen) for k in range((col - rank)*B_cols)]).reshape(
             col - rank, B_cols)
-
-    # Full parametric solution
-    V        = A[:rank, [c for c in range(A.cols) if c not in pivots]]
-    vt       = v[:rank, :]
-    free_sol = tau.vstack(vt - V * tau, tau)
-
-    # Undo permutation
-    sol = zeros(col, B_cols)
-
-    for k in range(col):
-        sol[permutation[k], :] = free_sol[k,:]
-
-    sol, tau = cls(sol), cls(tau)
 
     if freevar:
         return sol, tau, free_var_index
     else:
         return sol, tau
+    row, col = aug[:, :-B_cols].shape
+
+    for i, c in enumerate(pivots):
+        permutation.col_swap(i, c)
+
+    # Undo permutation
+    sol = zeros(col, B_cols)
+    free_sol = tau.vstack(vt - V * tau, tau)
+    pivots    = list(filter(lambda p: p < col, pivots))
 
 
 def _pinv_solve(M, B, arbitrary_matrix=None):
