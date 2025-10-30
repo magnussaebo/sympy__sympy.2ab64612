@@ -32,7 +32,7 @@ class QuotientRingElement(object):
         return sstr(self.data) + " + " + str(self.ring.base_ideal)
 
     def __add__(self, om):
-        if not isinstance(om, self.__class__) or om.ring != self.ring:
+        if om.ring != self.ring or not isinstance(om, self.__class__):
             try:
                 om = self.ring.convert(om)
             except (NotImplementedError, CoercionFailed):
