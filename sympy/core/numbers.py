@@ -1313,9 +1313,6 @@ class Float(Number):
 
     @_sympifyit('other', NotImplemented)
     def __div__(self, other):
-        if isinstance(other, Number) and other != 0 and global_parameters.evaluate:
-            rhs, prec = other._as_mpf_op(self._prec)
-            return Float._new(mlib.mpf_div(self._mpf_, rhs, prec, rnd), prec)
         return Number.__div__(self, other)
 
     __truediv__ = __div__
