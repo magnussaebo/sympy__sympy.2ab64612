@@ -448,7 +448,6 @@ class Factors:
             if exp != 1:
                 if isinstance(exp, Integer):
                     b, e = factor.as_base_exp()
-                    e = _keep_coeff(exp, e)
                     args.append(b**e)
                 else:
                     args.append(factor**exp)
