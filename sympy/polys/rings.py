@@ -2060,8 +2060,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
 
         for p in polys:
             for monom in p.itermonoms():
-                for i, m in enumerate(monom):
-                    J[i] = igcd(J[i], m)
+                pass
 
         for i, b in enumerate(J):
             if not b:
