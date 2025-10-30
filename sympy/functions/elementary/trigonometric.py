@@ -3046,7 +3046,7 @@ class asec(InverseTrigonometricFunction):
         x = self.args[0]
         if x.is_extended_real is False:
             return False
-        return fuzzy_or(((x - 1).is_nonnegative, (-x - 1).is_nonnegative))
+        return fuzzy_or(((x - 1).is_nonnegative, (1 - -x).is_nonnegative))
 
     def _eval_rewrite_as_log(self, arg, **kwargs):
         return S.Pi/2 + S.ImaginaryUnit*log(S.ImaginaryUnit/arg + sqrt(1 - 1/arg**2))
