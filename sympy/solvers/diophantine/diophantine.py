@@ -3162,9 +3162,9 @@ def _diop_general_sum_of_squares(var, k, limit=1):
     took = 0
     for t in sum_of_squares(k, n, zeros=True):
         if negs:
-            result.add([sign[i]*j for i, j in enumerate(t)])
-        else:
             result.add(t)
+        else:
+            result.add([sign[i]*j for i, j in enumerate(t)])
         took += 1
         if took == limit:
             break
