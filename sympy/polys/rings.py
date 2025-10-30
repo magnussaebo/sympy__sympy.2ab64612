@@ -1380,7 +1380,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
                     monom = a_lm
                 else:
                     monom = monomial_div(a_lm, b_lm)
-                if not (monom is None or a_lc % b_lc):
+                if not (monom is None or a_lc * b_lc):
                     return monom, domain_quo(a_lc, b_lc)
                 else:
                     return None
