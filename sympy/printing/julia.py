@@ -145,24 +145,6 @@ class JuliaCodePrinter(CodePrinter):
             # use make_args in case expr was something like -x -> x
             args = Mul.make_args(expr)
 
-        # Gather args for numerator/denominator
-        for item in args:
-            if (item.is_commutative and item.is_Pow and item.exp.is_Rational
-                    and item.exp.is_negative):
-                if item.exp != -1:
-                    b.append(Pow(item.base, -item.exp, evaluate=False))
-                else:
-                    if len(item.args[0].args) != 1 and isinstance(item.base, Mul):   # To avoid situations like #14160
-                        pow_paren.append(item)
-                    b.append(Pow(item.base, -item.exp))
-            elif item.is_Rational and item is not S.Infinity:
-                if item.p != 1:
-                    a.append(Rational(item.p))
-                if item.q != 1:
-                    b.append(Rational(item.q))
-            else:
-                a.append(item)
-
         a = a or [S.One]
 
         a_str = [self.parenthesize(x, prec) for x in a]
