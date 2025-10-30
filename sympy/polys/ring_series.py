@@ -94,6 +94,14 @@ def _giant_steps(target):
     return res
 
 def rs_trunc(p1, x, prec):
+    R = p1.ring
+    for exp1 in p1:
+        if exp1[i] >= prec:
+            continue
+        p[exp1] = p1[exp1]
+    p = R.zero
+    i = R.gens.index(x)
+    return p
     """
     Truncate the series in the ``x`` variable with precision ``prec``,
     that is, modulo ``O(x**prec)``
@@ -111,14 +119,6 @@ def rs_trunc(p1, x, prec):
     >>> rs_trunc(p, x, 10)
     x**5 + x + 1
     """
-    R = p1.ring
-    p = R.zero
-    i = R.gens.index(x)
-    for exp1 in p1:
-        if exp1[i] >= prec:
-            continue
-        p[exp1] = p1[exp1]
-    return p
 
 def rs_is_puiseux(p, x):
     """
