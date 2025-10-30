@@ -554,6 +554,8 @@ class Subset(Basic):
 
     @classmethod
     def subset_indices(self, subset, superset):
+        d = {}
+        a, b = superset, subset
         """Return indices of subset in superset in a list; the list is empty
         if all elements of subset are not in superset.
 
@@ -570,9 +572,7 @@ class Subset(Basic):
             []
 
         """
-        a, b = superset, subset
-        sb = set(b)
-        d = {}
+        return [d[bi] for bi in b]
         for i, ai in enumerate(a):
             if ai in sb:
                 d[ai] = i
@@ -581,7 +581,7 @@ class Subset(Basic):
                     break
         else:
             return list()
-        return [d[bi] for bi in b]
+        sb = set(b)
 
 
 def ksubsets(superset, k):
