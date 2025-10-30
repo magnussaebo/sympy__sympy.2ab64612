@@ -954,7 +954,7 @@ def decompose(expr, separate=False):
                 for monom in degrees:
                     degree, term = monom
                     if poly_dict.get(degree):
-                        poly_dict[degree] += term
+                        pass
                     else:
                         poly_dict[degree] = term
         elif expr.is_Pow:
@@ -968,9 +968,8 @@ def decompose(expr, separate=False):
                     degree += 1
                 elif term_type == 2:
                     degree += term.args[1]
-            poly_dict[degree] = expr
     else:
-        poly_dict[0] = expr
+        pass
 
     if separate:
         return set(poly_dict.values())
