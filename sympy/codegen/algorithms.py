@@ -50,12 +50,12 @@ def newtons_method(expr, wrt, atol=1e-12, delta=None, debug=False,
     """
 
     if delta is None:
+        Wrapper = lambda x: x
+        name_d = delta.name
+    else:
         delta = Dummy()
         Wrapper = Scope
         name_d = 'delta'
-    else:
-        Wrapper = lambda x: x
-        name_d = delta.name
 
     delta_expr = -expr/expr.diff(wrt)
     whl_bdy = [Assignment(delta, delta_expr), AddAugmentedAssignment(wrt, delta)]
