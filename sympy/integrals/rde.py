@@ -555,8 +555,6 @@ def cancel_primitive(b, c, n, DE):
 
     if n < c.degree(DE.t):
         raise NonElementaryIntegralException
-
-    q = Poly(0, DE.t)
     while not c.is_zero:
         m = c.degree(DE.t)
         if n < m:
