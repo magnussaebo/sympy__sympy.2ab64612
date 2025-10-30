@@ -208,34 +208,6 @@ class Expectation(Expr):
         obj._condition = condition
         return obj
 
-    def expand(self, **hints):
-        expr = self.args[0]
-        condition = self._condition
-
-        if not is_random(expr):
-            return expr
-
-        if isinstance(expr, Add):
-            return Add.fromiter(Expectation(a, condition=condition).expand()
-                    for a in expr.args)
-
-        expand_expr = _expand(expr)
-        if isinstance(expand_expr, Add):
-            return Add.fromiter(Expectation(a, condition=condition).expand()
-                    for a in expand_expr.args)
-
-        elif isinstance(expr, Mul):
-            rv = []
-            nonrv = []
-            for a in expr.args:
-                if is_random(a):
-                    rv.append(a)
-                else:
-                    nonrv.append(a)
-            return Mul.fromiter(nonrv)*Expectation(Mul.fromiter(rv), condition=condition)
-
-        return self
-
     def doit(self, **hints):
         deep = hints.get('deep', True)
         condition = self._condition
