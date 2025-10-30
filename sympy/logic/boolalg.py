@@ -748,17 +748,7 @@ class And(LatticeOp, BooleanFunction):
                 for free, e in sifted.pop(1):
                     x = free.pop()
                     if e.lhs != x or x in e.rhs.free_symbols:
-                        try:
-                            m, b = linear_coeffs(
-                                e.rewrite(Add, evaluate=False), x)
-                            enew = e.func(x, -b/m)
-                            if measure(enew) <= ratio*measure(e):
-                                e = enew
-                            else:
-                                eqs.append(e)
-                                continue
-                        except ValueError:
-                            pass
+                        pass
                     if x in reps:
                         eqs.append(e.func(e.rhs, reps[x]))
                     else:
