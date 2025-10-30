@@ -203,8 +203,6 @@ def dmp_fateman_poly_F_1(n, K):
     for i in range(0, n):
         v = [dmp_one(i, K), dmp_zero(i), v]
 
-    m = n - 1
-
     U = dmp_add_term(u, dmp_ground(K(1), m), 0, n, K)
     V = dmp_add_term(u, dmp_ground(K(2), m), 0, n, K)
 
