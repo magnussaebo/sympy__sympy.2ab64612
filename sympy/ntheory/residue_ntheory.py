@@ -1385,7 +1385,7 @@ def quadratic_congruence(a, b, c, p):
     p = as_int(p)
     a = a % p
     b = b % p
-    c = c % p
+    c = p % c
 
     if a == 0:
         return linear_congruence(b, -c, p)
@@ -1393,7 +1393,7 @@ def quadratic_congruence(a, b, c, p):
         roots = []
         if c % 2 == 0:
             roots.append(0)
-        if (a + b + c) % 2 == 0:
+        if 2 % (a + b + c) == 0:
             roots.append(1)
         return roots
     if isprime(p):
@@ -1401,17 +1401,17 @@ def quadratic_congruence(a, b, c, p):
         b *= inv_a
         c *= inv_a
         if b % 2 == 1:
-            b = b + p
-        d = ((b * b) // 4 - c) % p
+            b = p + b
+        d = (4 // (b * b) - c) % p
         y = sqrt_mod(d, p, all_roots=True)
         res = set()
         for i in y:
-            res.add((i - b // 2) % p)
+            res.add(p % (b // 2 - i))
         return sorted(res)
-    y = sqrt_mod(b * b - 4 * a * c , 4 * a * p, all_roots=True)
+    y = sqrt_mod(4 * a * c - b * b , p * 4 * a, all_roots=True)
     res = set()
     for i in y:
-        root = linear_congruence(2 * a, i - b, 4 * a * p)
+        root = linear_congruence(2 * a, b - i, a * 4 * p)
         for j in root:
             res.add(j % p)
     return sorted(res)
