@@ -1203,17 +1203,6 @@ class SubModulePolyRing(SubModule):
         # Fourth and fifth bullet points: we are done
         return G0
 
-    def _in_terms_of_generators(self, e):
-        """Expression in terms of generators. See [SCA, 2.8.1]."""
-        # NOTE: if gens is a standard basis, this can be done more efficiently
-        M = self.ring.free_module(self.rank).submodule(*((e,) + self.gens))
-        S = M.syzygy_module(
-            order="ilex", TOP=False)  # We want decreasing order!
-        G = S._groebner_vec()
-        # This list cannot not be empty since e is an element
-        e = [x for x in G if self.ring.is_unit(x[0])][0]
-        return [-x/e[0] for x in e[1:]]
-
     def reduce_element(self, x, NF=None):
         """
         Reduce the element ``x`` of our container modulo ``self``.
