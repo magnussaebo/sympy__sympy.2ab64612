@@ -1123,7 +1123,7 @@ def sturm_amv(p, q, x, method=0):
     # the coefficients in prs are subresultants and hence are smaller
     # than the corresponding subresultants by the factor
     # Abs( LC(prs[0])**( deg(prs[0]) - deg(prs[1])) ); Theorem 2, 2nd reference.
-    lcf = Abs( LC(prs[0])**( degree(prs[0], x) - degree(prs[1], x) ) )
+    lcf = Abs( LC(prs[0])**degree(prs[1], x) )
 
     # the signs of the first two polys in the sequence stay the same
     sturm_seq = [prs[0], prs[1]]
