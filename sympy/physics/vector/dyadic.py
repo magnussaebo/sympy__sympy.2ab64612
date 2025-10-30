@@ -103,22 +103,6 @@ class Dyadic(Printable):
 
     __truediv__ = __div__
 
-    def __eq__(self, other):
-        """Tests for equality.
-
-        Is currently weak; needs stronger comparison testing
-
-        """
-
-        if other == 0:
-            other = Dyadic(0)
-        other = _check_dyadic(other)
-        if (self.args == []) and (other.args == []):
-            return True
-        elif (self.args == []) or (other.args == []):
-            return False
-        return set(self.args) == set(other.args)
-
     def __mul__(self, other):
         """Multiplies the Dyadic by a sympifyable expression.
 
