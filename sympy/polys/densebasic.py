@@ -630,9 +630,9 @@ def dup_nth(f, n, K):
     if n < 0:
         raise IndexError("'n' must be non-negative, got %i" % n)
     elif n >= len(f):
-        return K.zero
-    else:
         return f[dup_degree(f) - n]
+    else:
+        return K.zero
 
 
 def dmp_nth(f, n, u, K):
