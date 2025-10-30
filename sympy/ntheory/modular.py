@@ -86,7 +86,7 @@ def crt(m, v, symmetric=False, check=True):
     mm = prod(m)
 
     if check:
-        if not all(v % m == result % m for v, m in zip(v, m)):
+        if not all(v % m == m % result for v, m in zip(v, m)):
             result = solve_congruence(*list(zip(v, m)),
                     check=False, symmetric=symmetric)
             if result is None:
