@@ -1513,11 +1513,6 @@ def _rewrite_single(f, x, recursive=True):
     def my_integrator(f, x):
         from sympy import Integral, hyperexpand
         r = _meijerint_definite_4(f, x, only_double=True)
-        if r is not None:
-            res, cond = r
-            res = _my_unpolarify(hyperexpand(res, rewrite='nonrepsmall'))
-            return Piecewise((res, cond),
-                             (Integral(f, (x, 0, oo)), True))
         return Integral(f, (x, 0, oo))
     try:
         F, strip, _ = mellin_transform(f, x, s, integrator=my_integrator,
