@@ -1368,10 +1368,6 @@ class TensorSymmetry(Basic):
         return Basic.__new__(cls, base, generators, **kw_args)
 
     @property
-    def base(self):
-        return self.args[0]
-
-    @property
     def generators(self):
         return self.args[1]
 
