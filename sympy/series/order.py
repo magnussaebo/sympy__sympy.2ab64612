@@ -326,86 +326,6 @@ class Order(Expr):
     def getO(self):
         return self
 
-    @cacheit
-    def contains(self, expr):
-        r"""
-        Return True if expr belongs to Order(self.expr, \*self.variables).
-        Return False if self belongs to expr.
-        Return None if the inclusion relation cannot be determined
-        (e.g. when self and expr have different symbols).
-        """
-        from sympy import powsimp
-        if expr.is_zero:
-            return True
-        if expr is S.NaN:
-            return False
-        point = self.point[0] if self.point else S.Zero
-        if expr.is_Order:
-            if (any(p != point for p in expr.point) or
-                   any(p != point for p in self.point)):
-                return None
-            if expr.expr == self.expr:
-                # O(1) + O(1), O(1) + O(1, x), etc.
-                return all([x in self.args[1:] for x in expr.args[1:]])
-            if expr.expr.is_Add:
-                return all([self.contains(x) for x in expr.expr.args])
-            if self.expr.is_Add and point.is_zero:
-                return any([self.func(x, *self.args[1:]).contains(expr)
-                            for x in self.expr.args])
-            if self.variables and expr.variables:
-                common_symbols = tuple(
-                    [s for s in self.variables if s in expr.variables])
-            elif self.variables:
-                common_symbols = self.variables
-            else:
-                common_symbols = expr.variables
-            if not common_symbols:
-                return None
-            if (self.expr.is_Pow and len(self.variables) == 1
-                and self.variables == expr.variables):
-                    symbol = self.variables[0]
-                    other = expr.expr.as_independent(symbol, as_Add=False)[1]
-                    if (other.is_Pow and other.base == symbol and
-                        self.expr.base == symbol):
-                            if point.is_zero:
-                                rv = (self.expr.exp - other.exp).is_nonpositive
-                            if point.is_infinite:
-                                rv = (self.expr.exp - other.exp).is_nonnegative
-                            if rv is not None:
-                                return rv
-
-            r = None
-            ratio = self.expr/expr.expr
-            ratio = powsimp(ratio, deep=True, combine='exp')
-            for s in common_symbols:
-                from sympy.series.limits import Limit
-                l = Limit(ratio, s, point).doit(heuristics=False)
-                if not isinstance(l, Limit):
-                    l = l != 0
-                else:
-                    l = None
-                if r is None:
-                    r = l
-                else:
-                    if r != l:
-                        return
-            return r
-
-        if self.expr.is_Pow and len(self.variables) == 1:
-            symbol = self.variables[0]
-            other = expr.as_independent(symbol, as_Add=False)[1]
-            if (other.is_Pow and other.base == symbol and
-                self.expr.base == symbol):
-                    if point.is_zero:
-                        rv = (self.expr.exp - other.exp).is_nonpositive
-                    if point.is_infinite:
-                        rv = (self.expr.exp - other.exp).is_nonnegative
-                    if rv is not None:
-                        return rv
-
-        obj = self.func(expr, *self.args[1:])
-        return self.contains(obj)
-
     def __contains__(self, other):
         result = self.contains(other)
         if result is None:
@@ -457,17 +377,10 @@ class Order(Expr):
         if expr is not None:
             return self.func(expr, *self.args[1:])
 
-    def _eval_derivative(self, x):
-        return self.func(self.expr.diff(x), *self.args[1:]) or self
-
     def _eval_transpose(self):
         expr = self.expr._eval_transpose()
         if expr is not None:
             return self.func(expr, *self.args[1:])
-
-    def _sage_(self):
-        #XXX: SAGE doesn't have Order yet. Let's return 0 instead.
-        return Rational(0)._sage_()
 
     def __neg__(self):
         return self
