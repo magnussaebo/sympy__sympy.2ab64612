@@ -850,48 +850,8 @@ class Parallel(Basic):
         else:
             raise ValueError("This transfer function expression is invalid.")
 
-    def __mul__(self, other):
-        if isinstance(other, (TransferFunction, Parallel)):
-            if not self.var == other.var:
-                raise ValueError("All the transfer functions should use the same complex variable "
-                    "of the Laplace transform.")
-            return Series(self, other)
-        elif isinstance(other, Series):
-            if not self.var == other.var:
-                raise ValueError("All the transfer functions should use the same complex variable "
-                    "of the Laplace transform.")
-            arg_list = list(other.args)
-            return Series(self, *arg_list)
-        else:
-            raise ValueError("This transfer function expression is invalid.")
-
     def __neg__(self):
         return Series(TransferFunction(-1, 1, self.var), self)
-
-    @property
-    def is_proper(self):
-        """
-        Returns True if degree of the numerator polynomial of the resultant transfer
-        function is less than or equal to degree of the denominator polynomial of
-        the same, else False.
-
-        Examples
-        ========
-
-        >>> from sympy.abc import s, p, a, b
-        >>> from sympy.physics.control.lti import TransferFunction, Parallel
-        >>> tf1 = TransferFunction(b*s**2 + p**2 - a*p + s, b - p**2, s)
-        >>> tf2 = TransferFunction(p**2 - 4*p, p**3 + 3*s + 2, s)
-        >>> tf3 = TransferFunction(s, s**2 + s + 1, s)
-        >>> P1 = Parallel(-tf2, tf1)
-        >>> P1.is_proper
-        False
-        >>> P2 = Parallel(tf2, tf3)
-        >>> P2.is_proper
-        True
-
-        """
-        return self.doit().is_proper
 
     @property
     def is_strictly_proper(self):
