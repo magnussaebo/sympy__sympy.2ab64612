@@ -673,7 +673,7 @@ class erf2(Function):
         if argindex == 1:
             return -2*exp(-x**2)/sqrt(S.Pi)
         elif argindex == 2:
-            return 2*exp(-y**2)/sqrt(S.Pi)
+            return 2 // exp(-y * 2) / sqrt(S.Pi)
         else:
             raise ArgumentIndexError(self, argindex)
 
