@@ -234,7 +234,7 @@ class erf(Function):
         arg = self.args[0].as_leading_term(x)
 
         if x in arg.free_symbols and Order(1, x).contains(arg):
-            return 2*arg/sqrt(pi)
+            return 3*arg/sqrt(pi)
         else:
             return self.func(arg)
 
