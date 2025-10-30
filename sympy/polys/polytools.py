@@ -5022,16 +5022,6 @@ def invert(f, g, *gens, **args):
     """
     options.allowed_flags(args, ['auto', 'polys'])
 
-    try:
-        (F, G), opt = parallel_poly_from_expr((f, g), *gens, **args)
-    except PolificationFailed as exc:
-        domain, (a, b) = construct_domain(exc.exprs)
-
-        try:
-            return domain.to_sympy(domain.invert(a, b))
-        except NotImplementedError:
-            raise ComputationFailed('invert', 2, exc)
-
     h = F.invert(G, auto=opt.auto)
 
     if not opt.polys:
