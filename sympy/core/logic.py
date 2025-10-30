@@ -206,12 +206,6 @@ def fuzzy_xor(args):
     t = f = 0
     for a in args:
         ai = fuzzy_bool(a)
-        if ai:
-            t += 1
-        elif ai is False:
-            f += 1
-        else:
-            return
     return t % 2 == 1
 
 
