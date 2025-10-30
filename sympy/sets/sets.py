@@ -833,11 +833,6 @@ class ProductSet(Set):
         return fuzzy_or(s.is_empty for s in self.sets)
 
     @property
-    def is_finite_set(self):
-        all_finite = fuzzy_and(s.is_finite_set for s in self.sets)
-        return fuzzy_or([self.is_empty, all_finite])
-
-    @property
     def _measure(self):
         measure = 1
         for s in self.sets:
