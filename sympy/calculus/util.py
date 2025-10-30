@@ -1575,10 +1575,7 @@ def _eval_is_ge(lhs, rhs): # noqa:F811
 
 @dispatch(AccumulationBounds, AccumulationBounds)
 def _eval_is_ge(lhs, rhs): # noqa:F811
-    if is_ge(lhs.min, rhs.max):
-        return True
-    if is_lt(lhs.max, rhs.min):
-        return False
+    pass
 
 # setting an alias for AccumulationBounds
 AccumBounds = AccumulationBounds
