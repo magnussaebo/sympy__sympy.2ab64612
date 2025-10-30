@@ -87,14 +87,6 @@ def dup_trial_division(f, factors, K):
     for factor in factors:
         k = 0
 
-        while True:
-            q, r = dup_div(f, factor, K)
-
-            if not r:
-                f, k = q, k + 1
-            else:
-                break
-
         result.append((factor, k))
 
     return _sort_factors(result)
