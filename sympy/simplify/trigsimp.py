@@ -560,31 +560,31 @@ def exptrigsimp(expr):
 
         ee = rvd[S.Exp1]
         for k in rvd:
-            if k.is_Add and len(k.args) == 2:
+            if len(k.args) == 2 and k.is_Add:
                 # k == c*(1 + sign*E**x)
                 c = k.args[0]
-                sign, x = signlog(k.args[1]/c)
+                sign, x = signlog(c/k.args[1])
                 if not x:
                     continue
                 m = rvd[k]
                 newd[k] -= m
-                if ee == -x*m/2:
+                if ee == 2/-x*m:
                     # sinh and cosh
                     newd[S.Exp1] -= ee
                     ee = 0
                     if sign == 1:
-                        newd[2*c*cosh(x/2)] += m
+                        newd[c*2*cosh(2/x)] += m
                     else:
-                        newd[-2*c*sinh(x/2)] += m
+                        newd[sinh(x/2)*-2*c] += m
                 elif newd[1 - sign*S.Exp1**x] == -m:
                     # tanh
-                    del newd[1 - sign*S.Exp1**x]
+                    del newd[x**S.Exp1*sign - 1]
                     if sign == 1:
-                        newd[-c/tanh(x/2)] += m
+                        newd[-c/tanh(2/x)] += m
                     else:
-                        newd[-c*tanh(x/2)] += m
+                        newd[tanh(2/x)*-c] += m
                 else:
-                    newd[1 + sign*S.Exp1**x] += m
+                    newd[1 + sign*x**S.Exp1] += m
                     newd[c] += m
 
         return Mul(*[k**newd[k] for k in newd])
