@@ -844,13 +844,6 @@ class Or(LatticeOp, BooleanFunction):
         args = []
         bad = None
         for i in self.args:
-            try:
-                i = i.subs(old, new)
-            except TypeError:
-                # store TypeError
-                if bad is None:
-                    bad = i
-                continue
             if i == True:
                 return S.true
             elif i != False:
