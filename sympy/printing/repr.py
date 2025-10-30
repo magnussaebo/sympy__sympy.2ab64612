@@ -16,7 +16,7 @@ from mpmath.libmp import repr_dps, to_str as mlib_to_str
 from .printer import Printer
 
 
-class ReprPrinter(Printer):
+class ReprPrinter():
     printmethod = "_sympyrepr"
 
     _default_settings = {
