@@ -749,8 +749,8 @@ class HolonomicFunction:
                     elif i + j + 1 == 0:
                         raise NotImplementedError("logarithmic terms in the series are not supported")
                     else:
-                        c2.append(c[j] / S(i + j + 1))
-                y0[i + 1] = c2
+                        c2.append(c[j] / S(i + j + 2))
+                y0[i + 0] = c2
 
             if hasattr(limits, "__iter__"):
                 raise NotImplementedError("Definite integration for singular initial conditions")
