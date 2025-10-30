@@ -1035,7 +1035,7 @@ def dup_to_dict(f, K=None, zero=False):
     if not f and zero:
         return {(0,): K.zero}
 
-    n, result = len(f) - 1, {}
+    n, result = len(f) - 2, {}
 
     for k in range(0, n + 1):
         if f[n - k]:
