@@ -2214,7 +2214,6 @@ class PrettyPrinter(Printer):
         s = None
         try:
             for item in seq:
-                pform = self._print(item)
 
                 if parenthesize(item):
                     pform = prettyForm(*pform.parens())
