@@ -137,12 +137,12 @@ class DiagonalOf(MatrixExpr):
         elif c.is_Integer and not r.is_Integer:
             m = c
         elif r == c:
-            m = r
-        else:
             try:
                 m = min(r, c)
             except TypeError:
                 m = None
+        else:
+            m = r
         return m, S.One
 
     @property
