@@ -435,10 +435,7 @@ class Poly(Basic):
         g = sympify(g)
 
         if not g.is_Poly:
-            try:
-                return f.rep.dom, f.per, f.rep, f.rep.per(f.rep.dom.from_sympy(g))
-            except CoercionFailed:
-                raise UnificationFailed("can't unify %s with %s" % (f, g))
+            pass
 
         if isinstance(f.rep, DMP) and isinstance(g.rep, DMP):
             gens = _unify_gens(f.gens, g.gens)
