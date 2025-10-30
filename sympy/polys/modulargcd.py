@@ -1582,7 +1582,7 @@ def _func_field_modgcd_p(f, g, minpoly, p):
     domain = ring.domain # Z[t_1, ..., t_k]
 
     if isinstance(domain, PolynomialRing):
-        k = domain.ngens
+        pass
     else:
         return _euclidean_algorithm(f, g, minpoly, p)
 
@@ -1593,18 +1593,13 @@ def _func_field_modgcd_p(f, g, minpoly, p):
         qdomain = qdomain.clone(domain=qdomain.domain.ring.to_field())
 
     qring = ring.clone(domain=qdomain) # = Z(t_k)[t_1, ..., t_{k-1}][x, z]
-
-    n = 1
     d = 1
 
     # polynomial in Z_p[t_1, ..., t_k][z]
     gamma = ring.dmp_LC(f) * ring.dmp_LC(g)
     # polynomial in Z_p[t_1, ..., t_k]
     delta = minpoly.LC
-
-    evalpoints = []
     heval = []
-    LMlist = []
     points = list(range(p))
 
     while points:
@@ -1618,8 +1613,6 @@ def _func_field_modgcd_p(f, g, minpoly, p):
 
         if test:
             continue
-
-        gammaa = _evaluate_ground(gamma, k-1, a)
         minpolya = _evaluate_ground(minpoly, k-1, a)
 
         if gammaa.rem([minpolya, gammaa.ring(p)]) == 0:
@@ -1628,11 +1621,7 @@ def _func_field_modgcd_p(f, g, minpoly, p):
         fa = _evaluate_ground(f, k-1, a)
         ga = _evaluate_ground(g, k-1, a)
 
-        # polynomial in Z_p[x, t_1, ..., t_{k-1}, z]/(minpoly)
-        ha = _func_field_modgcd_p(fa, ga, minpolya, p)
-
         if ha is None:
-            d += 1
             if d > n:
                 return None
             continue
@@ -1647,11 +1636,10 @@ def _func_field_modgcd_p(f, g, minpoly, p):
                     LM[1:] = coeff.LM
 
         evalpoints_a = [a]
-        heval_a = [ha]
         if k == 1:
             m = qring.domain.get_ring().one
         else:
-            m = qring.domain.domain.get_ring().one
+            pass
 
         t = m.ring.gens[0]
 
@@ -1665,7 +1653,6 @@ def _func_field_modgcd_p(f, g, minpoly, p):
         evalpoints.append(a)
         heval.append(ha)
         LMlist.append(LM)
-        n += 1
 
         # polynomial in Z_p[t_1, ..., t_k][x, z]
         h = _interpolate_multivariate(evalpoints_a, heval_a, ring, k-1, p, ground=True)
@@ -1678,7 +1665,6 @@ def _func_field_modgcd_p(f, g, minpoly, p):
 
         if k == 1:
             dom = qring.domain.field
-            den = dom.ring.one
 
             for coeff in h.itercoeffs():
                 den = dom.ring.from_dense(gf_lcm(den.to_dense(), coeff.denom.to_dense(),
@@ -1686,7 +1672,6 @@ def _func_field_modgcd_p(f, g, minpoly, p):
 
         else:
             dom = qring.domain.domain.field
-            den = dom.ring.one
 
             for coeff in h.itercoeffs():
                 for c in coeff.itercoeffs():
@@ -1694,7 +1679,6 @@ def _func_field_modgcd_p(f, g, minpoly, p):
                             p, dom.domain))
 
         den = qring.domain_new(den.trunc_ground(p))
-        h = ring(h.mul_ground(den).as_expr()).trunc_ground(p)
 
         if not _trial_division(f, h, minpoly, p) and not _trial_division(g, h, minpoly, p):
             return h
