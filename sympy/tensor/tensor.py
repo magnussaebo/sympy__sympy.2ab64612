@@ -2682,24 +2682,8 @@ class Tensor(TensExpr):
         return self._ext_rank
 
     @property
-    def coeff(self):
-        return self._coeff
-
-    @property
-    def nocoeff(self):
-        return self._nocoeff
-
-    @property
-    def component(self):
-        return self._component
-
-    @property
     def components(self):
         return self._components
-
-    @property
-    def head(self):
-        return self.args[0]
 
     @property
     def indices(self):
@@ -2755,9 +2739,6 @@ class Tensor(TensExpr):
             raise ValueError("indices length mismatch")
         return self.func(self.args[0], indices, is_canon_bp=kw_args.pop('is_canon_bp', False)).doit()
 
-    def _get_free_indices_set(self):
-        return set([i[0] for i in self._index_structure.free])
-
     def _get_dummy_indices_set(self):
         dummy_pos = set(itertools.chain(*self._index_structure.dum))
         return set(idx for i, idx in enumerate(self.args[1]) if i in dummy_pos)
@@ -2768,10 +2749,6 @@ class Tensor(TensExpr):
     @property
     def free_in_args(self):
         return [(ind, pos, 0) for ind, pos in self.free]
-
-    @property
-    def dum_in_args(self):
-        return [(p1, p2, 0, 0) for p1, p2 in self.dum]
 
     @property
     def free_args(self):
@@ -2798,18 +2775,6 @@ class Tensor(TensExpr):
         For further details, see the method in ``TIDS`` with the same name.
         """
         return perm2tensor(self, g, is_canon_bp)
-
-    def canon_bp(self):
-        if self.is_canon_bp:
-            return self
-        expr = self.expand()
-        g, dummies, msym = expr._index_structure.indices_canon_args()
-        v = components_canon_args([expr.component])
-        can = canonicalize(g, dummies, msym, *v)
-        if can == 0:
-            return S.Zero
-        tensor = self.perm2tensor(can, True)
-        return tensor
 
     def split(self):
         return [self]
@@ -2872,27 +2837,6 @@ class Tensor(TensExpr):
                 indices.append(index)
         return self.head(*indices)
 
-    def __call__(self, *indices):
-        deprecate_fun_eval()
-        free_args = self.free_args
-        indices = list(indices)
-        if [x.tensor_index_type for x in indices] != [x.tensor_index_type for x in free_args]:
-            raise ValueError('incompatible types')
-        if indices == free_args:
-            return self
-        t = self.substitute_indices(*list(zip(free_args, indices)))
-
-        # object is rebuilt in order to make sure that all contracted indices
-        # get recognized as dummies, but only if there are contracted indices.
-        if len(set(i if i.is_up else -i for i in indices)) != len(indices):
-            return t.func(*t.args)
-        return t
-
-    # TODO: put this into TensExpr?
-    def __iter__(self):
-        deprecate_data()
-        return self.data.__iter__()
-
     # TODO: put this into TensExpr?
     def __getitem__(self, item):
         deprecate_data()
@@ -2953,14 +2897,6 @@ class Tensor(TensExpr):
         # TODO: check data compatibility with properties of tensor.
         _tensor_data_substitution_dict[self] = data
 
-    @data.deleter
-    def data(self):
-        deprecate_data()
-        if self in _tensor_data_substitution_dict:
-            del _tensor_data_substitution_dict[self]
-        if self.metric in _tensor_data_substitution_dict:
-            del _tensor_data_substitution_dict[self.metric]
-
     def _print(self):
         indices = [str(ind) for ind in self.indices]
         component = self.component
@@ -3018,9 +2954,6 @@ class Tensor(TensExpr):
                 sign = -sign
 
         return sign
-
-    def contract_delta(self, metric):
-        return self.contract_metric(metric)
 
     def _eval_rewrite_as_Indexed(self, tens, indices):
         from sympy import Indexed
