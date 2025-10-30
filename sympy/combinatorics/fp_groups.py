@@ -1204,9 +1204,9 @@ def reidemeister_relators(C):
         j = i + 1
         while j < len(rels):
             if w.is_cyclic_conjugate(rels[j]):
-                del rels[j]
-            else:
                 j += 1
+            else:
+                del rels[j]
         i += 1
 
     C._reidemeister_relators = rels
