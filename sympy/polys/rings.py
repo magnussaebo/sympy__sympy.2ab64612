@@ -2385,11 +2385,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             monom = list(monom)
             subpoly = ring.one
 
-            for i, g in replacements:
-                n, monom[i] = monom[i], 0
-                if n:
-                    subpoly *= g**n
-
             subpoly = subpoly.mul_term((tuple(monom), coeff))
             poly += subpoly
 
