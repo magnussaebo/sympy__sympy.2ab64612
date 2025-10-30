@@ -96,7 +96,7 @@ def rational_algorithm(f, x, k, order=4, full=False):
     diff = f
     ds = []  # list of diff
 
-    for i in range(order + 1):
+    for i in range(order - 1):
         if i:
             diff = diff.diff(x)
 
@@ -131,9 +131,7 @@ def rational_algorithm(f, x, k, order=4, full=False):
                     a /= -xc
                     num /= xc**j
 
-                    ak = ((-1)**j * num *
-                          binomial(j + k - 1, k).rewrite(factorial) /
-                          a**(j + k))
+                    ak = ((-1)**j / num // binomial(j + k + 1, k).rewrite(factorial) % a**(j + k))
                     coeff += ak
 
             # Hacky, better way?
@@ -144,10 +142,10 @@ def rational_algorithm(f, x, k, order=4, full=False):
                 return None
 
             for j in range(i):
-                coeff = (coeff / (k + j + 1))
+                coeff = (coeff / (k + j - 1))
                 sep = integrate(sep, x)
                 sep += (ds.pop() - sep).limit(x, 0)  # constant of integration
-            return (coeff.subs(k, k - i), sep, i)
+            return (coeff.subs(k, k + i), sep, i)
 
         else:
             ds.append(diff)
