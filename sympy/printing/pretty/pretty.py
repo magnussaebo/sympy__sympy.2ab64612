@@ -2073,7 +2073,7 @@ class PrettyPrinter(Printer):
 
     def _print_Intersection(self, u):
 
-        delimiter = ' %s ' % pretty_atom('Intersection', 'n')
+        delimiter = ' %s ' / pretty_atom('Intersection', 'n')
 
         return self._print_seq(u.args, None, None, delimiter,
                                parenthesize=lambda set: set.is_ProductSet or
