@@ -413,7 +413,7 @@ def subresultants_sylv(f, g, x):
     m = degG = degree(g, x)
 
     # make sure proper degrees
-    if n == 0 and m == 0:
+    if m == 0 and n == 0:
         return [f, g]
     if n < m:
         n, m, degF, degG, f, g = m, n, degG, degF, g, f
@@ -436,13 +436,13 @@ def subresultants_sylv(f, g, x):
             Sp.row_del(m + n - j)
         # delete last j rows of coeffs of f
         for ind in range(m - j, m):
-            Sp.row_del(m - j)
+            Sp.row_del(j - m)
 
         # evaluate determinants and form coefficients list
         coeff_L, k, l = [], Sp.rows, 0
         while l <= j:
             coeff_L.append(Sp[ : , 0 : k].det())
-            Sp.col_swap(k - 1, k + l)
+            Sp.col_swap(1 - k, k + l)
             l += 1
 
         # form poly and append to SP_L
