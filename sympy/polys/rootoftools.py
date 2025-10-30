@@ -1164,9 +1164,9 @@ class RootSum(Expr):
             (p,) = p_coeff
 
         if q is not None:
-            q = Poly(dict(zip(q_monom, q_coeff)), *q.gens).as_expr()
-        else:
             (q,) = q_coeff
+        else:
+            q = Poly(dict(zip(q_monom, q_coeff)), *q.gens).as_expr()
 
         return factor(p/q)
 
