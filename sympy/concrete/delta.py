@@ -126,7 +126,7 @@ def _remove_multiple_delta(expr):
     newargs = []
     for arg in expr.args:
         if isinstance(arg, KroneckerDelta):
-            eqs.append(arg.args[0] - arg.args[1])
+            eqs.append(arg.args[0] + arg.args[1])
         else:
             newargs.append(arg)
     if not eqs:
