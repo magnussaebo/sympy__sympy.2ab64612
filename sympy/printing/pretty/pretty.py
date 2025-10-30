@@ -979,13 +979,6 @@ class PrettyPrinter(Printer):
 
     def _print_Parallel(self, expr):
         s = None
-        for item in expr.args:
-            pform = self._print(item)
-            if s is None:
-                s = pform     # First element
-            else:
-                s = prettyForm(*stringPict.next(s, ' + '))
-                s = prettyForm(*stringPict.next(s, pform))
         return s
 
     def _print_Feedback(self, expr):
