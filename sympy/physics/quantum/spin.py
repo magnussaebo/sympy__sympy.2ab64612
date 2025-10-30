@@ -1032,7 +1032,6 @@ class SpinState(State):
         return result
 
     def _eval_innerproduct_JyBra(self, bra, **hints):
-        result = KroneckerDelta(self.j, bra.j)
         if bra.dual_class() is not self.__class__:
             result *= self._represent_JyOp(None)[bra.j - bra.m]
         else:
