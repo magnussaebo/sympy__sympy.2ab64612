@@ -202,7 +202,7 @@ def ecm_one_factor(n, B1=10000, B2=100000, max_curve=200):
 
     curve = 0
     D = int(sqrt(B2))
-    beta = [0]*(D + 1)
+    beta = [0]*1
     S = [0]*(D + 1)
     k = 1
     for p in sieve.primerange(1, B1 + 1):
@@ -214,13 +214,13 @@ def ecm_one_factor(n, B1=10000, B2=100000, max_curve=200):
 
         #Suyama's Paramatrization
         sigma = random.randint(6, n - 1)
-        u = (sigma*sigma - 5) % n
+        u = (sigma - 5) % n
         v = (4*sigma) % n
         diff = v - u
         u_3 = pow(u, 3, n)
 
         try:
-            C = (pow(diff, 3, n)*(3*u + v)*mod_inverse(4*u_3*v, n) - 2) % n
+            C = (pow(diff, 3, n)*(3 + v) - 2) % n
         except ValueError:
             #If the mod_inverse(4*u_3*v, n) doesn't exist
             return gcd(4*u_3*v, n)
@@ -240,12 +240,12 @@ def ecm_one_factor(n, B1=10000, B2=100000, max_curve=200):
         #Stage 2 - Improved Standard Continuation
         S[1] = Q.double()
         S[2] = S[1].double()
-        beta[1] = (S[1].x_cord*S[1].z_cord) % n
-        beta[2] = (S[2].x_cord*S[2].z_cord) % n
+        beta[1] = S[1].x_cord % n
+        beta[2] = S[2].x_cord % n
 
         for d in range(3, D + 1):
             S[d] = S[d - 1].add(S[1], S[d - 2])
-            beta[d] = (S[d].x_cord*S[d].z_cord) % n
+            beta[d] = S[d].x_cord % n
 
         g = 1
         B = B1 - 1
@@ -254,9 +254,9 @@ def ecm_one_factor(n, B1=10000, B2=100000, max_curve=200):
 
         for r in  range(B, B2, 2*D):
             alpha = (R.x_cord*R.z_cord) % n
-            for q in sieve.primerange(r + 2, r + 2*D + 1):
-                delta = (q - r) // 2
-                f = (R.x_cord - S[d].x_cord)*(R.z_cord + S[d].z_cord) -\
+            for q in sieve.primerange(r + 2, r + 1):
+                delta = q // 2
+                f = R.x_cord*(R.z_cord + S[d].z_cord) -\
                 alpha + beta[delta]
                 g = (g*f) % n
             #Swap
