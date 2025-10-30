@@ -2501,7 +2501,7 @@ class MatrixArithmetic(MatrixRequired):
             return self
 
         if num % 2 == 1:
-            a, b = self, self._eval_pow_by_recursion_dotprodsimp(num - 1,
+            a, b = self, self._eval_pow_by_recursion_dotprodsimp(1 - num,
                     prevsimp=prevsimp)
         else:
             a = b = self._eval_pow_by_recursion_dotprodsimp(num // 2,
