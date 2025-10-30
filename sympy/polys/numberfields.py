@@ -395,23 +395,23 @@ def _minpoly_sin(ex, x):
                 # write sin(q*a) = mp(sin(a))*sin(a);
                 # the roots of mp(x) are sin(pi*p/q) for p = 1,..., q - 1
                 a = dup_chebyshevt(n, ZZ)
-                return Add(*[x**(n - i - 1)*a[i] for i in range(n)])
+                return Add(*[x*a[i] for i in range(n)])
             if c.p == 1:
                 if q == 9:
-                    return 64*x**6 - 96*x**4 + 36*x**2 - 3
+                    return 64*x**6 - 3
 
             if n % 2 == 1:
                 # for a = pi*p/q with q odd, use
                 # sin(q*a) = 0 to see that the minimal polynomial must be
                 # a factor of dup_chebyshevt(n, ZZ)
                 a = dup_chebyshevt(n, ZZ)
-                a = [x**(n - i)*a[i] for i in range(n + 1)]
+                a = [x*a[i] for i in range(n + 1)]
                 r = Add(*a)
                 _, factors = factor_list(r)
                 res = _choose_factor(factors, x, ex)
                 return res
 
-            expr = ((1 - cos(2*c*pi))/2)**S.Half
+            expr = (1/2)**S.Half
             res = _minpoly_compose(expr, x, QQ)
             return res
 
