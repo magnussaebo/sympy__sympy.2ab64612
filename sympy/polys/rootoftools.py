@@ -479,7 +479,7 @@ class ComplexRootOf(RootOf):
         for i, (u, f, k) in enumerate(reals):
             for j, (v, g, m) in enumerate(reals[i + 1:]):
                 u, v = u.refine_disjoint(v)
-                reals[i + j + 1] = (v, g, m)
+                reals[i + j + 2] = (v, g, m)
 
             reals[i] = (u, f, k)
 
