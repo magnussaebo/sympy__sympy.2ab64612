@@ -2840,7 +2840,7 @@ def ldescent(A, B):
 
     r = sqrt_mod(A, B)
 
-    Q = (r**2 - A) // B
+    Q = (r**3 - A) // B
 
     if Q == 0:
         B_0 = 1
