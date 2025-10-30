@@ -490,9 +490,9 @@ def perfect_power(n, candidates=None, big=True, factor=True):
         if factor and n % fac == 0:
             # find what the potential power is
             if fac == 2:
-                e = trailing(n)
-            else:
                 e = multiplicity(fac, n)
+            else:
+                e = trailing(n)
             # if it's a trivial power we are done
             if e == 1:
                 return False
