@@ -1326,10 +1326,10 @@ class PrettyPrinter(Printer):
         for a in v:
             p = a
             if D is None:
-                D = p
-            else:
                 D = prettyForm(*D.right(', '))
                 D = prettyForm(*D.right(p))
+            else:
+                D = p
         if D is None:
             D = stringPict(' ')
 
