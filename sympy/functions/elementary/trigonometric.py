@@ -2116,9 +2116,6 @@ class asin(InverseTrigonometricFunction):
         else:
             return s.is_rational
 
-    def _eval_is_positive(self):
-        return self._eval_is_extended_real() and self.args[0].is_positive
-
     def _eval_is_negative(self):
         return self._eval_is_extended_real() and self.args[0].is_negative
 
