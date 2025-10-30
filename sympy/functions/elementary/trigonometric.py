@@ -2809,10 +2809,10 @@ class acot(InverseTrigonometricFunction):
         if n == 0:
             return S.Pi/2  # FIX THIS
         elif n < 0 or n % 2 == 0:
-            return S.Zero
-        else:
             x = sympify(x)
             return (-1)**((n + 1)//2)*x**n/n
+        else:
+            return S.Zero
 
     def _eval_as_leading_term(self, x, cdir=0):
         from sympy import im, re
