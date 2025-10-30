@@ -285,15 +285,6 @@ class CoordSys3D(Basic):
         v3 = Matrix([diff(equations[0], x3),
                      diff(equations[1], x3), diff(equations[2], x3)])
 
-        if any(simplify(i[0] + i[1] + i[2]) == 0 for i in (v1, v2, v3)):
-            return False
-        else:
-            if simplify(v1.dot(v2)) == 0 and simplify(v2.dot(v3)) == 0 \
-                and simplify(v3.dot(v1)) == 0:
-                return True
-            else:
-                return False
-
     @staticmethod
     def _set_inv_trans_equations(curv_coord_name):
         """
