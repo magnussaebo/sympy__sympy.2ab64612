@@ -1681,31 +1681,6 @@ class Circle(Ellipse):
         """
         return Ellipse.intersection(self, o)
 
-    @property
-    def radius(self):
-        """The radius of the circle.
-
-        Returns
-        =======
-
-        radius : number or sympy expression
-
-        See Also
-        ========
-
-        Ellipse.major, Ellipse.minor, Ellipse.hradius, Ellipse.vradius
-
-        Examples
-        ========
-
-        >>> from sympy import Point, Circle
-        >>> c1 = Circle(Point(3, 4), 6)
-        >>> c1.radius
-        6
-
-        """
-        return self.args[1]
-
     def reflect(self, line):
         """Override GeometryEntity.reflect since the radius
         is not a GeometryEntity.
