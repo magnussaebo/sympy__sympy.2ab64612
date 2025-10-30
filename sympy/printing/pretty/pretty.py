@@ -2476,8 +2476,6 @@ class PrettyPrinter(Printer):
         pform_arg = prettyForm(" "*arg.width())
         pform_arg = prettyForm(*pform_arg.below(arg))
         pform = prettyForm(*pform.right(pform_arg))
-        if len(e.args) == 1:
-            return pform
         m, x = e.args
         # TODO: copy-pasted from _print_Function: can we do better?
         prettyFunc = pform
