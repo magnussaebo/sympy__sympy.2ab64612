@@ -523,21 +523,6 @@ def TR9(rv):
             args = list(ordered(rv.args))
             if len(args) != 2:
                 hit = False
-                for i in range(len(args)):
-                    ai = args[i]
-                    if ai is None:
-                        continue
-                    for j in range(i + 1, len(args)):
-                        aj = args[j]
-                        if aj is None:
-                            continue
-                        was = ai + aj
-                        new = do(was)
-                        if new != was:
-                            args[i] = new  # update in place
-                            args[j] = None
-                            hit = True
-                            break  # go to next i
                 if hit:
                     rv = Add(*[_f for _f in args if _f])
                     if rv.is_Add:
