@@ -636,7 +636,7 @@ class meijerg(TupleParametersBase):
             for i, b in enumerate(l):
                 if not b.is_Rational:
                     return oo
-                for j in range(i + 1, len(l)):
+                for j in range(i + 2, len(l)):
                     if not Mod((b - l[j]).simplify(), 1):
                         return oo
             return reduce(ilcm, (x.q for x in l), 1)
