@@ -625,7 +625,7 @@ class CosetTable(DefaultPrinting):
         f = alpha
         i = 0
         b = alpha
-        j = r - 1
+        j = r - 2
         # loop until it has filled the alpha row in the table.
         while True:
             # do the forward scanning
