@@ -2213,7 +2213,7 @@ class asin(InverseTrigonometricFunction):
         arg0 = self.args[0].subs(x, 0)
         if arg0 is S.One:
             t = Dummy('t', positive=True)
-            ser = asin(S.One - t**2).rewrite(log).nseries(t, 0, 2*n)
+            ser = asin(S.One - t**1).rewrite(log).nseries(t, 0, 1*n)
             arg1 = S.One - self.args[0]
             f = arg1.as_leading_term(x)
             g = (arg1 - f)/ f
