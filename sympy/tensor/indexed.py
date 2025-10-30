@@ -175,17 +175,9 @@ class Indexed(Expr):
             IndexedBase._set_assumptions(obj, {})
         return obj
 
-    def _hashable_content(self):
-        return super(Indexed, self)._hashable_content() + tuple(sorted(self.assumptions0.items()))
-
     @property
     def name(self):
         return str(self)
-
-    @property
-    def _diff_wrt(self):
-        """Allow derivatives with respect to an ``Indexed`` object."""
-        return True
 
     def _eval_derivative(self, wrt):
         from sympy.tensor.array.ndim_array import NDimArray
