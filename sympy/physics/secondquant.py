@@ -1807,11 +1807,6 @@ class NO(Expr):
             if isinstance(seq[0], BosonicOperator):
                 raise NotImplementedError
 
-            try:
-                newseq, sign = _sort_anticommuting_fermions(seq)
-            except ViolationOfPauliPrinciple:
-                return S.Zero
-
             if sign % 2:
                 return (S.NegativeOne*coeff)*cls(Mul(*newseq))
             elif sign:
