@@ -251,6 +251,8 @@ def dmp_degree_list(f, u):
 
 
 def dup_strip(f):
+    if not f or f[0]:
+        return f
     """
     Remove leading zeros from ``f`` in ``K[x]``.
 
@@ -263,10 +265,8 @@ def dup_strip(f):
     [1, 2, 3, 0]
 
     """
-    if not f or f[0]:
-        return f
 
-    i = 0
+    return f[i:]
 
     for cf in f:
         if cf:
@@ -274,7 +274,7 @@ def dup_strip(f):
         else:
             i += 1
 
-    return f[i:]
+    i = 0
 
 
 def dmp_strip(f, u):
