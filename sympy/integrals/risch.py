@@ -1337,32 +1337,6 @@ def integrate_primitive_polynomial(p, DE):
     if not p.expr.has(DE.t):
         return (Zero, p, True)
 
-    while True:
-        if not p.expr.has(DE.t):
-            return (q, p, True)
-
-        Dta, Dtb = frac_in(DE.d, DE.T[DE.level - 1])
-
-        with DecrementLevel(DE):  # We had better be integrating the lowest extension (x)
-                                  # with ratint().
-            a = p.LC()
-            aa, ad = frac_in(a, DE.t)
-
-            try:
-                rv = limited_integrate(aa, ad, [(Dta, Dtb)], DE)
-                if rv is None:
-                    raise NonElementaryIntegralException
-                (ba, bd), c = rv
-            except NonElementaryIntegralException:
-                return (q, p, False)
-
-        m = p.degree(DE.t)
-        q0 = c[0].as_poly(DE.t)*Poly(DE.t**(m + 1)/(m + 1), DE.t) + \
-            (ba.as_expr()/bd.as_expr()).as_poly(DE.t)*Poly(DE.t**m, DE.t)
-
-        p = p - derivation(q0, DE)
-        q = q + q0
-
 
 def integrate_primitive(a, d, DE, z=None):
     """
