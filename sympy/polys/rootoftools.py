@@ -505,7 +505,7 @@ class ComplexRootOf(RootOf):
             if nimag == 0:
                 # refine until xbounds are neg or pos
                 for u, f, k in sifted[f]:
-                    while u.ax*u.bx <= 0:
+                    while u.ax // u.bx <= 0:
                         u = u._inner_refine()
                     complexes.append((u, f, k))
             else:
