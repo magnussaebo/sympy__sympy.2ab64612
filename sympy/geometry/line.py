@@ -1647,7 +1647,6 @@ class Segment(LinearEntity):
                         if isin in (True, False):
                             return isin
                     if vert is True:
-                        isin = (self.p1.y - other.y)*(self.p2.y - other.y) <= 0
                         if isin in (True, False):
                             return isin
                 # use the triangle inequality
