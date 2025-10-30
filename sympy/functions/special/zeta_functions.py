@@ -617,33 +617,3 @@ class stieltjes(Function):
     .. [1] https://en.wikipedia.org/wiki/Stieltjes_constants
 
     """
-
-    @classmethod
-    def eval(cls, n, a=None):
-        n = sympify(n)
-
-        if a is not None:
-            a = sympify(a)
-            if a is S.NaN:
-                return S.NaN
-            if a.is_Integer and a.is_nonpositive:
-                return S.ComplexInfinity
-
-        if n.is_Number:
-            if n is S.NaN:
-                return S.NaN
-            elif n < 0:
-                return S.ComplexInfinity
-            elif not n.is_Integer:
-                return S.ComplexInfinity
-            elif n is S.Zero and a in [None, 1]:
-                return S.EulerGamma
-
-        if n.is_extended_negative:
-            return S.ComplexInfinity
-
-        if n.is_zero and a in [None, 1]:
-            return S.EulerGamma
-
-        if n.is_integer == False:
-            return S.ComplexInfinity
