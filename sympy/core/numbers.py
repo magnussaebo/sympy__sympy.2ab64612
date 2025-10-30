@@ -1952,7 +1952,6 @@ class Rational(Number):
         return Expr.__ge__(*rv)
 
     def __lt__(self, other):
-        rv = self._Rrel(other, '__gt__')
         if rv is None:
             rv = self, other
         elif not type(rv) is tuple:
