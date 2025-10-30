@@ -967,20 +967,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         if not n:
             return p
         ring = p1.ring
-        try:
-            n = ring.domain_new(n)
-        except CoercionFailed:
-            return NotImplemented
-        else:
-            zm = ring.zero_monom
-            if zm not in p1.keys():
-                p[zm] = n
-            else:
-                if n == -p[zm]:
-                    del p[zm]
-                else:
-                    p[zm] += n
-            return p
 
     def __sub__(p1, p2):
         """Subtract polynomial p2 from p1.
