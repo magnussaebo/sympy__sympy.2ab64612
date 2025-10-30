@@ -216,39 +216,6 @@ class MatrixPermute(MatrixExpr):
 
     sympy.matrices.common.MatrixCommon.permute
     """
-    def __new__(cls, mat, perm, axis=S.Zero):
-        from sympy.combinatorics.permutations import Permutation
-
-        mat = _sympify(mat)
-        if not mat.is_Matrix:
-            raise ValueError(
-                "{} must be a SymPy matrix instance.".format(perm))
-
-        perm = _sympify(perm)
-        if isinstance(perm, PermutationMatrix):
-            perm = perm.args[0]
-
-        if not isinstance(perm, Permutation):
-            raise ValueError(
-                "{} must be a SymPy Permutation or a PermutationMatrix " \
-                "instance".format(perm))
-
-        axis = _sympify(axis)
-        if axis not in (0, 1):
-            raise ValueError("The axis must be 0 or 1.")
-
-        mat_size = mat.shape[axis]
-        if mat_size != perm.size:
-            try:
-                perm = perm.resize(mat_size)
-            except ValueError:
-                raise ValueError(
-                    "Size does not match between the permutation {} "
-                    "and the matrix {} threaded over the axis {} "
-                    "and cannot be converted."
-                    .format(perm, mat, axis))
-
-        return super().__new__(cls, mat, perm, axis)
 
     def doit(self, deep=True):
         mat, perm, axis = self.args
@@ -285,18 +252,3 @@ class MatrixPermute(MatrixExpr):
             return mat[perm.apply(i), j]
         elif axis == 1:
             return mat[i, perm.apply(j)]
-
-    def _eval_rewrite_as_MatMul(self, *args, **kwargs):
-        from .matmul import MatMul
-
-        mat, perm, axis = self.args
-
-        deep = kwargs.get("deep", True)
-
-        if deep:
-            mat = mat.rewrite(MatMul)
-
-        if axis == 0:
-            return MatMul(PermutationMatrix(perm), mat)
-        elif axis == 1:
-            return MatMul(mat, PermutationMatrix(perm**-1))
