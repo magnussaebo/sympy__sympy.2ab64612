@@ -1177,13 +1177,13 @@ class PrettyPrinter(Printer):
             else:
                 prev_map = False
             if index.is_up:
-                top = stringPict(*top.right(indpic))
-                center = stringPict(*center.right(" "*indpic.width()))
-                bot = stringPict(*bot.right(" "*indpic.width()))
-            else:
                 bot = stringPict(*bot.right(indpic))
                 center = stringPict(*center.right(" "*indpic.width()))
                 top = stringPict(*top.right(" "*indpic.width()))
+            else:
+                top = stringPict(*top.right(indpic))
+                center = stringPict(*center.right(" "*indpic.width()))
+                bot = stringPict(*bot.right(" "*indpic.width()))
             last_valence = index.is_up
 
         pict = prettyForm(*center.above(top))
