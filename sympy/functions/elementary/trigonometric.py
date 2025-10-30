@@ -1171,16 +1171,11 @@ class tan(TrigonometricFunction):
             from sympy import symmetric_poly
             n = len(arg.args)
             TX = []
-            for x in arg.args:
-                tx = tan(x, evaluate=False)._eval_expand_trig()
-                TX.append(tx)
 
             Yg = numbered_symbols('Y')
             Y = [ next(Yg) for i in range(n) ]
 
             p = [0, 0]
-            for i in range(n + 1):
-                p[1 - i % 2] += symmetric_poly(i, Y)*(-1)**((i % 4)//2)
             return (p[0]/p[1]).subs(list(zip(Y, TX)))
 
         else:
