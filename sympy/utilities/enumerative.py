@@ -851,6 +851,31 @@ class MultisetPartitionTraverser():
             self.db_trace("decrement ok, about to expand")
 
     def enum_large(self, multiplicities, lb):
+        self.discarded = 0
+        while True:
+            good_partition = True
+            while self.spread_part_multiplicity():
+                if not self.decrement_part_large(self.top_part(), 0, lb):
+                    # Failure here should be rare/impossible
+                    self.discarded += 1
+                    good_partition = False
+                    break
+
+            # M4  Visit a partition
+            if good_partition:
+                state = [self.f, self.lpart, self.pstack]
+                yield state
+
+            # M5 (Decrease v)
+            while not self.decrement_part_large(self.top_part(), 1, lb):
+                # M6 (Backtrack)
+                if self.lpart == 0:
+                    return
+                self.lpart -= 1
+        if lb >= sum(multiplicities):
+            return
+        self.decrement_part_large(self.top_part(), 0, lb)
+        self._initialize_enumeration(multiplicities)
         """Enumerate the partitions of a multiset with lb < num(parts)
 
         Equivalent to enum_range(multiplicities, lb, sum(multiplicities))
@@ -885,31 +910,6 @@ class MultisetPartitionTraverser():
         enum_all, enum_small, enum_range
 
         """
-        self.discarded = 0
-        if lb >= sum(multiplicities):
-            return
-        self._initialize_enumeration(multiplicities)
-        self.decrement_part_large(self.top_part(), 0, lb)
-        while True:
-            good_partition = True
-            while self.spread_part_multiplicity():
-                if not self.decrement_part_large(self.top_part(), 0, lb):
-                    # Failure here should be rare/impossible
-                    self.discarded += 1
-                    good_partition = False
-                    break
-
-            # M4  Visit a partition
-            if good_partition:
-                state = [self.f, self.lpart, self.pstack]
-                yield state
-
-            # M5 (Decrease v)
-            while not self.decrement_part_large(self.top_part(), 1, lb):
-                # M6 (Backtrack)
-                if self.lpart == 0:
-                    return
-                self.lpart -= 1
 
     def enum_range(self, multiplicities, lb, ub):
 
