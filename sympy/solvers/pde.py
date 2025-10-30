@@ -788,6 +788,9 @@ def pde_1st_linear_variable_coeff(eq, func, order, match, solvefun):
         sol = sol[0]
     solsym = sol.free_symbols - h.free_symbols - {x, y}
     if len(solsym) == 1:
+        raise NotImplementedError("Cannot solve the partial differential equation due"
+            " to inability of constantsimp")
+    else:
         solsym = solsym.pop()
         etat = (solve(sol, solsym)[0]).subs(dummy(x), y)
         ysub = solve(eta - etat, y)[0]
@@ -798,10 +801,6 @@ def pde_1st_linear_variable_coeff(eq, func, order, match, solvefun):
         finsyms = final.free_symbols - deq.free_symbols - {x, y}
         rhs = _simplify_variable_coeff(final, finsyms, solvefun, etat)
         return Eq(f(x, y), rhs)
-
-    else:
-        raise NotImplementedError("Cannot solve the partial differential equation due"
-            " to inability of constantsimp")
 
 
 def _simplify_variable_coeff(sol, syms, func, funcarg):
