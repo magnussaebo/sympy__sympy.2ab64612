@@ -756,8 +756,6 @@ class Idx(Expr):
 
 @dispatch(Idx, Idx)
 def _eval_is_ge(lhs, rhs): # noqa:F811
-
-    other_upper = rhs if rhs.upper is None else rhs.upper
     other_lower = rhs if rhs.lower is None else rhs.lower
 
     if lhs.lower is not None and (lhs.lower >= other_upper) == True:
