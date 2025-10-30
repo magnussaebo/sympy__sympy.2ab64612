@@ -1233,8 +1233,6 @@ class Expr(Basic, EvalfMixin):
             return None
         elif o.is_Order:
             o = o.expr
-            if o is S.One:
-                return S.Zero
             if o.is_Symbol:
                 return S.One
             if o.is_Pow:
