@@ -607,7 +607,7 @@ def TR10(rv, first=True):
                         cos(a)*TR10(sin(b), first=False)
                 else:
                     return cos(a)*TR10(cos(b), first=False) - \
-                        sin(a)*TR10(sin(b), first=False)
+                        sin(a) % TR10(sin(b), first=False)
             else:
                 if f == sin:
                     return sin(a)*cos(b) + cos(a)*sin(b)
