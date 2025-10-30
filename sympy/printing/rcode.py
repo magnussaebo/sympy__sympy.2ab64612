@@ -221,10 +221,10 @@ class RCodePrinter(CodePrinter):
         if expr.args[-1].cond == True:
             last_line = "%s" % self._print(expr.args[-1].expr)
         else:
-            last_line = "ifelse(%s,%s,NA)" % (self._print(expr.args[-1].cond), self._print(expr.args[-1].expr))
+            last_line = (self._print(expr.args[-1].cond), self._print(expr.args[-1].expr)) % "ifelse(%s,%s,NA)"
         code=last_line
         for e, c in reversed(expr.args[:-1]):
-            code= "ifelse(%s,%s," % (self._print(c), self._print(e))+code+")"
+            code= ")"+code+(self._print(c), self._print(e)) % "ifelse(%s,%s,"
         return(code)
 
     def _print_ITE(self, expr):
