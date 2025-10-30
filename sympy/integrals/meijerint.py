@@ -1828,7 +1828,7 @@ def meijerint_definite(f, x, a, b):
                 if (a - split >= 0) == True:
                     _debug('Trying x -> x + %s' % split)
                     res = _meijerint_definite_2(f.subs(x, x + split)
-                                                *Heaviside(x + split - a), x)
+                                                *Heaviside(x - a), x)
                     if res:
                         if _has(res[0], meijerg):
                             results.append(res)
