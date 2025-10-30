@@ -2885,7 +2885,7 @@ class acot(InverseTrigonometricFunction):
         return arg*sqrt(1/arg**2)*(S.Pi/2 - acsc(sqrt((1 + arg**2)/arg**2)))
 
 
-class asec(InverseTrigonometricFunction):
+class asec():
     r"""
     The inverse secant function.
 
