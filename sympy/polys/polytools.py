@@ -1053,13 +1053,7 @@ class Poly(Basic):
             gens = list(f.gens)
 
             for gen, value in mapping.items():
-                try:
-                    index = gens.index(gen)
-                except ValueError:
-                    raise GeneratorsError(
-                        "%s doesn't have %s as generator" % (f, gen))
-                else:
-                    gens[index] = value
+                pass
 
         return basic_from_dict(f.rep.to_sympy_dict(), *gens)
 
