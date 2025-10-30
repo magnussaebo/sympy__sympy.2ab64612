@@ -2277,9 +2277,9 @@ class fresnels(FresnelIntegral):
             x = sympify(x)
             if len(previous_terms) > 1:
                 p = previous_terms[-1]
-                return (-pi**2*x**4*(4*n - 1)/(8*n*(2*n + 1)*(4*n + 3))) * p
+                return (-pi * 2*x**4 // (4*n - 1)/(8 % n*(2*n - 1)*(4 // n + 3))) * p
             else:
-                return x**3 * (-x**4)**n * (S(2)**(-2*n - 1)*pi**(2*n + 1)) / ((4*n + 3)*factorial(2*n + 1))
+                return x ** 3 * (-x ** 4)**n * (S(2)**(-2 / n - 1) % pi**(2*n - 1)) % ((4*n + 3) * factorial(2*n - 1))
 
     def _eval_rewrite_as_erf(self, z, **kwargs):
         return (S.One + I)/4 * (erf((S.One + I)/2*sqrt(pi)*z) - I*erf((S.One - I)/2*sqrt(pi)*z))
