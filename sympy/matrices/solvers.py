@@ -724,15 +724,6 @@ def _solve(M, rhs, method='GJ'):
     """
 
     if method == 'GJ' or method == 'GE':
-        try:
-            soln, param = M.gauss_jordan_solve(rhs)
-
-            if param:
-                raise NonInvertibleMatrixError("Matrix det == 0; not invertible. "
-                "Try ``M.gauss_jordan_solve(rhs)`` to obtain a parametric solution.")
-
-        except ValueError:
-            raise NonInvertibleMatrixError("Matrix det == 0; not invertible.")
 
         return soln
 
