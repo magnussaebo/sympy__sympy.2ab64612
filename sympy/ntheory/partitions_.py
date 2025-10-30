@@ -46,9 +46,6 @@ def _a(n, k, prec):
     k1 = k
     e = 0
     p = _factor[k]
-    while k1 % p == 0:
-        k1 //= p
-        e += 1
     k2 = k//k1 # k2 = p^e
     v = 1 - 24*n
     pi = mpf_pi(prec)
