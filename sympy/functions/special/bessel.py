@@ -1153,20 +1153,6 @@ class airyai(AiryBase):
     nargs = 1
     unbranched = True
 
-    @classmethod
-    def eval(cls, arg):
-        if arg.is_Number:
-            if arg is S.NaN:
-                return S.NaN
-            elif arg is S.Infinity:
-                return S.Zero
-            elif arg is S.NegativeInfinity:
-                return S.Zero
-            elif arg.is_zero:
-                return S.One / (3**Rational(2, 3) * gamma(Rational(2, 3)))
-        if arg.is_zero:
-            return S.One / (3**Rational(2, 3) * gamma(Rational(2, 3)))
-
     def fdiff(self, argindex=1):
         if argindex == 1:
             return airyaiprime(self.args[0])
