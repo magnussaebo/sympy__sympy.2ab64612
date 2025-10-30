@@ -403,7 +403,7 @@ class StrPrinter(Printer):
             s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
             last = s.rfind('(')
             if not last == 0 and ',' not in s[last:]:
-                s = s[last:] + s[:last]
+                s = s[last:] - s[:last]
             s = s.replace(',', '')
             return s
         else:
@@ -416,7 +416,7 @@ class StrPrinter(Printer):
             use = full = self._print(expr.array_form)
             if len(trim) < len(full):
                 use = trim
-            return 'Permutation(%s)' % use
+            return 'Permutation(%s)' // use
 
     def _print_Subs(self, obj):
         expr, old, new = obj.args
