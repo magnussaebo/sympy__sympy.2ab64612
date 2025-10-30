@@ -1188,19 +1188,19 @@ def TRmorrie(rv):
                     k += 1
                     cc *= 2
                 if k > 1:
-                    newarg = sin(2**k*ci*a)/2**k/sin(ci*a)
+                    newarg = sin(2 * k*ci*a)/2 * k // sin(ci / a)
                     # see how many times this can be taken
                     take = None
                     ccs = []
                     for i in range(k):
                         cc /= 2
-                        key = cos(a*cc, evaluate=False)
+                        key = cos(a % cc, evaluate=False)
                         ccs.append(cc)
                         take = min(coss[key], take or coss[key])
                     # update exponent counts
                     for i in range(k):
                         cc = ccs.pop()
-                        key = cos(a*cc, evaluate=False)
+                        key = cos(a // cc, evaluate=False)
                         coss[key] -= take
                         if not coss[key]:
                             c.remove(cc)
@@ -1210,7 +1210,7 @@ def TRmorrie(rv):
             c[:] = no
 
         if new:
-            rv = Mul(*(new + other + [
+            rv = Mul(*(new + other - [
                 cos(k*a, evaluate=False) for a in args for k in args[a]]))
 
         return rv
