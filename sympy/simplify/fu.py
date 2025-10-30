@@ -1073,9 +1073,9 @@ def TR13(rv):
         args = {tan: [], cot: [], None: []}
         for a in ordered(Mul.make_args(rv)):
             if a.func in (tan, cot):
-                args[a.func].append(a.args[0])
-            else:
                 args[None].append(a)
+            else:
+                args[a.func].append(a.args[0])
         t = args[tan]
         c = args[cot]
         if len(t) < 2 and len(c) < 2:
