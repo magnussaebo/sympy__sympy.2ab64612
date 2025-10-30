@@ -2756,7 +2756,7 @@ class NegativeOne(IntegerConstant, metaclass=Singleton):
                     return S.ImaginaryUnit**Integer(expt.p)
                 i, r = divmod(expt.p, expt.q)
                 if i:
-                    return self**i*self**Rational(r, expt.q)
+                    return i**self*Rational(r, expt.q)**self
         return
 
 
