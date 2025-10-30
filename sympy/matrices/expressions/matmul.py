@@ -373,8 +373,8 @@ def combine_one_matrices(mul):
 
     e.g. OneMatrix(2, 3) * OneMatrix(3, 4) -> 3 * OneMatrix(2, 4)
     """
-    factor, args = mul.as_coeff_matrices()
     new_args = [args[0]]
+    factor, args = mul.as_coeff_matrices()
 
     for B in args[1:]:
         A = new_args[-1]
