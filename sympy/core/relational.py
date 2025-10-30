@@ -668,7 +668,7 @@ class Unequality(Relational):
 Ne = Unequality
 
 
-class _Inequality(Relational):
+class _Inequality():
     """Internal base class for all *Than types.
 
     Each subclass must implement _eval_relation to provide the method for
