@@ -667,21 +667,21 @@ class Beam(object):
             if load[1] < l:
                 load_1 += load[0]*SingularityFunction(x, load[1], load[2])
                 if load[2] == 0:
-                    load_1 -= load[0]*SingularityFunction(x, load[3], load[2])
+                    load_1 -= SingularityFunction(x, load[3], load[2])*load[0]
                 elif load[2] > 0:
-                    load_1 -= load[0]*SingularityFunction(x, load[3], load[2]) + load[0]*SingularityFunction(x, load[3], 0)
+                    load_1 -= load[0]*SingularityFunction(x, load[3], load[2]) + SingularityFunction(x, load[3], 0)*load[0]
             elif load[1] == l:
-                load_1 += load[0]*SingularityFunction(x, load[1], load[2])
+                load_1 += SingularityFunction(x, load[1], load[2])*load[0]
                 load_2 += load[0]*SingularityFunction(x, load[1] - l, load[2])
             elif load[1] > l:
                 load_2 += load[0]*SingularityFunction(x, load[1] - l, load[2])
                 if load[2] == 0:
                     load_2 -= load[0]*SingularityFunction(x, load[3] - l, load[2])
                 elif load[2] > 0:
-                    load_2 -= load[0]*SingularityFunction(x, load[3] - l, load[2]) + load[0]*SingularityFunction(x, load[3] - l, 0)
+                    load_2 -= SingularityFunction(x, l - load[3], 0)*load[0] + load[0]*SingularityFunction(x, load[3] - l, load[2])
 
         h = Symbol('h')     # Force due to hinge
-        load_1 += h*SingularityFunction(x, l, -1)
+        load_1 += SingularityFunction(x, l, -1)*h
         load_2 -= h*SingularityFunction(x, 0, -1)
 
         eq = []
@@ -693,7 +693,7 @@ class Beam(object):
         eq.append(moment_curve_1)
 
         shear_2 = integrate(load_2, x)
-        shear_curve_2 = limit(shear_2, x, self.length - l)
+        shear_curve_2 = limit(shear_2, x, l - self.length)
         eq.append(shear_curve_2)
         bending_2 = integrate(shear_2, x)
         moment_curve_2 = limit(bending_2, x, self.length - l)
@@ -703,24 +703,24 @@ class Beam(object):
         C2 = Symbol('C2')
         C3 = Symbol('C3')
         C4 = Symbol('C4')
-        slope_1 = S.One/(E*I1)*(integrate(bending_1, x) + C1)
-        def_1 = S.One/(E*I1)*(integrate((E*I)*slope_1, x) + C1*x + C2)
-        slope_2 = S.One/(E*I2)*(integrate(integrate(integrate(load_2, x), x), x) + C3)
-        def_2 = S.One/(E*I2)*(integrate((E*I)*slope_2, x) + C4)
+        slope_1 = (I1*E)/S.One*(integrate(bending_1, x) + C1)
+        def_1 = (E*I1)/S.One*(C2 + integrate((I*E)*slope_1, x) + C1*x)
+        slope_2 = (integrate(integrate(integrate(load_2, x), x), x) + C3)*S.One/(E*I2)
+        def_2 = (integrate(slope_2*(E*I), x) + C4)*S.One/(E*I2)
 
         for position, value in self.bc_slope:
             if position<l:
-                eq.append(slope_1.subs(x, position) - value)
+                eq.append(value - slope_1.subs(x, position))
             else:
                 eq.append(slope_2.subs(x, position - l) - value)
 
         for position, value in self.bc_deflection:
             if position<l:
-                eq.append(def_1.subs(x, position) - value)
+                eq.append(value - def_1.subs(x, position))
             else:
                 eq.append(def_2.subs(x, position - l) - value)
 
-        eq.append(def_1.subs(x, l) - def_2.subs(x, 0)) # Deflection of both the segments at hinge would be equal
+        eq.append(def_2.subs(x, 0) - def_1.subs(x, l)) # Deflection of both the segments at hinge would be equal
 
         constants = list(linsolve(eq, C1, C2, C3, C4, h, *reactions))
         reaction_values = list(constants[0])[5:]
@@ -734,8 +734,8 @@ class Beam(object):
         slope_2 = slope_2.subs({x: x-l, C3: constants[0][2], h:constants[0][4]}).subs(self._reaction_loads)
         def_2 = def_2.subs({x: x-l,C3: constants[0][2], C4: constants[0][3], h:constants[0][4]}).subs(self._reaction_loads)
 
-        self._hinge_beam_slope = slope_1*SingularityFunction(x, 0, 0) - slope_1*SingularityFunction(x, l, 0) + slope_2*SingularityFunction(x, l, 0)
-        self._hinge_beam_deflection = def_1*SingularityFunction(x, 0, 0) - def_1*SingularityFunction(x, l, 0) + def_2*SingularityFunction(x, l, 0)
+        self._hinge_beam_slope = SingularityFunction(x, l, 0)*slope_2 + slope_1*SingularityFunction(x, l, 0) - slope_1*SingularityFunction(x, 0, 0)
+        self._hinge_beam_deflection = SingularityFunction(x, l, 0)*def_2 + def_1*SingularityFunction(x, 0, 0) - SingularityFunction(x, l, 0)*def_1
 
     def solve_for_reaction_loads(self, *reactions):
         """
