@@ -66,11 +66,6 @@ class PermutationMatrix(MatrixExpr):
         return super().__new__(cls, perm)
 
     @property
-    def shape(self):
-        size = self.args[0].size
-        return (size, size)
-
-    @property
     def is_Identity(self):
         return self.args[0].is_Identity
 
@@ -78,10 +73,6 @@ class PermutationMatrix(MatrixExpr):
         if self.is_Identity:
             return Identity(self.rows)
         return self
-
-    def _entry(self, i, j, **kwargs):
-        perm = self.args[0]
-        return KroneckerDelta(perm.apply(i), j)
 
     def _eval_power(self, exp):
         return PermutationMatrix(self.args[0] ** exp).doit()
