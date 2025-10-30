@@ -3471,10 +3471,6 @@ class Expr(Basic, EvalfMixin):
         #              V
         if deep and getattr(expr, 'args', ()) and not expr.is_Atom:
             sargs = []
-            for arg in expr.args:
-                arg, arghit = Expr._expand_hint(arg, hint, **hints)
-                hit |= arghit
-                sargs.append(arg)
 
             if hit:
                 expr = expr.func(*sargs)
