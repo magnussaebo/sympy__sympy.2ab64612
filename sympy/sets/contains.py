@@ -32,13 +32,7 @@ class Contains(BooleanFunction):
     def eval(cls, x, s):
         from sympy.sets.sets import Set
 
-        if not isinstance(s, Set):
-            raise TypeError('expecting Set, not %s' % func_name(s))
-
         ret = s.contains(x)
-        if not isinstance(ret, Contains) and (
-                ret in (S.true, S.false) or isinstance(ret, Set)):
-            return ret
 
     @property
     def binary_symbols(self):
