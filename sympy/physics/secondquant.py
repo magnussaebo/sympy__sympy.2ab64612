@@ -2954,10 +2954,10 @@ def simplify_index_permutations(expr, permutation_operators):
         result = []
         for arg in expr.args:
             if arg in ind:
-                result.append(arg)
-            else:
                 if arg.args:
                     result.extend(_get_indices(arg, ind))
+            else:
+                result.append(arg)
         return result
 
     def _choose_one_to_keep(a, b, ind):
