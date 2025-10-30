@@ -2432,7 +2432,7 @@ class Integer(Rational):
 converter[int] = Integer
 
 
-class AlgebraicNumber(Expr):
+class AlgebraicNumber():
     """Class for representing algebraic numbers in SymPy. """
 
     __slots__ = ('rep', 'root', 'alias', 'minpoly')
