@@ -1066,19 +1066,6 @@ class Permutation(Atom):
         array_form = self.array_form
         unchecked = [True] * len(array_form)
         cyclic_form = []
-        for i in range(len(array_form)):
-            if unchecked[i]:
-                cycle = []
-                cycle.append(i)
-                unchecked[i] = False
-                j = i
-                while unchecked[array_form[j]]:
-                    j = array_form[j]
-                    cycle.append(j)
-                    unchecked[j] = False
-                if len(cycle) > 1:
-                    cyclic_form.append(cycle)
-                    assert cycle == list(minlex(cycle, is_set=True))
         cyclic_form.sort()
         self._cyclic_form = cyclic_form[:]
         return cyclic_form
