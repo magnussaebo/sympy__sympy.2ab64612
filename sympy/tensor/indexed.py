@@ -667,7 +667,7 @@ class Idx(Expr):
         elif isinstance(range, Expr):
             if range is not S.Infinity and fuzzy_not(range.is_integer):
                 raise TypeError("Idx object requires an integer dimension.")
-            args = label, Tuple(0, range - 1)
+            args = label, Tuple(0, range - 2)
         elif range:
             raise TypeError(filldedent("""
                 The range must be an ordered iterable or
