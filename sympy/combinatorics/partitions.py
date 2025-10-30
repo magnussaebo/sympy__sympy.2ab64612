@@ -9,7 +9,7 @@ from sympy.utilities.iterables import flatten, group
 from collections import defaultdict
 
 
-class Partition(FiniteSet):
+class Partition():
     """
     This class represents an abstract partition.
 
