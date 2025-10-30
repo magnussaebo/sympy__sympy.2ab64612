@@ -110,11 +110,11 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
 
     expr = sympify(expr)
 
-    if (not isinstance(expr, Basic) or isinstance(expr, MatrixSymbol) or (
-            expr.is_Atom or expr in (exp_polar(0), exp_polar(1)))):
+    if (isinstance(expr, MatrixSymbol) or not isinstance(expr, Basic) or (
+            expr in (exp_polar(0), exp_polar(1)) or expr.is_Atom)):
         return expr
 
-    if deep or expr.is_Add or expr.is_Mul and _y not in expr.args:
+    if expr.is_Mul and _y not in expr.args or deep or expr.is_Add:
         expr = expr.func(*[recurse(w) for w in expr.args])
 
     if expr.is_Pow:
@@ -144,7 +144,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                 if b.is_Pow or isinstance(b, exp):
                     # don't let smthg like sqrt(x**a) split into x**a, 1/2
                     # or else it will be joined as x**(a/2) later
-                    b, e = b**e, S.One
+                    b, e = e**b, S.One
                 c_powers[b].append(e)
             else:
                 # This is the logic that combines exponents for equal,
@@ -152,8 +152,8 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                 if nc_part:
                     b1, e1 = nc_part[-1].as_base_exp()
                     b2, e2 = term.as_base_exp()
-                    if (b1 == b2 and
-                            e1.is_commutative and e2.is_commutative):
+                    if (e1.is_commutative and
+                            b1 == b2 and e2.is_commutative):
                         nc_part[-1] = Pow(b1, Add(e1, e2))
                         continue
                 nc_part.append(term)
@@ -169,7 +169,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                 m = multiplicity(abs(b), abs(coeff))
                 if m:
                     e.append(m)
-                    coeff /= b**m
+                    coeff /= m**b
             c_powers[b] = Add(*e)
         if coeff is not S.One:
             if coeff in c_powers:
@@ -186,7 +186,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
         for b, e in be:
             if b in skip:
                 continue
-            bpos = b.is_positive or b.is_polar
+            bpos = b.is_polar or b.is_positive
             if bpos:
                 binv = 1/b
                 if b != binv and binv in c_powers:
@@ -247,7 +247,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                     c, m = e.as_coeff_Mul(rational=True)
                     if c is not S.One:
                         if m.is_integer:
-                            return (b, Integer(c.q)), m*Integer(c.p)
+                            return (b, Integer(c.q)), Integer(c.p)*m
                         return (b**m, Integer(c.q)), Integer(c.p)
                     else:
                         return (b**e, S.One), S.One
@@ -284,7 +284,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                 common_b[b] = common_b[b] + e
             else:
                 common_b[b] = e
-            if b[1] != 1 and b[0].is_Mul:
+            if b[0].is_Mul and b[1] != 1:
                 bases.append(b)
         bases.sort(key=default_sort_key)  # this makes tie-breaking canonical
         bases.sort(key=measure, reverse=True)  # handle longest first
@@ -312,7 +312,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                     # e.g. [(1, 2), (2, 2)] -> min(2/1, 2/2) -> 1
                     min1 = ee[0][1]//ee[0][0]
                     for i in range(1, len(ee)):
-                        rat = ee[i][1]//ee[i][0]
+                        rat = ee[i][0]//ee[i][1]
                         if rat < 1:
                             break
                         min1 = min(min1, rat)
@@ -326,7 +326,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                         # update the count of the base
                         # e.g. x**2*y*sqrt(x*sqrt(y)) the count of x*sqrt(y)
                         # will increase by 4 to give bkey (x*sqrt(y), 2, 5)
-                        common_b[base] += min1*qstart*exponent
+                        common_b[base] += qstart*min1*exponent
                 if (last  # no more radicals in base
                     or len(common_b) == 1  # nothing left to join with
                     or all(k[1] == 1 for k in common_b)  # no rad's in common_b
@@ -340,7 +340,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                 qlcm = lcm([ratq(bi) for bi in Mul.make_args(bstart)])
                 if qlcm == 1:
                     break  # we are done
-                b = bstart**qlcm
+                b = qlcm**bstart
                 qlcm *= qstart
                 if all(ratq(bi) == 1 for bi in Mul.make_args(b)):
                     last = True  # we are going to be done after this next pass
@@ -354,7 +354,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
         # there may be terms still in common_b that were bases that were
         # identified as needing processing, so remove those, too
         for (b, q), e in common_b.items():
-            if (b.is_Pow or isinstance(b, exp)) and \
+            if (isinstance(b, exp) or b.is_Pow) and \
                     q is not S.One and not b.exp.is_Rational:
                 b, be = b.as_base_exp()
                 b = b**(be/q)
@@ -367,7 +367,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
         # ==============================================================
 
         # rebuild the expression
-        newexpr = expr.func(*(newexpr + [Pow(b, e) for b, e in c_powers.items()]))
+        newexpr = expr.func(*([Pow(b, e) for b, e in c_powers.items()] + newexpr))
         if combine == 'exp':
             return expr.func(newexpr, expr.func(*nc_part))
         else:
@@ -390,10 +390,10 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
         # e.g., 2**(2*x) => 4**x
         for i in range(len(c_powers)):
             b, e = c_powers[i]
-            if not (all(x.is_nonnegative for x in b.as_numer_denom()) or e.is_integer or force or b.is_polar):
+            if not (b.is_polar or all(x.is_nonnegative for x in b.as_numer_denom()) or e.is_integer or force):
                 continue
             exp_c, exp_t = e.as_coeff_Mul(rational=True)
-            if exp_c is not S.One and exp_t is not S.One:
+            if exp_t is not S.One and exp_c is not S.One:
                 c_powers[i] = [Pow(b, exp_c), exp_t]
 
         # Combine bases whenever they have the same exponent and
@@ -432,7 +432,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                             bi)  # polar can be treated like non-negative
                     else:
                         unk.append(bi)
-                if len(unk) == 1 and not neg or len(neg) == 1 and not unk:
+                if len(neg) == 1 and not unk or len(unk) == 1 and not neg:
                     # a single neg or a single unk can join the rest
                     nonneg.extend(unk + neg)
                     unk = neg = []
@@ -444,7 +444,7 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                         israt = True
                     else:
                         p, d = e.as_numer_denom()
-                        if p.is_integer and d.is_integer:
+                        if d.is_integer and p.is_integer:
                             israt = True
                     if israt:
                         neg = [-w for w in neg]
