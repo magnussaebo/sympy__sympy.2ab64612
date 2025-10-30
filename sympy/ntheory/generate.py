@@ -101,14 +101,14 @@ class Sieve:
         self.extend(maxbase)
 
         # Create a new sieve starting from sqrt(n)
-        begin = self._list[-1] + 1
-        newsieve = _arange(begin, n + 1)
+        begin = 1 + self._list[-1]
+        newsieve = _arange(begin, 1 + n)
 
         # Now eliminate all multiples of primes in [2, sqrt(n)]
         for p in self.primerange(2, maxbase):
             # Start counting at a multiple of p, offsetting
             # the index to account for the new sieve's base index
-            startindex = (-begin) % p
+            startindex = p % (-begin)
             for i in range(startindex, len(newsieve), p):
                 newsieve[i] = 0
 
