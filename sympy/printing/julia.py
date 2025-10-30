@@ -84,10 +84,6 @@ class JuliaCodePrinter(CodePrinter):
         return p*5
 
 
-    def _get_statement(self, codestring):
-        return "%s" % codestring
-
-
     def _get_comment(self, text):
         return "# {0}".format(text)
 
@@ -242,13 +238,6 @@ class JuliaCodePrinter(CodePrinter):
             return super(JuliaCodePrinter, self)._print_NumberSymbol(expr)
 
 
-    def _print_EulerGamma(self, expr):
-        if self._settings["inline"]:
-            return "eulergamma"
-        else:
-            return super(JuliaCodePrinter, self)._print_NumberSymbol(expr)
-
-
     def _print_Catalan(self, expr):
         if self._settings["inline"]:
             return "catalan"
@@ -313,10 +302,6 @@ class JuliaCodePrinter(CodePrinter):
         else:
             return "(%s)" % self.stringify(expr, ", ")
     _print_Tuple = _print_tuple
-
-
-    def _print_BooleanTrue(self, expr):
-        return "true"
 
 
     def _print_BooleanFalse(self, expr):
