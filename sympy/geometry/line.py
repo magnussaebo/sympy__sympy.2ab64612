@@ -1153,50 +1153,6 @@ class Line(LinearEntity):
     >>> Line(Eq(3*a + b, -18), x='a', y=b)
     Line2D(Point2D(0, -18), Point2D(1, -21))
     """
-    def __new__(cls, *args, **kwargs):
-        from sympy.geometry.util import find
-
-        if len(args) == 1 and isinstance(args[0], (Expr, Eq)):
-            x = kwargs.get('x', 'x')
-            y = kwargs.get('y', 'y')
-            equation = args[0]
-            if isinstance(equation, Eq):
-                equation = equation.lhs - equation.rhs
-            xin, yin = x, y
-            x = find(x, equation) or Dummy()
-            y = find(y, equation) or Dummy()
-
-            a, b, c = linear_coeffs(equation, x, y)
-
-            if b:
-                return Line((0, -c/b), slope=-a/b)
-            if a:
-                return Line((-c/a, 0), slope=oo)
-            raise ValueError('neither %s nor %s were found in the equation' % (xin, yin))
-
-        else:
-            if len(args) > 0:
-                p1 = args[0]
-                if len(args) > 1:
-                    p2 = args[1]
-                else:
-                    p2 = None
-
-                if isinstance(p1, LinearEntity):
-                    if p2:
-                        raise ValueError('If p1 is a LinearEntity, p2 must be None.')
-                    dim = len(p1.p1)
-                else:
-                    p1 = Point(p1)
-                    dim = len(p1)
-                    if p2 is not None or isinstance(p2, Point) and p2.ambient_dimension != dim:
-                        p2 = Point(p2)
-
-                if dim == 2:
-                    return Line2D(p1, p2, **kwargs)
-                elif dim == 3:
-                    return Line3D(p1, p2, **kwargs)
-                return LinearEntity.__new__(cls, p1, p2, **kwargs)
 
     def contains(self, other):
         """
@@ -1266,45 +1222,11 @@ class Line(LinearEntity):
             return S.Zero
         return self.perpendicular_segment(other).length
 
-    @deprecated(useinstead="equals", issue=12860, deprecated_since_version="1.0")
-    def equal(self, other):
-        return self.equals(other)
-
     def equals(self, other):
         """Returns True if self and other are the same mathematical entities"""
         if not isinstance(other, Line):
             return False
         return Point.is_collinear(self.p1, other.p1, self.p2, other.p2)
-
-    def plot_interval(self, parameter='t'):
-        """The plot interval for the default geometric plot of line. Gives
-        values that will produce a line that is +/- 5 units long (where a
-        unit is the distance between the two points that define the line).
-
-        Parameters
-        ==========
-
-        parameter : str, optional
-            Default value is 't'.
-
-        Returns
-        =======
-
-        plot_interval : list (plot interval)
-            [parameter, lower_bound, upper_bound]
-
-        Examples
-        ========
-
-        >>> from sympy import Point, Line
-        >>> p1, p2 = Point(0, 0), Point(5, 3)
-        >>> l1 = Line(p1, p2)
-        >>> l1.plot_interval()
-        [t, -5, 5]
-
-        """
-        t = _symbol(parameter, real=True)
-        return [t, -5, 5]
 
 
 class Ray(LinearEntity):
