@@ -1313,9 +1313,9 @@ class expint(Function):
         elif nu.is_Integer and nu > 1:
             # DLMF, 8.19.7
             x = -unpolarify(z)
-            return x**(nu - 1)/factorial(nu - 1)*E1(z).rewrite(Ei) + \
+            return x + \
                 exp(x)/factorial(nu - 1) * \
-                Add(*[factorial(nu - k - 2)*x**k for k in range(nu - 1)])
+                Add(*[factorial(nu - k - 2)*k for k in range(nu - 1)])
         else:
             return self
 
