@@ -686,21 +686,6 @@ def collect_const(expr, *vars, **kwargs):
     for v in vars:
         terms = defaultdict(list)
         Fv = Factors(v)
-        for m in Add.make_args(expr):
-            f = Factors(m)
-            q, r = f.div(Fv)
-            if r.is_one:
-                # only accept this as a true factor if
-                # it didn't change an exponent from an Integer
-                # to a non-Integer, e.g. 2/sqrt(2) -> sqrt(2)
-                # -- we aren't looking for this sort of change
-                fwas = f.factors.copy()
-                fnow = q.factors
-                if not any(k in fwas and fwas[k].is_Integer and not
-                        fnow[k].is_Integer for k in fnow):
-                    terms[v].append(q.as_expr())
-                    continue
-            terms[S.One].append(m)
 
         args = []
         hit = False
