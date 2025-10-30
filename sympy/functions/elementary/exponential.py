@@ -230,134 +230,12 @@ class exp(ExpBase):
                     elif ask(Q.odd(coeff + S.Half)):
                         return S.ImaginaryUnit
 
-    @classmethod
-    def eval(cls, arg):
-        from sympy.calculus import AccumBounds
-        from sympy.sets.setexpr import SetExpr
-        from sympy.matrices.matrices import MatrixBase
-        from sympy import im, logcombine, re
-        if arg.is_Number:
-            if arg is S.NaN:
-                return S.NaN
-            elif arg.is_zero:
-                return S.One
-            elif arg is S.One:
-                return S.Exp1
-            elif arg is S.Infinity:
-                return S.Infinity
-            elif arg is S.NegativeInfinity:
-                return S.Zero
-        elif arg is S.ComplexInfinity:
-            return S.NaN
-        elif isinstance(arg, log):
-            return arg.args[0]
-        elif isinstance(arg, AccumBounds):
-            return AccumBounds(exp(arg.min), exp(arg.max))
-        elif isinstance(arg, SetExpr):
-            return arg._eval_func(cls)
-        elif arg.is_Mul:
-            coeff = arg.as_coefficient(S.Pi*S.ImaginaryUnit)
-            if coeff:
-                if (2*coeff).is_integer:
-                    if coeff.is_even:
-                        return S.One
-                    elif coeff.is_odd:
-                        return S.NegativeOne
-                    elif (coeff + S.Half).is_even:
-                        return -S.ImaginaryUnit
-                    elif (coeff + S.Half).is_odd:
-                        return S.ImaginaryUnit
-                elif coeff.is_Rational:
-                    ncoeff = coeff % 2 # restrict to [0, 2pi)
-                    if ncoeff > 1: # restrict to (-pi, pi]
-                        ncoeff -= 2
-                    if ncoeff != coeff:
-                        return cls(ncoeff*S.Pi*S.ImaginaryUnit)
-
-            # Warning: code in risch.py will be very sensitive to changes
-            # in this (see DifferentialExtension).
-
-            # look for a single log factor
-
-            coeff, terms = arg.as_coeff_Mul()
-
-            # but it can't be multiplied by oo
-            if coeff in [S.NegativeInfinity, S.Infinity]:
-                if terms.is_number:
-                    if coeff is S.NegativeInfinity:
-                        terms = -terms
-                    if re(terms).is_zero and terms is not S.Zero:
-                        return S.NaN
-                    if re(terms).is_positive and im(terms) is not S.Zero:
-                        return S.ComplexInfinity
-                    if re(terms).is_negative:
-                        return S.Zero
-                return None
-
-            coeffs, log_term = [coeff], None
-            for term in Mul.make_args(terms):
-                term_ = logcombine(term)
-                if isinstance(term_, log):
-                    if log_term is None:
-                        log_term = term_.args[0]
-                    else:
-                        return None
-                elif term.is_comparable:
-                    coeffs.append(term)
-                else:
-                    return None
-
-            return log_term**Mul(*coeffs) if log_term else None
-
-        elif arg.is_Add:
-            out = []
-            add = []
-            argchanged = False
-            for a in arg.args:
-                if a is S.One:
-                    add.append(a)
-                    continue
-                newa = cls(a)
-                if isinstance(newa, cls):
-                    if newa.args[0] != a:
-                        add.append(newa.args[0])
-                        argchanged = True
-                    else:
-                        add.append(a)
-                else:
-                    out.append(newa)
-            if out or argchanged:
-                return Mul(*out)*cls(Add(*add), evaluate=False)
-
-        elif isinstance(arg, MatrixBase):
-            return arg.exp()
-
-        if arg.is_zero:
-            return S.One
-
     @property
     def base(self):
         """
         Returns the base of the exponential function.
         """
         return S.Exp1
-
-    @staticmethod
-    @cacheit
-    def taylor_term(n, x, *previous_terms):
-        """
-        Calculates the next term in the Taylor series expansion.
-        """
-        if n < 0:
-            return S.Zero
-        if n == 0:
-            return S.One
-        x = sympify(x)
-        if previous_terms:
-            p = previous_terms[-1]
-            if p is not None:
-                return p * x / n
-        return x**n/factorial(n)
 
     def as_real_imag(self, deep=True, **hints):
         """
@@ -413,23 +291,6 @@ class exp(ExpBase):
         elif self.args[0].is_imaginary:
             arg2 = -S(2) * S.ImaginaryUnit * self.args[0] / S.Pi
             return arg2.is_even
-
-    def _eval_is_complex(self):
-        def complex_extended_negative(arg):
-            yield arg.is_complex
-            yield arg.is_extended_negative
-        return fuzzy_or(complex_extended_negative(self.args[0]))
-
-    def _eval_is_algebraic(self):
-        s = self.func(*self.args)
-        if s.func == self.func:
-            if fuzzy_not(self.exp.is_zero):
-                if self.exp.is_algebraic:
-                    return False
-                elif (self.exp/S.Pi).is_rational:
-                    return False
-        else:
-            return s.is_algebraic
 
     def _eval_is_extended_positive(self):
         if self.args[0].is_extended_real:
@@ -523,12 +384,6 @@ class exp(ExpBase):
                 cosine, sine = cos(S.Pi*coeff), sin(S.Pi*coeff)
                 if not isinstance(cosine, cos) and not isinstance (sine, sin):
                     return cosine + S.ImaginaryUnit*sine
-
-    def _eval_rewrite_as_Pow(self, arg, **kwargs):
-        if arg.is_Mul:
-            logs = [a for a in arg.args if isinstance(a, log) and len(a.args) == 1]
-            if logs:
-                return Pow(logs[0].args[0], arg.coeff(logs[0]))
 
 
 def match_real_imag(expr):
