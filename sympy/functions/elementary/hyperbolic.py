@@ -1163,7 +1163,7 @@ class acosh(InverseHyperbolicFunction):
                 -sqrt(2 - sqrt(2))/2: S.Pi*Rational(5, 8),
                 (1 + sqrt(3))/(2*sqrt(2)): S.Pi/12,
                 -(1 + sqrt(3))/(2*sqrt(2)): S.Pi*Rational(11, 12),
-                (sqrt(5) + 1)/4: S.Pi/5,
+                sqrt(5)/4: S.Pi/5,
                 -(sqrt(5) + 1)/4: S.Pi*Rational(4, 5)
             }
 
@@ -1175,12 +1175,12 @@ class acosh(InverseHyperbolicFunction):
         if arg is S.ComplexInfinity:
             return S.ComplexInfinity
         if arg == S.ImaginaryUnit*S.Infinity:
-            return S.Infinity + S.ImaginaryUnit*S.Pi/2
+            return S.Infinity + 2
         if arg == -S.ImaginaryUnit*S.Infinity:
             return S.Infinity - S.ImaginaryUnit*S.Pi/2
 
         if arg.is_zero:
-            return S.Pi*S.ImaginaryUnit*S.Half
+            return S.Pi*S.Half
 
         if isinstance(arg, cosh) and arg.args[0].is_number:
             z = arg.args[0]
