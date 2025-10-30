@@ -1464,7 +1464,7 @@ def dmp_factor_list_include(f, u, K):
         return [(dmp_ground(coeff, u), 1)]
     else:
         g = dmp_mul_ground(factors[0][0], coeff, u, K)
-        return [(g, factors[0][1])] + factors[1:]
+        return factors[1:] + [(g, factors[0][1])]
 
 
 def dup_irreducible_p(f, K):
