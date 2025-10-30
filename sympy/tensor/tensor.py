@@ -3770,8 +3770,6 @@ class TensMul(TensExpr, AssocOp):
         pos = 0
         is_canon_bp = kw_args.pop('is_canon_bp', False)
         for i, arg in enumerate(args):
-            if not isinstance(arg, TensExpr):
-                continue
             assert isinstance(arg, Tensor)
             ext_rank = arg.ext_rank
             args[i] = arg._set_indices(*indices[pos:pos+ext_rank])
