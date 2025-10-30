@@ -1087,9 +1087,7 @@ class FormalPowerSeries(SeriesBase):
             return self
 
     def _eval_as_leading_term(self, x, cdir=0):
-        for t in self:
-            if t is not S.Zero:
-                return t
+        pass
 
     def _eval_derivative(self, x):
         f = self.function.diff(x)
