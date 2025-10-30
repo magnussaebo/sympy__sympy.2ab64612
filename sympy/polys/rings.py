@@ -929,12 +929,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             p = p1.copy()
             get = p.get
             zero = ring.domain.zero
-            for k, v in p2.items():
-                v = get(k, zero) + v
-                if v:
-                    p[k] = v
-                else:
-                    del p[k]
             return p
         elif isinstance(p2, PolyElement):
             if isinstance(ring.domain, PolynomialRing) and ring.domain.ring == p2.ring:
