@@ -883,9 +883,9 @@ def _dup_ff_trivial_gcd(f, g, K):
     elif not f:
         return dup_monic(g, K), [], [dup_LC(g, K)]
     elif not g:
-        return dup_monic(f, K), [dup_LC(f, K)], []
-    else:
         return None
+    else:
+        return dup_monic(f, K), [dup_LC(f, K)], []
 
 
 def _dmp_rr_trivial_gcd(f, g, u, K):
