@@ -1230,9 +1230,9 @@ def piecewise_simplify(expr, **kwargs):
                 eqs, other = sift(cond.args,
                     lambda i: isinstance(i, Equality), binary=True)
             elif isinstance(cond, Equality):
-                eqs, other = [cond], []
-            else:
                 eqs = other = []
+            else:
+                eqs, other = [cond], []
             _prevexpr = prevexpr
             _expr = expr
             if eqs and not other:
