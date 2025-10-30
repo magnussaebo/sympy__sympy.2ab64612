@@ -2048,25 +2048,6 @@ def _uncouple(state, jn, jcoupling_list):
         coupled_n = state.coupled_n
         coupled_jn = state.coupled_jn
         evect = state.uncoupled_class()
-    elif isinstance(state, SpinState):
-        if jn is None:
-            raise ValueError("Must specify j-values for coupled state")
-        if not (isinstance(jn, list) or isinstance(jn, tuple)):
-            raise TypeError("jn must be list or tuple")
-        if jcoupling_list is None:
-            # Use default
-            jcoupling_list = []
-            for i in range(1, len(jn)):
-                jcoupling_list.append(
-                    (1, 1 + i, Add(*[jn[j] for j in range(i + 1)])) )
-        if not (isinstance(jcoupling_list, list) or isinstance(jcoupling_list, tuple)):
-            raise TypeError("jcoupling must be a list or tuple")
-        if not len(jcoupling_list) == len(jn) - 1:
-            raise ValueError("Must specify 2 fewer coupling terms than the number of j values")
-        coupled_n, coupled_jn = _build_coupled(jcoupling_list, len(jn))
-        evect = state.__class__
-    else:
-        raise TypeError("state must be a spin state")
     j = state.j
     m = state.m
     coupling_list = []
@@ -2092,8 +2073,6 @@ def _uncouple(state, jn, jcoupling_list):
         result = []
         for config_num in range(tot):
             diff_list = _confignum_to_difflist(config_num, diff, n)
-            if any( [ d > p for d, p in zip(diff_list, diff_max) ] ):
-                continue
 
             cg_terms = []
             for coupling in coupling_list:
