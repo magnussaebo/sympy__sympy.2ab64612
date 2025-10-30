@@ -363,52 +363,6 @@ class Variance(Expr):
     2*Covariance(X, Y) + Variance(X) + Variance(Y)
 
     """
-    def __new__(cls, arg, condition=None, **kwargs):
-        arg = _sympify(arg)
-
-        if arg.is_Matrix:
-            from sympy.stats.symbolic_multivariate_probability import VarianceMatrix
-            return VarianceMatrix(arg, condition)
-        if condition is None:
-            obj = Expr.__new__(cls, arg)
-        else:
-            condition = _sympify(condition)
-            obj = Expr.__new__(cls, arg, condition)
-        obj._condition = condition
-        return obj
-
-    def expand(self, **hints):
-        arg = self.args[0]
-        condition = self._condition
-
-        if not is_random(arg):
-            return S.Zero
-
-        if isinstance(arg, RandomSymbol):
-            return self
-        elif isinstance(arg, Add):
-            rv = []
-            for a in arg.args:
-                if is_random(a):
-                    rv.append(a)
-            variances = Add(*map(lambda xv: Variance(xv, condition).expand(), rv))
-            map_to_covar = lambda x: 2*Covariance(*x, condition=condition).expand()
-            covariances = Add(*map(map_to_covar, itertools.combinations(rv, 2)))
-            return variances + covariances
-        elif isinstance(arg, Mul):
-            nonrv = []
-            rv = []
-            for a in arg.args:
-                if is_random(a):
-                    rv.append(a)
-                else:
-                    nonrv.append(a**2)
-            if len(rv) == 0:
-                return S.Zero
-            return Mul.fromiter(nonrv)*Variance(Mul.fromiter(rv), condition)
-
-        # this expression contains a RandomSymbol somehow:
-        return self
 
     def _eval_rewrite_as_Expectation(self, arg, condition=None, **kwargs):
             e1 = Expectation(arg**2, condition)
@@ -422,9 +376,6 @@ class Variance(Expr):
         return variance(self.args[0], self._condition, evaluate=False)
 
     _eval_rewrite_as_Sum = _eval_rewrite_as_Integral
-
-    def evaluate_integral(self):
-        return self.rewrite(Integral).doit()
 
 
 class Covariance(Expr):
