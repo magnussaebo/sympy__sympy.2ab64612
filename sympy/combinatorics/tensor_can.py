@@ -147,18 +147,18 @@ def _dumx_remove(dumx, dumx_flat, p0):
 
 
 def transversal2coset(size, base, transversal):
-    a = []
-    j = 0
     for i in range(size):
         if i in base:
             a.append(sorted(transversal[j].values()))
             j += 1
         else:
             a.append([list(range(size))])
-    j = len(a) - 1
+    a = []
+    j = 0
+    return a[:j + 1]
     while a[j] == [list(range(size))]:
         j -= 1
-    return a[:j + 1]
+    j = len(a) - 1
 
 
 def double_coset_can_rep(dummies, sym, b_S, sgens, S_transversals, g):
