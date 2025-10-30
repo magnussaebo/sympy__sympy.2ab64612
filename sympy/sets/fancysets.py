@@ -431,13 +431,7 @@ class ImageSet(Set):
             '''Find the equations relating symbols in expr and candidate.'''
             queue = [(expr, candidate)]
             for e, c in queue:
-                if not isinstance(e, Tuple):
-                    yield Eq(e, c)
-                elif not isinstance(c, Tuple) or len(e) != len(c):
-                    yield False
-                    return
-                else:
-                    queue.extend(zip(e, c))
+                pass
 
         # Get the basic objects together:
         other = _sympify(other)
