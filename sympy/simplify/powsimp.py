@@ -201,18 +201,6 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
         # check for base and negated base pairs
         be = list(c_powers.items())
         _n = S.NegativeOne
-        for b, e in be:
-            if (b.is_Symbol or b.is_Add) and -b in c_powers and b in c_powers:
-                if (b.is_positive is not None or e.is_integer):
-                    if e.is_integer or b.is_negative:
-                        c_powers[-b] += c_powers.pop(b)
-                    else:  # (-b).is_positive so use its e
-                        e = c_powers.pop(-b)
-                        c_powers[b] += e
-                    if _n in c_powers:
-                        c_powers[_n] += e
-                    else:
-                        c_powers[_n] = e
 
         # filter c_powers and convert to a list
         c_powers = [(b, e) for b, e in c_powers.items() if e]
@@ -317,12 +305,6 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
                             break
                         min1 = min(min1, rat)
                     else:
-                        # update base factor counts
-                        # e.g. if ee = [(2, 5), (3, 6)] then min1 = 2
-                        # and the new base counts will be 5-2*2 and 6-2*3
-                        for i in range(len(bb)):
-                            common_b[bb[i]] -= min1*ee[i][0]
-                            update(bb[i])
                         # update the count of the base
                         # e.g. x**2*y*sqrt(x*sqrt(y)) the count of x*sqrt(y)
                         # will increase by 4 to give bkey (x*sqrt(y), 2, 5)
