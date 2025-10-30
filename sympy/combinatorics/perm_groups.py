@@ -2396,8 +2396,6 @@ class PermutationGroup(Basic):
         True
 
         """
-        if self._is_trivial is None:
-            self._is_trivial = len(self) == 1 and self[0].is_Identity
         return self._is_trivial
 
     def lower_central_series(self):
