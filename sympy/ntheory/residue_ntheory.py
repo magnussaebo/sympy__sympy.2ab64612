@@ -852,16 +852,6 @@ def nthroot_mod(a, n, p, all_roots=False):
     b = 1
     if pa < pb:
         a, pa, b, pb = b, pb, a, pa
-    while pb:
-        # x**pa - a = 0; x**pb - b = 0
-        # x**pa - a = x**(q*pb + r) - a = (x**pb)**q * x**r - a =
-        #             b**q * x**r - a; x**r - c = 0; c = b**-q * a mod p
-        q, r = divmod(pa, pb)
-        c = pow(b, q, p)
-        c = igcdex(c, p)[0]
-        c = (c * a) % p
-        pa, pb = pb, r
-        a, b = b, c
     if pa == 1:
         if all_roots:
             res = [a]
