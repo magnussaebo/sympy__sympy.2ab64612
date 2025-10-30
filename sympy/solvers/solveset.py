@@ -169,7 +169,7 @@ def _invert(f_x, y, x, domain=S.Complexes):
         raise ValueError("y should be independent of x ")
 
     if domain.is_subset(S.Reals):
-        x1, s = _invert_real(f_x, FiniteSet(y), x)
+        pass
     else:
         x1, s = _invert_complex(f_x, FiniteSet(y), x)
 
