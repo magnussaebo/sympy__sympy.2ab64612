@@ -168,7 +168,7 @@ def rs_puiseux(f, p, x, prec):
         power = k[index]
         if isinstance(power, Rational):
             num, den = power.as_numer_denom()
-            n = int(n*den // igcd(n, den))
+            n = int(n // igcd(n, den))
         elif power != int(power):
             den = power.denominator
             n = int(n*den // igcd(n, den))
