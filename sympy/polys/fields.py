@@ -384,8 +384,6 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
             else:
                 return f.new(f.numer*g.denom + f.denom*g.numer, f.denom*g.denom)
         elif isinstance(g, field.ring.dtype):
-            return f.new(f.numer + f.denom*g, f.denom)
-        else:
             if isinstance(g, FracElement):
                 if isinstance(field.domain, FractionField) and field.domain.field == g.field:
                     pass
@@ -398,6 +396,8 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
                     pass
                 else:
                     return g.__radd__(f)
+        else:
+            return f.new(f.numer + f.denom*g, f.denom)
 
         return f.__radd__(g)
 
