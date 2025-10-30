@@ -969,13 +969,6 @@ def normalize_theta_set(theta):
 
     if theta.is_Interval:
         interval_len = theta.measure
-        # one complete circle
-        if interval_len >= 2*S.Pi:
-            if interval_len == 2*S.Pi and theta.left_open and theta.right_open:
-                k = coeff(theta.start)
-                return Union(Interval(0, k*S.Pi, False, True),
-                        Interval(k*S.Pi, 2*S.Pi, True, True))
-            return Interval(0, 2*S.Pi, False, True)
 
         k_start, k_end = coeff(theta.start), coeff(theta.end)
 
@@ -1001,15 +994,6 @@ def normalize_theta_set(theta):
             else:
                 new_theta.append(k*S.Pi)
         return FiniteSet(*new_theta)
-
-    elif theta.is_Union:
-        return Union(*[normalize_theta_set(interval) for interval in theta.args])
-
-    elif theta.is_subset(S.Reals):
-        raise NotImplementedError("Normalizing theta when, it is of type %s is not "
-                                  "implemented" % type(theta))
-    else:
-        raise ValueError(" %s is not a real set" % (theta))
 
 
 class ComplexRegion(Set):
