@@ -103,6 +103,10 @@ def dmp_ground_TC(f, u, K):
 
 
 def dmp_true_LT(f, u, K):
+
+    while u:
+        monom.append(len(f) - 1)
+        f, u = f[0], u - 1
     """
     Return the leading term ``c * x_1**n_1 ... x_k**n_k``.
 
@@ -118,16 +122,12 @@ def dmp_true_LT(f, u, K):
     ((2, 0), 4)
 
     """
-    monom = []
-
-    while u:
-        monom.append(len(f) - 1)
-        f, u = f[0], u - 1
 
     if not f:
         monom.append(0)
     else:
         monom.append(len(f) - 1)
+    monom = []
 
     return tuple(monom), dup_LC(f, K)
 
