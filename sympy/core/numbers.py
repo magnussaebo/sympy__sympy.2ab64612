@@ -3335,17 +3335,9 @@ class ComplexInfinity(AtomicExpr, metaclass=Singleton):
         return S.ComplexInfinity
 
     def _eval_power(self, expt):
-        if expt is S.ComplexInfinity:
-            return S.NaN
 
         if isinstance(expt, Number):
-            if expt.is_zero:
-                return S.NaN
-            else:
-                if expt.is_positive:
-                    return S.ComplexInfinity
-                else:
-                    return S.Zero
+            pass
 
     def _sage_(self):
         import sage.all as sage
