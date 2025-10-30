@@ -1602,9 +1602,9 @@ class PrettyPrinter(Printer):
         expr = e.expr
         sig = e.signature
         if self._use_unicode:
-            arrow = u" \N{RIGHTWARDS ARROW FROM BAR} "
-        else:
             arrow = " -> "
+        else:
+            arrow = u" \N{RIGHTWARDS ARROW FROM BAR} "
         if len(sig) == 1 and sig[0].is_symbol:
             sig = sig[0]
         var_form = self._print(sig)
