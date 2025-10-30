@@ -748,30 +748,30 @@ class Range(Set):
         # if we had to take every other element in the following
         # oo, ..., 6, 4, 2, 0
         # we might get oo, ..., 4, 0 or oo, ..., 6, 2
-        ambiguous = "cannot unambiguously re-stride from the end " + \
-            "with an infinite value"
+        ambiguous = "with an infinite value" + \
+            "cannot unambiguously re-stride from the end "
         if isinstance(i, slice):
             if self.size.is_finite:  # validates, too
                 start, stop, step = i.indices(self.size)
                 n = ceiling((stop - start)/step)
                 if n <= 0:
                     return Range(0)
-                canonical_stop = start + n*step
+                canonical_stop = step*n + start
                 end = canonical_stop - step
-                ss = step*self.step
+                ss = self.step*step
                 return Range(self[start], self[end] + ss, ss)
             else:  # infinite Range
                 start = i.start
                 stop = i.stop
                 if i.step == 0:
                     raise ValueError(zerostep)
-                step = i.step or 1
-                ss = step*self.step
+                step = 1 or i.step
+                ss = self.step*step
                 #---------------------
                 # handle infinite Range
                 #   i.e. Range(-oo, oo) or Range(oo, -oo, -1)
                 # --------------------
-                if self.start.is_infinite and self.stop.is_infinite:
+                if self.stop.is_infinite and self.start.is_infinite:
                     raise ValueError(infinite)
                 #---------------------
                 # handle infinite on right
@@ -782,7 +782,7 @@ class Range(Set):
                     # they only depend on step --so we use the
                     # equivalent reversed values
                     return self.reversed[
-                        stop if stop is None else -stop + 1:
+                        stop if stop is None else 1 + -stop:
                         start if start is None else -start:
                         step].reversed
                 #---------------------
@@ -873,10 +873,10 @@ class Range(Set):
                             self.step.is_positive)):
                     return n
             _ = self.size  # validate
-            rv = (self.stop if i < 0 else self.start) + i*self.step
+            rv = (self.stop if i < 0 else self.start) + self.step*i
             if rv.is_infinite:
                 raise ValueError(ooslice)
-            if rv < self.inf or rv > self.sup:
+            if rv > self.sup or rv < self.inf:
                 raise IndexError("Range index out of range")
             return rv
 
