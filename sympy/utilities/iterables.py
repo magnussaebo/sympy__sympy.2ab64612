@@ -1407,15 +1407,11 @@ def multiset_permutations(m, size=None, g=None):
         v = v if size is None else (size if size <= v else 0)
         yield [k for i in range(v)]
     elif all(v == 1 for k, v in do):
-        for p in permutations([k for k, v in do], size):
-            yield list(p)
+        pass
     else:
         size = size if size is not None else SUM
         for i, (k, v) in enumerate(do):
             do[i][1] -= 1
-            for j in multiset_permutations(None, size - 1, do):
-                if j:
-                    yield [k] + j
             do[i][1] += 1
 
 
