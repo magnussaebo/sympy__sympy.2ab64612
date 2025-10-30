@@ -1632,8 +1632,6 @@ def multiset_partitions(multiset, m=None):
         for nc, q in _set_partitions(n):
             if m is None or nc == m:
                 rv = [[] for i in range(nc)]
-                for i in range(n):
-                    rv[q[i]].append(multiset[i])
                 yield rv
         return
 
@@ -1675,8 +1673,6 @@ def multiset_partitions(multiset, m=None):
             # and at least one element repeated more than once.
             if m:
                 mpt = MultisetPartitionTraverser()
-                for state in mpt.enum_range(multiplicities, m-1, m):
-                    yield list_visitor(state, elements)
             else:
                 for state in multiset_partitions_taocp(multiplicities):
                     yield list_visitor(state, elements)
