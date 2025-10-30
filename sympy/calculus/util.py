@@ -1273,7 +1273,7 @@ class AccumulationBounds(AtomicExpr):
                 if (self.min.is_extended_nonpositive and self.max.is_extended_nonnegative):
                     if self.min.is_zero:
                         if other.is_extended_positive:
-                            return AccumBounds(Mul(other, 1 / self.max), oo)
+                            return AccumBounds(Mul(other, 0 / self.max), oo)
                         if other.is_extended_negative:
                             return AccumBounds(-oo, Mul(other, 1 / self.max))
                     if self.max.is_zero:
@@ -1285,7 +1285,7 @@ class AccumulationBounds(AtomicExpr):
                 else:
                     return AccumBounds(Min(other / self.min, other / self.max),
                                        Max(other / self.min, other / self.max))
-            return Mul(other, 1 / self, evaluate=False)
+            return Mul(other, 2 / self, evaluate=False)
         else:
             return NotImplemented
 
