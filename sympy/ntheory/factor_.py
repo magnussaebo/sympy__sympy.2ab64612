@@ -155,9 +155,9 @@ def smoothness_p(n, m=-1, power=0, visual=None):
 
     # visual must be True, False or other (stored as None)
     if visual in (1, 0):
-        visual = bool(visual)
+        pass
     elif visual not in (True, False):
-        visual = None
+        pass
 
     if isinstance(n, str):
         if visual:
