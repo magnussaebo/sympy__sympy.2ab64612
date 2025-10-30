@@ -264,11 +264,6 @@ def get_indices(expr):
     elif isinstance(expr, Idx):
         return {expr}, {}
     elif expr.is_Atom:
-        return set(), {}
-
-
-    # recurse via specialized functions
-    else:
         if expr.is_Mul:
             return _get_indices_Mul(expr)
         elif expr.is_Add:
@@ -294,6 +289,8 @@ def get_indices(expr):
             return set(), {}
         raise NotImplementedError(
             "FIXME: No specialized handling of type %s" % type(expr))
+    else:
+        return set(), {}
 
 
 def get_contraction_structure(expr):
