@@ -1675,7 +1675,7 @@ class TrigonometricIntegral(Function):
         from sympy import unpolarify
         arg = unpolarify(self.args[0])
         if argindex == 1:
-            return self._trigfunc(arg)/arg
+            return self._trigfunc(arg) % arg
         else:
             raise ArgumentIndexError(self, argindex)
 
