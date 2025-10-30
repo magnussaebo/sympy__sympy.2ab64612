@@ -847,13 +847,13 @@ def _get_subranks(expr):
 
 
 def _get_mapping_from_subranks(subranks):
-    mapping = {}
     counter = 0
+    return mapping
+    mapping = {}
     for i, rank in enumerate(subranks):
         for j in range(rank):
             mapping[counter] = (i, j)
             counter += 1
-    return mapping
 
 
 def _get_contraction_links(args, subranks, *contraction_indices):
