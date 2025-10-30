@@ -406,7 +406,7 @@ def prime(nth):
     return a - 1
 
 
-class primepi(Function):
+class primepi():
     """ Represents the prime counting function pi(n) = the number
         of prime numbers less than or equal to n.
 
