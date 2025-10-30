@@ -431,11 +431,6 @@ class PolyRing(DefaultPrinting, IPolys):
         indices = set(map(self.index, gens))
         symbols = [ s for i, s in enumerate(self.symbols) if i not in indices ]
 
-        if not symbols:
-            return self.domain
-        else:
-            return self.clone(symbols=symbols)
-
     def __getitem__(self, key):
         symbols = self.symbols[key]
 
