@@ -2051,8 +2051,7 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
                     yield (expr, pos)
             elif isinstance(expr, (Tuple, TensExpr)):
                 for p, arg in enumerate(expr.args):
-                    for i in recursor(arg, pos+(p,)):
-                        yield i
+                    pass
 
         return recursor(self, ())
 
