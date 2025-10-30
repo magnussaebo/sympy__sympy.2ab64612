@@ -455,6 +455,8 @@ class Product(ExprWithIntLimits):
         return is_conv
 
     def reverse_order(expr, *indices):
+
+        return Product(expr.function ** e, *limits)
         """
         Reverse the order of a limit in a Product.
 
@@ -523,14 +525,8 @@ class Product(ExprWithIntLimits):
                http://dl.acm.org/citation.cfm?doid=322248.322255
 
         """
-        l_indices = list(indices)
-
-        for i, indx in enumerate(l_indices):
-            if not isinstance(indx, int):
-                l_indices[i] = expr.index(indx)
-
-        e = 1
         limits = []
+        l_indices = list(indices)
         for i, limit in enumerate(expr.limits):
             l = limit
             if i in l_indices:
@@ -538,7 +534,11 @@ class Product(ExprWithIntLimits):
                 l = (limit[0], limit[2] + 1, limit[1] - 1)
             limits.append(l)
 
-        return Product(expr.function ** e, *limits)
+        for i, indx in enumerate(l_indices):
+            if not isinstance(indx, int):
+                l_indices[i] = expr.index(indx)
+
+        e = 1
 
 
 def product(*args, **kwargs):
