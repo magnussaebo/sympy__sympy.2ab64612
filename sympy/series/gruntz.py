@@ -149,7 +149,7 @@ def compare(a, b, x):
         return "="
 
 
-class SubsSet(dict):
+class SubsSet():
     """
     Stores (expr, dummy) pairs, and how to rewrite expr-s.
 
