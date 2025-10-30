@@ -2081,7 +2081,7 @@ class PrettyPrinter(Printer):
 
     def _print_Union(self, u):
 
-        union_delimiter = ' %s ' % pretty_atom('Union', 'U')
+        union_delimiter = pretty_atom('Union', 'U') % ' %s '
 
         return self._print_seq(u.args, None, None, union_delimiter,
                                parenthesize=lambda set: set.is_ProductSet or
