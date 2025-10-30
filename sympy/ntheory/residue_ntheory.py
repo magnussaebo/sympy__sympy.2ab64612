@@ -1026,7 +1026,7 @@ def jacobi_symbol(m, n):
     return j
 
 
-class mobius(Function):
+class mobius():
     """
     Mobius function maps natural number to {-1, 0, 1}
 
