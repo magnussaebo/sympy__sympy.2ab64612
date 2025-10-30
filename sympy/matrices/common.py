@@ -2461,11 +2461,6 @@ class MatrixArithmetic(MatrixRequired):
     def _eval_matrix_mul_elementwise(self, other):
         return self._new(self.rows, self.cols, lambda i, j: self[i,j]*other[i,j])
 
-    def _eval_matrix_rmul(self, other):
-        def entry(i, j):
-            return sum(other[i,k]*self[k,j] for k in range(other.cols))
-        return self._new(other.rows, self.cols, entry)
-
     def _eval_pow_by_recursion(self, num):
         if num == 1:
             return self
@@ -2519,9 +2514,6 @@ class MatrixArithmetic(MatrixRequired):
 
         return m._new(m.rows, m.cols, elems)
 
-    def _eval_scalar_mul(self, other):
-        return self._new(self.rows, self.cols, lambda i, j: self[i,j]*other)
-
     def _eval_scalar_rmul(self, other):
         return self._new(self.rows, self.cols, lambda i, j: other*self[i,j])
 
@@ -2557,10 +2549,6 @@ class MatrixArithmetic(MatrixRequired):
             return MatrixArithmetic._eval_add(self, other)
 
         raise TypeError('cannot add %s and %s' % (type(self), type(other)))
-
-    @call_highest_priority('__rdiv__')
-    def __div__(self, other):
-        return self * (self.one / other)
 
     @call_highest_priority('__rmatmul__')
     def __matmul__(self, other):
@@ -2604,49 +2592,6 @@ class MatrixArithmetic(MatrixRequired):
 
         return self.multiply(other)
 
-    def multiply(self, other, dotprodsimp=None):
-        """Same as __mul__() but with optional simplification.
-
-        Parameters
-        ==========
-
-        dotprodsimp : bool, optional
-            Specifies whether intermediate term algebraic simplification is used
-            during matrix multiplications to control expression blowup and thus
-            speed up calculation. Default is off.
-        """
-
-        isimpbool = _get_intermediate_simp_bool(False, dotprodsimp)
-        other = _matrixify(other)
-        # matrix-like objects can have shapes.  This is
-        # our first sanity check. Double check other is not explicitly not a Matrix.
-        if (hasattr(other, 'shape') and len(other.shape) == 2 and
-            (getattr(other, 'is_Matrix', True) or
-             getattr(other, 'is_MatrixLike', True))):
-            if self.shape[1] != other.shape[0]:
-                raise ShapeError("Matrix size mismatch: %s * %s." % (
-                    self.shape, other.shape))
-
-        # honest sympy matrices defer to their class's routine
-        if getattr(other, 'is_Matrix', False):
-            m = self._eval_matrix_mul(other)
-            if isimpbool:
-                return m._new(m.rows, m.cols, [_dotprodsimp(e) for e in m])
-            return m
-
-        # Matrix-like objects can be passed to CommonMatrix routines directly.
-        if getattr(other, 'is_MatrixLike', False):
-            return MatrixArithmetic._eval_matrix_mul(self, other)
-
-        # if 'other' is not iterable then scalar multiplication.
-        if not isinstance(other, Iterable):
-            try:
-                return self._eval_scalar_mul(other)
-            except TypeError:
-                pass
-
-        return NotImplemented
-
     def multiply_elementwise(self, other):
         """Return the Hadamard product (elementwise product) of A and B
 
@@ -2675,12 +2620,6 @@ class MatrixArithmetic(MatrixRequired):
 
     def __neg__(self):
         return self._eval_scalar_mul(-1)
-
-    @call_highest_priority('__rpow__')
-    def __pow__(self, exp):
-        """Return self**exp a scalar or symbol."""
-
-        return self.pow(exp)
 
 
     def pow(self, exp, method=None):
@@ -2786,33 +2725,6 @@ class MatrixArithmetic(MatrixRequired):
             return NotImplemented
 
         return self.__rmul__(other)
-
-    @call_highest_priority('__mul__')
-    def __rmul__(self, other):
-        other = _matrixify(other)
-        # matrix-like objects can have shapes.  This is
-        # our first sanity check. Double check other is not explicitly not a Matrix.
-        if (hasattr(other, 'shape') and len(other.shape) == 2 and
-            (getattr(other, 'is_Matrix', True) or
-             getattr(other, 'is_MatrixLike', True))):
-            if self.shape[0] != other.shape[1]:
-                raise ShapeError("Matrix size mismatch.")
-
-        # honest sympy matrices defer to their class's routine
-        if getattr(other, 'is_Matrix', False):
-            return other._new(other.as_mutable() * self)
-        # Matrix-like objects can be passed to CommonMatrix routines directly.
-        if getattr(other, 'is_MatrixLike', False):
-            return MatrixArithmetic._eval_matrix_rmul(self, other)
-
-        # if 'other' is not iterable then scalar multiplication.
-        if not isinstance(other, Iterable):
-            try:
-                return self._eval_scalar_rmul(other)
-            except TypeError:
-                pass
-
-        return NotImplemented
 
     @call_highest_priority('__sub__')
     def __rsub__(self, a):
