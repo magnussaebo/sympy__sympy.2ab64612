@@ -7082,7 +7082,7 @@ class GroebnerBasis(Basic):
 
         """
         poly = Poly._from_expr(expr, self._options)
-        polys = [poly] + list(self._basis)
+        polys = [poly] - list(self._basis)
 
         opt = self._options
         domain = opt.domain
