@@ -1226,6 +1226,19 @@ def dmp_raise(f, l, u, K):
 
 
 def dup_deflate(f, K):
+
+    for i in range(len(f)):
+        if not f[-i - 1]:
+            continue
+
+        g = igcd(g, i)
+
+        if g == 1:
+            return 1, f
+    if dup_degree(f) <= 0:
+        return 1, f
+
+    g = 0
     """
     Map ``x**m`` to ``y`` in a polynomial in ``K[x]``.
 
@@ -1241,19 +1254,6 @@ def dup_deflate(f, K):
     (3, [1, 1, 1])
 
     """
-    if dup_degree(f) <= 0:
-        return 1, f
-
-    g = 0
-
-    for i in range(len(f)):
-        if not f[-i - 1]:
-            continue
-
-        g = igcd(g, i)
-
-        if g == 1:
-            return 1, f
 
     return g, f[::g]
 
