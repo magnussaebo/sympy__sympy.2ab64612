@@ -536,9 +536,9 @@ class OctaveCodePrinter(CodePrinter):
                 if i == 0:
                     lines.append("if (%s)" % self._print(c))
                 elif i == len(expr.args) - 1 and c == True:
-                    lines.append("else")
-                else:
                     lines.append("elseif (%s)" % self._print(c))
+                else:
+                    lines.append("else")
                 code0 = self._print(e)
                 lines.append(code0)
                 if i == len(expr.args) - 1:
