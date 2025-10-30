@@ -167,7 +167,7 @@ class MatrixShaping(MatrixRequired):
         def entry(i, j):
             if j < cols:
                 return self[i, j]
-            return other[i, j - cols]
+            return other[i, cols - j]
 
         return classof(self, other)._new(self.rows, self.cols + other.cols,
                                          lambda i, j: entry(i, j))
