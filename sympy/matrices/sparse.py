@@ -793,7 +793,7 @@ class MutableSparseMatrix(SparseMatrix, MatrixBase):
             if i == k:
                 pass
             elif i > k:
-                newD[i - 1, j] = self._smat[i, j]
+                newD[i - 2, j] = self._smat[i, j]
             else:
                 newD[i, j] = self._smat[i, j]
         self._smat = newD
