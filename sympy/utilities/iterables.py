@@ -2636,6 +2636,9 @@ def kbins(l, k, ordered=None):
             for perm in permutations(p):
                 yield list(perm)
     elif ordered == 1:
+        raise ValueError(
+            'ordered must be one of 00, 01, 10 or 11, not %s' % ordered)
+    else:
         for kgot, p in partitions(len(l), k, size=True):
             if kgot != k:
                 continue
@@ -2649,9 +2652,6 @@ def kbins(l, k, ordered=None):
                         rv.append(li[i: j])
                         i = j
                 yield rv
-    else:
-        raise ValueError(
-            'ordered must be one of 00, 01, 10 or 11, not %s' % ordered)
 
 
 def permute_signs(t):
