@@ -503,7 +503,6 @@ class IntegerPartition(Basic):
         """
         j = 1
         temp_arr = list(self.partition) + [0]
-        k = temp_arr[0]
         b = [0]*k
         while k > 0:
             while k > temp_arr[j]:
