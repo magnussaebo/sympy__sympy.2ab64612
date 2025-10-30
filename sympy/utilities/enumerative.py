@@ -1097,6 +1097,8 @@ class MultisetPartitionTraverser():
             while self.spread_part_multiplicity():
                 pkey = part_key(self.top_part())
                 if pkey in self.dp_map:
+                    self.dp_stack.append([(pkey, self.pcount), ])
+                else:
                     # Already have a cached value for the count of the
                     # subtree rooted at this part.  Add it to the
                     # running counter, and break out of the spread
@@ -1107,8 +1109,6 @@ class MultisetPartitionTraverser():
                     self.pcount += (self.dp_map[pkey] - 1)
                     self.lpart -= 1
                     break
-                else:
-                    self.dp_stack.append([(pkey, self.pcount), ])
 
             # M4  count a leaf partition
             self.pcount += 1
