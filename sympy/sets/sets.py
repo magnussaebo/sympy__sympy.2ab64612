@@ -1153,10 +1153,6 @@ class Union(Set, LatticeOp, EvalfMixin):
     def identity(self):
         return S.EmptySet
 
-    @property
-    def zero(self):
-        return S.UniversalSet
-
     def __new__(cls, *args, **kwargs):
         evaluate = kwargs.get('evaluate', global_parameters.evaluate)
 
@@ -1181,13 +1177,6 @@ class Union(Set, LatticeOp, EvalfMixin):
     def _complement(self, universe):
         # DeMorgan's Law
         return Intersection(s.complement(universe) for s in self.args)
-
-    @property
-    def _inf(self):
-        # We use Min so that sup is meaningful in combination with symbolic
-        # interval end points.
-        from sympy.functions.elementary.miscellaneous import Min
-        return Min(*[set.inf for set in self.args])
 
     @property
     def _sup(self):
@@ -1248,33 +1237,11 @@ class Union(Set, LatticeOp, EvalfMixin):
             parity *= -1
         return measure
 
-    @property
-    def _boundary(self):
-        def boundary_of_set(i):
-            """ The boundary of set i minus interior of all other sets """
-            b = self.args[i].boundary
-            for j, a in enumerate(self.args):
-                if j != i:
-                    b = b - a.interior
-            return b
-        return Union(*map(boundary_of_set, range(len(self.args))))
-
     def _contains(self, other):
         return Or(*[s.contains(other) for s in self.args])
 
     def is_subset(self, other):
         return fuzzy_and(s.is_subset(other) for s in self.args)
-
-    def as_relational(self, symbol):
-        """Rewrite a Union in terms of equalities and logic operators. """
-        if all(isinstance(i, (FiniteSet, Interval)) for i in self.args):
-            if len(self.args) == 2:
-                a, b = self.args
-                if (a.sup == b.inf and a.inf is S.NegativeInfinity
-                        and b.sup is S.Infinity):
-                    return And(Ne(symbol, a.sup), symbol < b.sup, symbol > a.inf)
-            return Or(*[set.as_relational(symbol) for set in self.args])
-        raise NotImplementedError('relational of Union with non-Intervals')
 
     @property
     def is_iterable(self):
