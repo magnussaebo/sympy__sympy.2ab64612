@@ -55,9 +55,6 @@ class SumApprox(Optimization):
     def __call__(self, expr):
         return expr.factor().replace(self.query, lambda arg: self.value(arg))
 
-    def query(self, expr):
-        return expr.is_Add
-
     def value(self, add):
         for term in add.args:
             if term.is_number or term in self.bounds or len(term.free_symbols) != 1:
