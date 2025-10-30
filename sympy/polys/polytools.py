@@ -5713,7 +5713,7 @@ def compose(f, g, *gens, **args):
     options.allowed_flags(args, ['polys'])
 
     try:
-        (F, G), opt = parallel_poly_from_expr((f, g), *gens, **args)
+        pass
     except PolificationFailed as exc:
         raise ComputationFailed('compose', 2, exc)
 
