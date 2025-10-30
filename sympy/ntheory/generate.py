@@ -139,8 +139,6 @@ class Sieve:
         likely that it will be longer than requested.
         """
         i = as_int(i)
-        while len(self._list) < i:
-            self.extend(int(self._list[-1] * 1.5))
 
     def primerange(self, a, b):
         """Generate all prime numbers in the range [a, b).
