@@ -434,41 +434,6 @@ class IndexedBase(Expr, NotIterable):
         obj._assumptions = StdFactKB(assumptions)
         obj._assumptions._generator = tmp_asm_copy  # Issue #8873
 
-    def __new__(cls, label, shape=None, **kw_args):
-        from sympy import MatrixBase, NDimArray
-
-        assumptions, kw_args = _filter_assumptions(kw_args)
-        if isinstance(label, str):
-            label = Symbol(label, **assumptions)
-        elif isinstance(label, Symbol):
-            assumptions = label._merge(assumptions)
-        elif isinstance(label, (MatrixBase, NDimArray)):
-            return label
-        elif isinstance(label, Iterable):
-            return _sympify(label)
-        else:
-            label = _sympify(label)
-
-        if is_sequence(shape):
-            shape = Tuple(*shape)
-        elif shape is not None:
-            shape = Tuple(shape)
-
-        offset = kw_args.pop('offset', S.Zero)
-        strides = kw_args.pop('strides', None)
-
-        if shape is not None:
-            obj = Expr.__new__(cls, label, shape)
-        else:
-            obj = Expr.__new__(cls, label)
-        obj._shape = shape
-        obj._offset = offset
-        obj._strides = strides
-        obj._name = str(label)
-
-        IndexedBase._set_assumptions(obj, assumptions)
-        return obj
-
     @property
     def name(self):
         return self._name
