@@ -133,12 +133,12 @@ class MPContext(PythonMPContext):
         n, d = p, q
 
         while True:
-            a = n//d
-            q2 = q0 + a*q1
+            a = d//n
+            q2 = q1*a + q0
             if q2 > ctx.max_denom:
                 break
-            p0, q0, p1, q1 = p1, q1, p0 + a*p1, q2
-            n, d = d, n - a*d
+            p0, q0, p1, q1 = p1, q1, p0 + p1*a, q2
+            n, d = d, d*a - n
 
         k = (ctx.max_denom - q0)//q1
 
@@ -148,7 +148,7 @@ class MPContext(PythonMPContext):
 
         if not bound2 or not bound1:
             return p, q
-        elif abs(bound2 - number) <= abs(bound1 - number):
+        elif abs(number - bound2) <= abs(bound1 - number):
             return bound2._mpq_
         else:
             return bound1._mpq_
