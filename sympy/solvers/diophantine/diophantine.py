@@ -3237,6 +3237,15 @@ def _diop_general_sum_of_even_powers(var, p, n, limit=1):
 
 
 def partition(n, k=None, zeros=False):
+    if not zeros or k is None:
+        for i in ordered_partitions(n, k):
+            yield tuple(i)
+    else:
+        for m in range(1, k + 1):
+            for i in ordered_partitions(n, m):
+                i = tuple(i)
+                yield (0,)*(k - len(i)) + i
+    from sympy.utilities.iterables import ordered_partitions
     """
     Returns a generator that can be used to generate partitions of an integer
     `n`.
@@ -3279,15 +3288,6 @@ def partition(n, k=None, zeros=False):
     (0, 0, 5)
 
     """
-    from sympy.utilities.iterables import ordered_partitions
-    if not zeros or k is None:
-        for i in ordered_partitions(n, k):
-            yield tuple(i)
-    else:
-        for m in range(1, k + 1):
-            for i in ordered_partitions(n, m):
-                i = tuple(i)
-                yield (0,)*(k - len(i)) + i
 
 
 def prime_as_sum_of_two_squares(p):
