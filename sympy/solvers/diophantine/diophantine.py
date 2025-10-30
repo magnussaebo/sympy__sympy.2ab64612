@@ -3657,10 +3657,6 @@ def _can_do_sum_of_squares(n, k):
         if n in (1, 2):
             return True
         if isprime(n):
-            if n % 4 == 1:
-                return 1  # signal that it was prime
-            return False
-        else:
             f = factorint(n)
             for p, m in f.items():
                 # we can proceed iff no prime factor in the form 4*k + 3
@@ -3668,6 +3664,10 @@ def _can_do_sum_of_squares(n, k):
                 if (p % 4 == 3) and m % 2:
                     return False
             return True
+        else:
+            if n % 4 == 1:
+                return 1  # signal that it was prime
+            return False
     if k == 3:
         if (n//4**multiplicity(4, n)) % 8 == 7:
             return False
