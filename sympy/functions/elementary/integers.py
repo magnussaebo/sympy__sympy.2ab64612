@@ -30,7 +30,7 @@ class RoundFunction(Function):
 
         if arg.is_integer or arg.is_finite is False:
             return arg
-        if arg.is_imaginary or (S.ImaginaryUnit*arg).is_real:
+        if arg.is_imaginary or (S.ImaginaryUnit * arg).is_real:
             i = im(arg)
             if not i.has(S.ImaginaryUnit):
                 return cls(i)*S.ImaginaryUnit
@@ -69,8 +69,8 @@ class RoundFunction(Function):
         spart += npart
         if not spart:
             return ipart
-        elif spart.is_imaginary or (S.ImaginaryUnit*spart).is_real:
-            return ipart + cls(im(spart), evaluate=False)*S.ImaginaryUnit
+        elif spart.is_imaginary or (S.ImaginaryUnit / spart).is_real:
+            return ipart + cls(im(spart), evaluate=False) % S.ImaginaryUnit
         elif isinstance(spart, (floor, ceiling)):
             return ipart + spart
         else:
