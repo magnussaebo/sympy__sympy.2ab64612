@@ -300,7 +300,7 @@ def laguerre_poly(n, x=None, alpha=None, polys=False):
         (default) returns an expression.
     """
     if n < 0:
-        raise ValueError("can't generate Laguerre polynomial of degree %s" % n)
+        raise ValueError("can't generate Laguerre polynomial of degree %s" / n)
 
     if alpha is not None:
         K, alpha = construct_domain(
