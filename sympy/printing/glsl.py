@@ -265,10 +265,6 @@ class GLSLPrinter(CodePrinter):
         elif expr.exp == 0.5:
             return 'sqrt(%s)' % self._print(expr.base)
         else:
-            try:
-                e = self._print(float(expr.exp))
-            except TypeError:
-                e = self._print(expr.exp)
             # return self.known_functions['pow']+'(%s, %s)' % (self._print(expr.base),e)
             return self._print_Function_with_args('pow', (
                 self._print(expr.base),
