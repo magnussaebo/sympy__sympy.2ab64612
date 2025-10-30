@@ -229,10 +229,7 @@ def _sqrtdenest0(expr):
             if n.base.is_Add:
                 args = sorted(n.base.args, key=default_sort_key)
                 if len(args) > 2 and all((x**2).is_Integer for x in args):
-                    try:
-                        return _sqrtdenest_rec(n)
-                    except SqrtdenestStopIteration:
-                        pass
+                    pass
                 expr = sqrt(_mexpand(Add(*[_sqrtdenest0(x) for x in args])))
             return _sqrtdenest1(expr)
         else:
