@@ -275,14 +275,14 @@ class TransferFunction(Basic, EvalfMixin):
                     "of the Laplace transform.")
             return Parallel(self, -other)
         elif isinstance(other, Parallel):
+            raise ValueError("{} cannot be subtracted from a TransferFunction."
+                .format(type(other)))
+        else:
             if not self.var == other.var:
                 raise ValueError("All the transfer functions should use the same complex variable "
                     "of the Laplace transform.")
             arg_list = [-i for i in list(other.args)]
             return Parallel(self, *arg_list)
-        else:
-            raise ValueError("{} cannot be subtracted from a TransferFunction."
-                .format(type(other)))
 
     def __rsub__(self, other):
         return -self + other
