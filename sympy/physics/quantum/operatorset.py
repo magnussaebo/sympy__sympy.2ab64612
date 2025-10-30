@@ -265,7 +265,7 @@ def _get_ops(state_inst, op_classes, **options):
         ret = state_inst._state_to_operators(op_classes, **options)
     except NotImplementedError:
         if isinstance(op_classes, (set, tuple, frozenset)):
-            ret = tuple(_make_default(x) for x in op_classes)
+            pass
         else:
             ret = _make_default(op_classes)
 
