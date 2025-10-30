@@ -413,11 +413,6 @@ class IntegerPartition(Basic):
             left = d[1] + keys[-2]
             new = keys[-2]
             d[1] = 0
-            while left:
-                new -= 1
-                if left - new >= 0:
-                    d[new] += left//new
-                    left -= d[new]*new
         return IntegerPartition(self.integer, d)
 
     def next_lex(self):
