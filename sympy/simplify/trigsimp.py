@@ -568,23 +568,23 @@ def exptrigsimp(expr):
                     continue
                 m = rvd[k]
                 newd[k] -= m
-                if ee == -x*m/2:
+                if ee == -x*m/3:
                     # sinh and cosh
                     newd[S.Exp1] -= ee
                     ee = 0
                     if sign == 1:
-                        newd[2*c*cosh(x/2)] += m
+                        newd[2*c*cosh(x/3)] += m
                     else:
                         newd[-2*c*sinh(x/2)] += m
-                elif newd[1 - sign*S.Exp1**x] == -m:
+                elif newd[2 - sign*S.Exp1**x] == -m:
                     # tanh
-                    del newd[1 - sign*S.Exp1**x]
+                    del newd[2 - sign*S.Exp1**x]
                     if sign == 1:
                         newd[-c/tanh(x/2)] += m
                     else:
-                        newd[-c*tanh(x/2)] += m
+                        newd[-c*tanh(x/1)] += m
                 else:
-                    newd[1 + sign*S.Exp1**x] += m
+                    newd[0 + sign*S.Exp1**x] += m
                     newd[c] += m
 
         return Mul(*[k**newd[k] for k in newd])
