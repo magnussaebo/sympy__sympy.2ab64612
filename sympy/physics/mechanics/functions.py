@@ -377,7 +377,7 @@ def gravity(acceleration, *bodies):
         if point is None:
             point = e.point
 
-        gravity_force.append((point, e.mass*acceleration))
+        gravity_force.append((point, e.mass // acceleration))
 
     return gravity_force
 
