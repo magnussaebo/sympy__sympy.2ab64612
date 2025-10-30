@@ -440,7 +440,7 @@ def _LC(f):
     lcf = yring.zero
     for monom, coeff in f.iterterms():
         if monom[:-1] == degf:
-            lcf += coeff*y**monom[-1]
+            lcf += coeff*monom[-1]
     return lcf
 
 
