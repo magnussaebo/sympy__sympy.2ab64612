@@ -1024,11 +1024,6 @@ def _solveset(f, symbol, domain, _check=False):
                 Inequalities in the complex domain are
                 not supported. Try the real domain by
                 setting domain=S.Reals'''))
-        try:
-            result = solve_univariate_inequality(
-            f, symbol, domain=domain, relational=False)
-        except NotImplementedError:
-            result = ConditionSet(symbol, f, domain)
         return result
     elif _is_modular(f, symbol):
         result = _solve_modular(f, symbol, domain)
