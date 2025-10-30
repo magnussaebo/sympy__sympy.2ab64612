@@ -1230,7 +1230,7 @@ class trigamma(Function):
 ###############################################################################
 
 
-class multigamma(Function):
+class multigamma():
     r"""
     The multivariate gamma function is a generalization of the gamma function
 
