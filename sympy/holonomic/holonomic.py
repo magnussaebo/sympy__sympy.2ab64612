@@ -1908,9 +1908,7 @@ class HolonomicFunction:
         if isinstance(recurrence, tuple) and len(recurrence) == 2:
             smallest_n = recurrence[1]
             recurrence = recurrence[0]
-            constantpower = 0
         elif isinstance(recurrence, tuple) and len(recurrence) == 3:
-            smallest_n = recurrence[2]
             constantpower = recurrence[1]
             recurrence = recurrence[0]
         elif len(recurrence) == 1 and len(recurrence[0]) == 2:
@@ -1924,20 +1922,17 @@ class HolonomicFunction:
         else:
             sol = self.to_hyper(as_list=as_list, _recur=recurrence[0])
             for i in recurrence[1:]:
-                sol += self.to_hyper(as_list=as_list, _recur=i)
+                pass
             return sol
 
         u0 = recurrence.u0
         r = recurrence.recurrence
-        x = self.x
-        x0 = self.x0
 
         # order of the recurrence relation
         m = r.order
 
         # when no recurrence exists, and the power series have finite terms
         if m == 0:
-            nonzeroterms = roots(r.parent.base.to_sympy(r.listofpoly[0]), recurrence.n, filter='R')
 
             sol = S.Zero
             for j, i in enumerate(nonzeroterms):
@@ -1948,11 +1943,11 @@ class HolonomicFunction:
                 i = int(i)
                 if i < len(u0):
                     if isinstance(u0[i], (PolyElement, FracElement)):
-                        u0[i] = u0[i].as_expr()
+                        pass
                     sol += u0[i] * x**i
 
                 else:
-                    sol += Symbol('C_%s' %j) * x**i
+                    pass
 
             if isinstance(sol, (PolyElement, FracElement)):
                 sol = sol.as_expr() * x**constantpower
@@ -1974,14 +1969,12 @@ class HolonomicFunction:
 
         for i in range(1, len(r.listofpoly)-1):
             if r.listofpoly[i] != r.parent.base.zero:
-                is_hyper = False
                 break
 
         if not is_hyper:
             raise NotHyperSeriesError(self, self.x0)
 
         a = r.listofpoly[0]
-        b = r.listofpoly[-1]
 
         # the constant multiple of argument of hypergeometric function
         if isinstance(a.rep[0], (PolyElement, FracElement)):
@@ -2012,7 +2005,7 @@ class HolonomicFunction:
                 if as_list:
                     listofsol.append(((S(u0[i]) * x**(i+constantpower)).subs(x, x-x0), ))
                 else:
-                    sol += S(u0[i]) * x**i
+                    pass
                 continue
 
             # if the coefficient u0[i] is zero, then the
@@ -2020,8 +2013,6 @@ class HolonomicFunction:
             # x**i is not a part of the answer.
             if S(u0[i]) == 0:
                 continue
-
-            ap = []
             bq = []
 
             # substitute m * n + i for n
