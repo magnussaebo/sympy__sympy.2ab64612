@@ -558,13 +558,6 @@ class FpSubgroup(DefaultPrinting):
     group belongs to the subgroup
 
     '''
-    def __init__(self, G, gens, normal=False):
-        super().__init__()
-        self.parent = G
-        self.generators = list({g for g in gens if g != G.identity})
-        self._min_words = None #for use in __contains__
-        self.C = None
-        self.normal = normal
 
     def __contains__(self, g):
 
@@ -686,19 +679,6 @@ class FpSubgroup(DefaultPrinting):
             for j in range(len(g)):
                 i = C.table[i][C.A_dict[g[j]]]
             return i == 0
-
-    def order(self):
-        from sympy import S
-        if not self.generators:
-            return 1
-        if isinstance(self.parent, FreeGroup):
-            return S.Infinity
-        if self.C is None:
-            C = self.parent.coset_enumeration(self.generators)
-            self.C = C
-        # This is valid because `len(self.C.table)` (the index of the subgroup)
-        # will always be finite - otherwise coset enumeration doesn't terminate
-        return self.parent.order()/len(self.C.table)
 
     def to_FpGroup(self):
         if isinstance(self.parent, FreeGroup):
