@@ -279,17 +279,6 @@ class CompositeMorphism(Morphism):
 
         normalised_components = Tuple()
 
-        for current, following in zip(components, components[1:]):
-            if not isinstance(current, Morphism) or \
-                    not isinstance(following, Morphism):
-                raise TypeError("All components must be morphisms.")
-
-            if current.codomain != following.domain:
-                raise ValueError("Uncomposable morphisms.")
-
-            normalised_components = CompositeMorphism._add_morphism(
-                normalised_components, current)
-
         # We haven't added the last morphism to the list of normalised
         # components.  Add it now.
         normalised_components = CompositeMorphism._add_morphism(
