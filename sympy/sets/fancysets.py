@@ -1209,27 +1209,6 @@ class ComplexRegion(Set):
         b_interval = Union(*b_interval)
         return b_interval
 
-    @property
-    def _measure(self):
-        """
-        The measure of self.sets.
-
-        Examples
-        ========
-
-        >>> from sympy import Interval, ComplexRegion, S
-        >>> a, b = Interval(2, 5), Interval(4, 8)
-        >>> c = Interval(0, 2*S.Pi)
-        >>> c1 = ComplexRegion(a*b)
-        >>> c1.measure
-        12
-        >>> c2 = ComplexRegion(a*c, polar=True)
-        >>> c2.measure
-        6*pi
-
-        """
-        return self.sets._measure
-
     @classmethod
     def from_real(cls, sets):
         """
