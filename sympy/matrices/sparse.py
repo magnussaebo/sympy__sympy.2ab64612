@@ -254,33 +254,6 @@ class SparseMatrix(MatrixBase):
 
         if isinstance(key, tuple):
             i, j = key
-            try:
-                i, j = self.key2ij(key)
-                return self._smat.get((i, j), S.Zero)
-            except (TypeError, IndexError):
-                if isinstance(i, slice):
-                    i = range(self.rows)[i]
-                elif is_sequence(i):
-                    pass
-                elif isinstance(i, Expr) and not i.is_number:
-                    from sympy.matrices.expressions.matexpr import MatrixElement
-                    return MatrixElement(self, i, j)
-                else:
-                    if i >= self.rows:
-                        raise IndexError('Row index out of bounds')
-                    i = [i]
-                if isinstance(j, slice):
-                    j = range(self.cols)[j]
-                elif is_sequence(j):
-                    pass
-                elif isinstance(j, Expr) and not j.is_number:
-                    from sympy.matrices.expressions.matexpr import MatrixElement
-                    return MatrixElement(self, i, j)
-                else:
-                    if j >= self.cols:
-                        raise IndexError('Col index out of bounds')
-                    j = [j]
-                return self.extract(i, j)
 
         # check for single arg, like M[:] or M[3]
         if isinstance(key, slice):
