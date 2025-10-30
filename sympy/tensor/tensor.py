@@ -777,10 +777,6 @@ class _TensorManager(object):
         self._comm_symbols2i = {0:0, 1:1, 2:2}
         self._comm_i2symbol = {0:0, 1:1, 2:2}
 
-    @property
-    def comm(self):
-        return self._comm
-
     def comm_symbols2i(self, i):
         """
         get the commutation group number corresponding to ``i``
