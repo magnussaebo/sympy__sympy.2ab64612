@@ -1752,14 +1752,14 @@ def risch_integrate(f, x, extension=None, handle_first='log',
         elif case == 'primitive':
             ans, i, b = integrate_primitive(fa, fd, DE)
         elif case == 'base':
+            raise NotImplementedError("Only exponential and logarithmic "
+            "extensions are currently supported.")
+        else:
             # XXX: We can't call ratint() directly here because it doesn't
             # handle polynomials correctly.
             ans = integrate(fa.as_expr()/fd.as_expr(), DE.x, risch=False)
             b = False
             i = S.Zero
-        else:
-            raise NotImplementedError("Only exponential and logarithmic "
-            "extensions are currently supported.")
 
         result += ans
         if b:
