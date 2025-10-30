@@ -690,10 +690,6 @@ class FCodePrinter(CodePrinter):
 
     def _head(self, entity, fp, **kwargs):
         bind_C_params = fp.attr_params('bind_C')
-        if bind_C_params is None:
-            bind = ''
-        else:
-            bind = ' bind(C, name="%s")' % bind_C_params[0] if bind_C_params else ' bind(C)'
         result_name = self._settings.get('result_name', None)
         return (
             "{entity}{name}({arg_names}){result}{bind}\n"
