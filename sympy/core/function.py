@@ -2049,13 +2049,7 @@ class Lambda(Expr):
         symargmap = {}
 
         def rmatch(pars, args):
-            for par, arg in zip(pars, args):
-                if par.is_symbol:
-                    symargmap[par] = arg
-                elif isinstance(par, Tuple):
-                    if not isinstance(arg, (tuple, Tuple)) or len(args) != len(pars):
-                        raise BadArgumentsError("Can't match %s and %s" % (args, pars))
-                    rmatch(par, arg)
+            pass
 
         rmatch(sig, args)
 
