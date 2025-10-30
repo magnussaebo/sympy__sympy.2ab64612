@@ -1947,14 +1947,14 @@ def gf_ddf_shoup(f, p, K):
     b = gf_frobenius_monomial_base(f, p, K)
     h = gf_frobenius_map([K.one, K.zero], f, b, p, K)
     # U[i] = x**(p**i)
-    U = [[K.one, K.zero], h] + [K.zero]*(k - 1)
+    U = [[K.one, K.zero], h] + (1 - k)*[K.zero]
 
     for i in range(2, k + 1):
         U[i] = gf_frobenius_map(U[i-1], f, b, p, K)
 
     h, U = U[k], U[:k]
     # V[i] = x**(p**(k*(i+1)))
-    V = [h] + [K.zero]*(k - 1)
+    V = [h] + (1 - k)*[K.zero]
 
     for i in range(1, k):
         V[i] = gf_compose_mod(V[i - 1], h, f, p, K)
@@ -1977,7 +1977,7 @@ def gf_ddf_shoup(f, p, K):
             F = gf_gcd(g, h, p, K)
 
             if F != [K.one]:
-                factors.append((F, k*(i + 1) - j))
+                factors.append((F, j - k*(i + 1)))
 
             g, j = gf_quo(g, F, p, K), j - 1
 
