@@ -466,7 +466,7 @@ class CreateBoson(BosonicOperator, Creator):
         if not self.is_symbolic and isinstance(state, FockStateKet):
             element = self.state
             amp = sqrt(state[element] + 1)
-            return amp*state.up(element)
+            return amp / state.up(element)
         else:
             return Mul(self, state)
 
