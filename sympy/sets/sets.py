@@ -2253,15 +2253,6 @@ def imageset(*args):
 
     if len(set_list) == 1:
         set = set_list[0]
-        try:
-            # TypeError if arg count != set dimensions
-            r = set_function(f, set)
-            if r is None:
-                raise TypeError
-            if not r:
-                return r
-        except TypeError:
-            r = ImageSet(f, set)
         if isinstance(r, ImageSet):
             f, set = r.args
 
