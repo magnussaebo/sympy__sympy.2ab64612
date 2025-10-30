@@ -76,13 +76,6 @@ class AntiCommutator(Expr):
     """
     is_commutative = False
 
-    def __new__(cls, A, B):
-        r = cls.eval(A, B)
-        if r is not None:
-            return r
-        obj = Expr.__new__(cls, A, B)
-        return obj
-
     @classmethod
     def eval(cls, a, b):
         if not (a and b):
@@ -132,13 +125,6 @@ class AntiCommutator(Expr):
     def _sympystr(self, printer, *args):
         return "{%s,%s}" % (
             printer._print(self.args[0]), printer._print(self.args[1]))
-
-    def _pretty(self, printer, *args):
-        pform = printer._print(self.args[0], *args)
-        pform = prettyForm(*pform.right((prettyForm(u','))))
-        pform = prettyForm(*pform.right((printer._print(self.args[1], *args))))
-        pform = prettyForm(*pform.parens(left='{', right='}'))
-        return pform
 
     def _latex(self, printer, *args):
         return "\\left\\{%s,%s\\right\\}" % tuple([
