@@ -228,54 +228,6 @@ class Polygon(GeometrySet):
         return res
 
     @property
-    def angles(self):
-        """The internal angle at each vertex.
-
-        Returns
-        =======
-
-        angles : dict
-            A dictionary where each key is a vertex and each value is the
-            internal angle at that vertex. The vertices are represented as
-            Points.
-
-        See Also
-        ========
-
-        sympy.geometry.point.Point, sympy.geometry.line.LinearEntity.angle_between
-
-        Examples
-        ========
-
-        >>> from sympy import Point, Polygon
-        >>> p1, p2, p3, p4 = map(Point, [(0, 0), (1, 0), (5, 1), (0, 1)])
-        >>> poly = Polygon(p1, p2, p3, p4)
-        >>> poly.angles[p1]
-        pi/2
-        >>> poly.angles[p2]
-        acos(-4*sqrt(17)/17)
-
-        """
-
-        # Determine orientation of points
-        args = self.vertices
-        cw = self._isright(args[-1], args[0], args[1])
-
-        ret = {}
-        for i in range(len(args)):
-            a, b, c = args[i - 2], args[i - 1], args[i]
-            ang = Ray(b, a).angle_between(Ray(b, c))
-            if cw ^ self._isright(a, b, c):
-                ret[b] = 2*S.Pi - ang
-            else:
-                ret[b] = ang
-        return ret
-
-    @property
-    def ambient_dimension(self):
-        return self.vertices[0].ambient_dimension
-
-    @property
     def perimeter(self):
         """The perimeter of the polygon.
 
@@ -303,42 +255,6 @@ class Polygon(GeometrySet):
         for i in range(len(args)):
             p += args[i - 1].distance(args[i])
         return simplify(p)
-
-    @property
-    def vertices(self):
-        """The vertices of the polygon.
-
-        Returns
-        =======
-
-        vertices : list of Points
-
-        Notes
-        =====
-
-        When iterating over the vertices, it is more efficient to index self
-        rather than to request the vertices and index them. Only use the
-        vertices when you want to process all of them at once. This is even
-        more important with RegularPolygons that calculate each vertex.
-
-        See Also
-        ========
-
-        sympy.geometry.point.Point
-
-        Examples
-        ========
-
-        >>> from sympy import Point, Polygon
-        >>> p1, p2, p3, p4 = map(Point, [(0, 0), (1, 0), (5, 1), (0, 1)])
-        >>> poly = Polygon(p1, p2, p3, p4)
-        >>> poly.vertices
-        [Point2D(0, 0), Point2D(1, 0), Point2D(5, 1), Point2D(0, 1)]
-        >>> poly.vertices[0]
-        Point2D(0, 0)
-
-        """
-        return list(self.args)
 
     @property
     def centroid(self):
@@ -374,69 +290,6 @@ class Polygon(GeometrySet):
             cx += v*(x1 + x2)
             cy += v*(y1 + y2)
         return Point(simplify(A*cx), simplify(A*cy))
-
-
-    def second_moment_of_area(self, point=None):
-        """Returns the second moment and product moment of area of a two dimensional polygon.
-
-        Parameters
-        ==========
-
-        point : Point, two-tuple of sympifyable objects, or None(default=None)
-            point is the point about which second moment of area is to be found.
-            If "point=None" it will be calculated about the axis passing through the
-            centroid of the polygon.
-
-        Returns
-        =======
-
-        I_xx, I_yy, I_xy : number or sympy expression
-                           I_xx, I_yy are second moment of area of a two dimensional polygon.
-                           I_xy is product moment of area of a two dimensional polygon.
-
-        Examples
-        ========
-
-        >>> from sympy import Polygon, symbols
-        >>> a, b = symbols('a, b')
-        >>> p1, p2, p3, p4, p5 = [(0, 0), (a, 0), (a, b), (0, b), (a/3, b/3)]
-        >>> rectangle = Polygon(p1, p2, p3, p4)
-        >>> rectangle.second_moment_of_area()
-        (a*b**3/12, a**3*b/12, 0)
-        >>> rectangle.second_moment_of_area(p5)
-        (a*b**3/9, a**3*b/9, a**2*b**2/36)
-
-        References
-        ==========
-
-        https://en.wikipedia.org/wiki/Second_moment_of_area
-
-        """
-
-        I_xx, I_yy, I_xy = 0, 0, 0
-        args = self.vertices
-        for i in range(len(args)):
-            x1, y1 = args[i-1].args
-            x2, y2 = args[i].args
-            v = x1*y2 - x2*y1
-            I_xx += (y1**2 + y1*y2 + y2**2)*v
-            I_yy += (x1**2 + x1*x2 + x2**2)*v
-            I_xy += (x1*y2 + 2*x1*y1 + 2*x2*y2 + x2*y1)*v
-        A = self.area
-        c_x = self.centroid[0]
-        c_y = self.centroid[1]
-        # parallel axis theorem
-        I_xx_c = (I_xx/12) - (A*(c_y**2))
-        I_yy_c = (I_yy/12) - (A*(c_x**2))
-        I_xy_c = (I_xy/24) - (A*(c_x*c_y))
-        if point is None:
-            return I_xx_c, I_yy_c, I_xy_c
-
-        I_xx = (I_xx_c + A*((point[1]-c_y)**2))
-        I_yy = (I_yy_c + A*((point[0]-c_x)**2))
-        I_xy = (I_xy_c + A*((point[0]-c_x)*(point[1]-c_y)))
-
-        return I_xx, I_yy, I_xy
 
 
     def first_moment_of_area(self, point=None):
@@ -689,93 +542,6 @@ class Polygon(GeometrySet):
                     if hit:
                         return False
         return True
-
-    def encloses_point(self, p):
-        """
-        Return True if p is enclosed by (is inside of) self.
-
-        Notes
-        =====
-
-        Being on the border of self is considered False.
-
-        Parameters
-        ==========
-
-        p : Point
-
-        Returns
-        =======
-
-        encloses_point : True, False or None
-
-        See Also
-        ========
-
-        sympy.geometry.point.Point, sympy.geometry.ellipse.Ellipse.encloses_point
-
-        Examples
-        ========
-
-        >>> from sympy import Polygon, Point
-        >>> p = Polygon((0, 0), (4, 0), (4, 4))
-        >>> p.encloses_point(Point(2, 1))
-        True
-        >>> p.encloses_point(Point(2, 2))
-        False
-        >>> p.encloses_point(Point(5, 5))
-        False
-
-        References
-        ==========
-
-        [1] http://paulbourke.net/geometry/polygonmesh/#insidepoly
-
-        """
-        p = Point(p, dim=2)
-        if p in self.vertices or any(p in s for s in self.sides):
-            return False
-
-        # move to p, checking that the result is numeric
-        lit = []
-        for v in self.vertices:
-            lit.append(v - p)  # the difference is simplified
-            if lit[-1].free_symbols:
-                return None
-
-        poly = Polygon(*lit)
-
-        # polygon closure is assumed in the following test but Polygon removes duplicate pts so
-        # the last point has to be added so all sides are computed. Using Polygon.sides is
-        # not good since Segments are unordered.
-        args = poly.args
-        indices = list(range(-len(args), 1))
-
-        if poly.is_convex():
-            orientation = None
-            for i in indices:
-                a = args[i]
-                b = args[i + 1]
-                test = ((-a.y)*(b.x - a.x) - (-a.x)*(b.y - a.y)).is_negative
-                if orientation is None:
-                    orientation = test
-                elif test is not orientation:
-                    return False
-            return True
-
-        hit_odd = False
-        p1x, p1y = args[0].args
-        for i in indices[1:]:
-            p2x, p2y = args[i].args
-            if 0 > min(p1y, p2y):
-                if 0 <= max(p1y, p2y):
-                    if 0 <= max(p1x, p2x):
-                        if p1y != p2y:
-                            xinters = (-p1y)*(p2x - p1x)/(p2y - p1y) + p1x
-                            if p1x == p2x or 0 <= xinters:
-                                hit_odd = not hit_odd
-            p1x, p1y = p2x, p2y
-        return hit_odd
 
     def arbitrary_point(self, parameter='t'):
         """A parameterized point on the polygon.
@@ -1276,28 +1042,6 @@ class Polygon(GeometrySet):
             if e1_current == e1_ymax and e2_current == e2_ymin:
                 break
         return min_dist
-
-    def _svg(self, scale_factor=1., fill_color="#66cc99"):
-        """Returns SVG path element for the Polygon.
-
-        Parameters
-        ==========
-
-        scale_factor : float
-            Multiplication factor for the SVG stroke-width.  Default is 1.
-        fill_color : str, optional
-            Hex string for fill color. Default is "#66cc99".
-        """
-
-        from sympy.core.evalf import N
-
-        verts = map(N, self.vertices)
-        coords = ["{},{}".format(p.x, p.y) for p in verts]
-        path = "M {} L {} z".format(coords[0], " L ".join(coords[1:]))
-        return (
-            '<path fill-rule="evenodd" fill="{2}" stroke="#555555" '
-            'stroke-width="{0}" opacity="0.6" d="{1}" />'
-            ).format(2. * scale_factor, path, fill_color)
 
     def _hashable_content(self):
 
