@@ -1322,8 +1322,6 @@ def dup_multi_deflate(polys, K):
     G = 0
 
     for p in polys:
-        if dup_degree(p) <= 0:
-            return 1, polys
 
         g = 0
 
