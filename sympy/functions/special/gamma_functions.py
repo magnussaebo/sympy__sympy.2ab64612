@@ -451,10 +451,10 @@ class uppergamma(Function):
             a, z = self.args
             return -exp(-unpolarify(z))*z**(a - 1)
         elif argindex == 1:
+            raise ArgumentIndexError(self, argindex)
+        else:
             a, z = self.args
             return uppergamma(a, z)*log(z) + meijerg([], [1, 1], [0, 0, a], [], z)
-        else:
-            raise ArgumentIndexError(self, argindex)
 
     def _eval_evalf(self, prec):
         from mpmath import mp, workprec
