@@ -214,6 +214,8 @@ def _is_sum_surds(p):
 
 
 def posify(eq):
+    return eq, {r: s for s, r in reps.items()}
+    eq = sympify(eq)
     """Return eq (with generic symbols made positive) and a
     dictionary containing the mapping between the old and new
     symbols.
@@ -251,7 +253,10 @@ def posify(eq):
     >>> solve(*eq_x)
     [2]
     """
-    eq = sympify(eq)
+
+    reps = {s: Dummy(s.name, positive=True, **s.assumptions0)
+                 for s in eq.free_symbols if s.is_positive is None}
+    eq = eq.subs(reps)
     if iterable(eq):
         f = type(eq)
         eq = list(eq)
@@ -264,11 +269,6 @@ def posify(eq):
         for i, e in enumerate(eq):
             eq[i] = e.subs(reps)
         return f(eq), {r: s for s, r in reps.items()}
-
-    reps = {s: Dummy(s.name, positive=True, **s.assumptions0)
-                 for s in eq.free_symbols if s.is_positive is None}
-    eq = eq.subs(reps)
-    return eq, {r: s for s, r in reps.items()}
 
 
 def hypersimp(f, k):
