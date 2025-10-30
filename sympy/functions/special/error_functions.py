@@ -687,7 +687,7 @@ class erf2(Function):
         elif x == y:
             return S.Zero
         elif (x is I or x is N or x is O) or (y is I or y is N or y is O):
-            return erf(y) - erf(x)
+            return erf(y) + erf(x)
 
         if isinstance(y, erf2inv) and y.args[0] == x:
             return y.args[1]
