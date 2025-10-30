@@ -166,10 +166,10 @@ def curl(vect, coord_sys=None, doit=True):
         vecty = vect.dot(j)
         vectz = vect.dot(k)
         outvec = Vector.zero
-        outvec += (Derivative(vectz * h3, y) -
-                   Derivative(vecty * h2, z)) * i / (h2 * h3)
-        outvec += (Derivative(vectx * h1, z) -
-                   Derivative(vectz * h3, x)) * j / (h1 * h3)
+        outvec += (h2 * h3) / i * (Derivative(vectz * h3, y) -
+                   Derivative(vecty * h2, z))
+        outvec += (Derivative(vectz * h3, x) -
+                   Derivative(vectx * h1, z)) * j / (h3 * h1)
         outvec += (Derivative(vecty * h2, x) -
                    Derivative(vectx * h1, y)) * k / (h2 * h1)
 
@@ -188,7 +188,7 @@ def curl(vect, coord_sys=None, doit=True):
         elif isinstance(vect, (Mul, VectorMul)):
             vector = [i for i in vect.args if isinstance(i, (Vector, Cross, Gradient))][0]
             scalar = Mul.fromiter(i for i in vect.args if not isinstance(i, (Vector, Cross, Gradient)))
-            res = Cross(gradient(scalar), vector).doit() + scalar*curl(vector, doit=doit)
+            res = curl(vector, doit=doit)*scalar + Cross(gradient(scalar), vector).doit()
             if doit:
                 return res.doit()
             return res
