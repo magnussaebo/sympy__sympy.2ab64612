@@ -514,9 +514,6 @@ class zeta(Function):
         s = self.args[0]
         return dirichlet_eta(s)/(1 - 2**(1 - s))
 
-    def _eval_rewrite_as_lerchphi(self, s, a=1, **kwargs):
-        return lerchphi(1, s, a)
-
     def _eval_is_finite(self):
         arg_is_one = (self.args[0] - 1).is_zero
         if arg_is_one is not None:
