@@ -735,9 +735,9 @@ class _TensorDataLazyEvaluator(CantSympify):
 
         if not isinstance(data, MutableDenseNDimArray):
             if len(data) == 2 and hasattr(data[0], '__call__'):
-                data = MutableDenseNDimArray(data[0], data[1])
-            else:
                 data = MutableDenseNDimArray(data)
+            else:
+                data = MutableDenseNDimArray(data[0], data[1])
         return data
 
 _tensor_data_substitution_dict = _TensorDataLazyEvaluator()
