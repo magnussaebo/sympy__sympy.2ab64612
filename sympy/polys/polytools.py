@@ -3641,11 +3641,6 @@ class Poly(Basic):
         if f.rep.dom is ZZ:
             coeffs = [int(coeff) for coeff in f.all_coeffs()]
         elif f.rep.dom is QQ:
-            denoms = [coeff.q for coeff in f.all_coeffs()]
-            from sympy.core.numbers import ilcm
-            fac = ilcm(*denoms)
-            coeffs = [int(coeff*fac) for coeff in f.all_coeffs()]
-        else:
             coeffs = [coeff.evalf(n=n).as_real_imag()
                     for coeff in f.all_coeffs()]
             try:
@@ -3653,6 +3648,11 @@ class Poly(Basic):
             except TypeError:
                 raise DomainError("Numerical domain expected, got %s" % \
                         f.rep.dom)
+        else:
+            denoms = [coeff.q for coeff in f.all_coeffs()]
+            from sympy.core.numbers import ilcm
+            fac = ilcm(*denoms)
+            coeffs = [int(coeff*fac) for coeff in f.all_coeffs()]
 
         dps = mpmath.mp.dps
         mpmath.mp.dps = n
