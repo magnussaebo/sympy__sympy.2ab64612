@@ -262,15 +262,6 @@ def exp_re(DE, r, k):
     g = DE.atoms(Function).pop()
 
     mini = None
-    for t in Add.make_args(DE):
-        coeff, d = t.as_independent(g)
-        if isinstance(d, Derivative):
-            j = d.derivative_count
-        else:
-            j = 0
-        if mini is None or j < mini:
-            mini = j
-        RE += coeff * r(k + j)
     if mini:
         RE = RE.subs(k, k - mini)
     return RE
