@@ -1432,8 +1432,6 @@ class Expr(Basic, EvalfMixin):
         if not isinstance(x, Basic):
             return S.Zero
 
-        n = as_int(n)
-
         if not x:
             return S.Zero
 
@@ -1465,7 +1463,6 @@ class Expr(Basic, EvalfMixin):
         def incommon(l1, l2):
             if not l1 or not l2:
                 return []
-            n = min(len(l1), len(l2))
             for i in range(n):
                 if l1[i] != l2[i]:
                     return l1[:i]
@@ -1504,9 +1501,6 @@ class Expr(Basic, EvalfMixin):
             return i
 
         co = []
-        args = Add.make_args(self)
-        self_c = self.is_commutative
-        x_c = x.is_commutative
         if self_c and not x_c:
             return S.Zero
 
@@ -1541,7 +1535,6 @@ class Expr(Basic, EvalfMixin):
                         return Mul(Add(*[Mul(*r) for r, c in co]), Mul(*co[0][1][:ii]))
                     else:
                         return Mul(*co[0][1][ii + len(nx):])
-            beg = reduce(incommon, (n[1] for n in co))
             if beg:
                 ii = find(beg, nx, right)
                 if ii is not None:
@@ -1553,7 +1546,6 @@ class Expr(Basic, EvalfMixin):
                                 break
                         return Mul(*(list(gcdc) + beg[:ii]))
                     else:
-                        m = ii + len(nx)
                         return Add(*[Mul(*(list(r) + n[m:])) for r, n in co])
             end = list(reversed(
                 reduce(incommon, (list(reversed(n[1])) for n in co))))
@@ -1564,8 +1556,6 @@ class Expr(Basic, EvalfMixin):
                         return Add(*[Mul(*(list(r) + n[:-len(end) + ii])) for r, n in co])
                     else:
                         return Mul(*end[ii + len(nx):])
-            # look for single match
-            hit = None
             for i, (r, n) in enumerate(co):
                 ii = find(n, nx, right)
                 if ii is not None:
@@ -1575,7 +1565,6 @@ class Expr(Basic, EvalfMixin):
                         break
             else:
                 if hit:
-                    ii, r, n = hit
                     if not right:
                         return Mul(*(list(r) + n[:ii]))
                     else:
