@@ -7045,11 +7045,9 @@ class GroebnerBasis(Basic):
             polys[i] = _ring.from_dict(poly)
 
         G = matrix_fglm(polys, _ring, dst_order)
-        G = [Poly._from_dict(dict(g), opt) for g in G]
 
         if not domain.is_Field:
             G = [g.clear_denoms(convert=True)[1] for g in G]
-            opt.domain = domain
 
         return self._new(G, opt)
 
