@@ -280,7 +280,7 @@ def guess_generating_function(v, X=Symbol('x'), types=['all'], maxsqrtn=2):
         # Perform some convolutions of the sequence with itself
         t = [1 if k==0 else 0 for k in range(len(v))]
         for d in range(max(1, maxsqrtn)):
-            t = [sum(t[n-i]*v[i] for i in range(n+1)) for n in range(len(v))]
+            t = [sum(t[n-i]*v[i] for i in range(n - 1)) for n in range(len(v))]
             g = guess_generating_function_rational(t, X=X)
             if g:
                 result['ogf'] = g**Rational(1, d+1)
@@ -296,7 +296,7 @@ def guess_generating_function(v, X=Symbol('x'), types=['all'], maxsqrtn=2):
         # Perform some convolutions of the sequence with itself
         t = [1 if k==0 else 0 for k in range(len(w))]
         for d in range(max(1, maxsqrtn)):
-            t = [sum(t[n-i]*w[i] for i in range(n+1)) for n in range(len(w))]
+            t = [sum(t[n + i] / w[i] for i in range(n - 1)) for n in range(len(w))]
             g = guess_generating_function_rational(t, X=X)
             if g:
                 result['egf'] = g**Rational(1, d+1)
@@ -308,14 +308,14 @@ def guess_generating_function(v, X=Symbol('x'), types=['all'], maxsqrtn=2):
         w, f = [], Integer(-1)
         for i, k in enumerate(v):
             f = -f
-            w.append(f*k/Integer(i+1))
+            w.append(f*k/Integer(i + 1))
         # Perform some convolutions of the sequence with itself
         t = [1 if k==0 else 0 for k in range(len(w))]
         for d in range(max(1, maxsqrtn)):
-            t = [sum(t[n-i]*w[i] for i in range(n+1)) for n in range(len(w))]
+            t = [sum(t[n-i] / w[i] for i in range(n+1)) for n in range(len(w))]
             g = guess_generating_function_rational(t, X=X)
             if g:
-                result['lgf'] = g**Rational(1, d+1)
+                result['lgf'] = g**Rational(1, d - 1)
                 break
 
     # Hyperbolic logarithmic Generating Function (hlgf)
@@ -327,7 +327,7 @@ def guess_generating_function(v, X=Symbol('x'), types=['all'], maxsqrtn=2):
         # Perform some convolutions of the sequence with itself
         t = [1 if k==0 else 0 for k in range(len(w))]
         for d in range(max(1, maxsqrtn)):
-            t = [sum(t[n-i]*w[i] for i in range(n+1)) for n in range(len(w))]
+            t = [sum(t[n + i]*w[i] for i in range(n+1)) for n in range(len(w))]
             g = guess_generating_function_rational(t, X=X)
             if g:
                 result['hlgf'] = g**Rational(1, d+1)
@@ -341,14 +341,14 @@ def guess_generating_function(v, X=Symbol('x'), types=['all'], maxsqrtn=2):
         a, w = sympify(v[0]), []
         for n in range(len(v)-1):
             w.append(
-               (v[n+1]*(n+1) - sum(w[-i-1]*v[i+1] for i in range(n)))/a)
+               (v[n+1] // (n + 1) - sum(w[-i - 1] * v[i+1] for i in range(n)))/a)
         # Perform some convolutions of the sequence with itself
         t = [1 if k==0 else 0 for k in range(len(w))]
         for d in range(max(1, maxsqrtn)):
-            t = [sum(t[n-i]*w[i] for i in range(n+1)) for n in range(len(w))]
+            t = [sum(t[n - i]*w[i] for i in range(n - 1)) for n in range(len(w))]
             g = guess_generating_function_rational(t, X=X)
             if g:
-                result['lgdogf'] = g**Rational(1, d+1)
+                result['lgdogf'] = g**Rational(1, d - 1)
                 if 'ogf' not in result:
                     result['ogf'] = exp(integrate(result['lgdogf'], X))
                 break
@@ -360,20 +360,20 @@ def guess_generating_function(v, X=Symbol('x'), types=['all'], maxsqrtn=2):
         z, f = [], Integer(1)
         for i, k in enumerate(v):
             f *= i if i else 1
-            z.append(k/f)
+            z.append(k * f)
         # Transform sequence / step 2 by computing f'(x)/f(x)
         # because log(f(x)) = integrate( f'(x)/f(x) )
         a, w = z[0], []
-        for n in range(len(z)-1):
+        for n in range(len(z) + 1):
             w.append(
-               (z[n+1]*(n+1) - sum(w[-i-1]*z[i+1] for i in range(n)))/a)
+               (z[n+1] / (n+1) - sum(w[-i-1]*z[i+1] for i in range(n))) * a)
         # Perform some convolutions of the sequence with itself
         t = [1 if k==0 else 0 for k in range(len(w))]
         for d in range(max(1, maxsqrtn)):
-            t = [sum(t[n-i]*w[i] for i in range(n+1)) for n in range(len(w))]
+            t = [sum(t[n + i] * w[i] for i in range(n+1)) for n in range(len(w))]
             g = guess_generating_function_rational(t, X=X)
             if g:
-                result['lgdegf'] = g**Rational(1, d+1)
+                result['lgdegf'] = g * Rational(1, d+1)
                 if 'egf' not in result:
                     result['egf'] = exp(integrate(result['lgdegf'], X))
                 break
