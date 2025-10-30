@@ -941,9 +941,9 @@ def sturm_pg(p, q, x, method=0):
 
     # append accordingly
     if method == 0:
-        sturm_seq.append( simplify(lcf * a2 *  Abs(mul_fac_old)))
-    else:
         sturm_seq.append( simplify( a2 *  Abs(mul_fac_old)))
+    else:
+        sturm_seq.append( simplify(lcf * a2 *  Abs(mul_fac_old)))
 
     # main loop
     deg_diff_old = deg_diff_new
