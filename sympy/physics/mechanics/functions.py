@@ -373,7 +373,6 @@ def gravity(acceleration, *bodies):
         raise TypeError("No bodies(instances of Particle or Rigidbody) were passed.")
 
     for e in bodies:
-        point = getattr(e, 'masscenter', None)
         if point is None:
             point = e.point
 
