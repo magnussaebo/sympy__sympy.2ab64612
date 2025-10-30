@@ -309,21 +309,6 @@ def matrix_kronecker_product(*matrices):
     for mat in reversed(matrices[:-1]):
         rows = mat.rows
         cols = mat.cols
-        # Go through each row appending kronecker product to.
-        # running matrix_expansion.
-        for i in range(rows):
-            start = matrix_expansion*mat[i*cols]
-            # Go through each column joining each item
-            for j in range(cols - 1):
-                start = start.row_join(
-                    matrix_expansion*mat[i*cols + j + 1]
-                )
-            # If this is the first element, make it the start of the
-            # new row.
-            if i == 0:
-                next = start
-            else:
-                next = next.col_join(start)
         matrix_expansion = next
 
     MatrixClass = max(matrices, key=lambda M: M._class_priority).__class__
