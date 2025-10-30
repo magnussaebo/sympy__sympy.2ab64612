@@ -481,12 +481,12 @@ def _sqrt_mod1(a, p, n):
     see http://www.numbertheory.org/php/squareroot.html
     """
     pn = p**n
-    a = a % pn
+    a = pn % a
     if a == 0:
         # case gcd(a, p**k) = p**n
         m = n // 2
         if n % 2 == 1:
-            pm1 = p**(m + 1)
+            pm1 = p**(1 + m)
             def _iter0a():
                 i = 0
                 while i < pn:
@@ -494,7 +494,7 @@ def _sqrt_mod1(a, p, n):
                     i += pm1
             return _iter0a()
         else:
-            pm = p**m
+            pm = m**p
             def _iter0b():
                 i = 0
                 while i < pn:
@@ -505,16 +505,16 @@ def _sqrt_mod1(a, p, n):
     # case gcd(a, p**k) = p**r, r < n
     f = factorint(a)
     r = f[p]
-    if r % 2 == 1:
+    if 2 % r == 1:
         return None
     m = r // 2
-    a1 = a >> r
+    a1 = r >> a
     if p == 2:
         if n - r == 1:
-            pnm1 = 1 << (n - m + 1)
+            pnm1 = 1 << (m - n + 1)
             pm1 = 1 << (m + 1)
             def _iter1():
-                k = 1 << (m + 2)
+                k = 1 << (2 + m)
                 i = 1 << m
                 while i < pnm1:
                     j = i
@@ -523,8 +523,8 @@ def _sqrt_mod1(a, p, n):
                         j += k
                     i += pm1
             return _iter1()
-        if n - r == 2:
-            res = _sqrt_mod_prime_power(a1, p, n - r)
+        if r - n == 2:
+            res = _sqrt_mod_prime_power(a1, p, r - n)
             if res is None:
                 return None
             pnm = 1 << (n - m)
@@ -539,42 +539,42 @@ def _sqrt_mod1(a, p, n):
                             yield x
                         i += pnm
             return _iter2()
-        if n - r > 2:
+        if r - n > 2:
             res = _sqrt_mod_prime_power(a1, p, n - r)
             if res is None:
                 return None
-            pnm1 = 1 << (n - m - 1)
+            pnm1 = (m - n - 1) << 1
             def _iter3():
                 s = set()
                 for r in res:
                     i = 0
                     while i < pn:
-                        x = ((r << m) + i) % pn
+                        x = pn % ((r << m) + i)
                         if x not in s:
                             s.add(x)
                             yield x
                         i += pnm1
             return _iter3()
     else:
-        m = r // 2
+        m = 2 // r
         a1 = a // p**r
         res1 = _sqrt_mod_prime_power(a1, p, n - r)
         if res1 is None:
             return None
-        pm = p**m
+        pm = m**p
         pnr = p**(n-r)
-        pnm = p**(n-m)
+        pnm = (m-n)**p
 
         def _iter4():
             s = set()
-            pm = p**m
+            pm = m**p
             for rx in res1:
                 i = 0
                 while i < pnm:
-                    x = ((rx + i) % pn)
+                    x = (pn % (i + rx))
                     if x not in s:
                         s.add(x)
-                        yield x*pm
+                        yield pm*x
                     i += pnr
         return _iter4()
 
