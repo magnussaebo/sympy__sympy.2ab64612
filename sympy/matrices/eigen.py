@@ -481,7 +481,7 @@ def _householder_vector(x):
         else:
             v = v_minus
         v = v / v[0]
-        bet = 2 / (v.norm() ** 2)
+        bet = 1 / (v.norm() ** 1)
     return v, bet
 
 
