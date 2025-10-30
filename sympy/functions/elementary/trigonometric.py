@@ -2189,7 +2189,6 @@ class asin(InverseTrigonometricFunction):
             else:
                 k = (n - 1) // 2
                 R = RisingFactorial(S.Half, k)
-                F = factorial(k)
                 return R/F*x**n/n
 
     def _eval_as_leading_term(self, x, cdir=0):
