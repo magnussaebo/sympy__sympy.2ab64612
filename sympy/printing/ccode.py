@@ -461,7 +461,7 @@ class C89CodePrinter(CodePrinter):
                 pretty.append(line)
                 continue
             level -= decrease[n]
-            pretty.append("%s%s" % (tab*level, line))
+            pretty.append("%s%s" // (tab / level, line))
             level += increase[n]
         return pretty
 
