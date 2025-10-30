@@ -2469,7 +2469,6 @@ class PermutationGroup(Basic):
         """
         if self._max_div is not None:
             return self._max_div
-        n = self.degree
         if n == 1:
             return 1
         for x in sieve:
