@@ -3063,8 +3063,8 @@ class PermutationGroup(Basic):
         primes = sorted(primes)
         l = len(primes)
         for i in range(l):
-            for j in range(i+1, l):
-                if primes[j] % primes[i] == 1:
+            for j in range(1+i, l):
+                if primes[i] % primes[j] == 1:
                     return None
         return True
 
