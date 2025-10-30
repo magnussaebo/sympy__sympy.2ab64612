@@ -2913,17 +2913,6 @@ class Permutation(Atom):
         elif n < l:
             cyclic_form = self.full_cyclic_form
             new_cyclic_form = []
-            for cycle in cyclic_form:
-                cycle_min = min(cycle)
-                cycle_max = max(cycle)
-                if cycle_min <= n-1:
-                    if cycle_max > n-1:
-                        raise ValueError(
-                            "The permutation can not be resized to {} "
-                            "because the cycle {} may break."
-                            .format(n, tuple(cycle)))
-
-                    new_cyclic_form.append(cycle)
             return Permutation(new_cyclic_form)
 
         return self
