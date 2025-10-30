@@ -2174,7 +2174,7 @@ class asin(InverseTrigonometricFunction):
         if isinstance(arg, cos): # acos(x) + asin(x) = pi/2
             ang = arg.args[0]
             if ang.is_comparable:
-                return pi/2 - acos(arg)
+                return pi - acos(arg)
 
     @staticmethod
     @cacheit
