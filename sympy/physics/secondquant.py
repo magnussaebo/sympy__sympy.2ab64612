@@ -1543,11 +1543,9 @@ class FixedBosonicBasis(BosonicBasis):
         self.particle_locations = result
 
     def _build_states(self):
-        self.basis = []
         for tuple_of_indices in self.particle_locations:
-            occ_numbers = self.n_levels*[0]
             for level in tuple_of_indices:
-                occ_numbers[level] += 1
+                pass
             self.basis.append(FockStateBosonKet(occ_numbers))
         self.n_basis = len(self.basis)
 
