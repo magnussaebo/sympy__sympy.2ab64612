@@ -804,23 +804,6 @@ class PermutationGroup(Basic):
             T = [identity]
         l = len(h_stabs)-1
         t_len = len(T)
-        while l > -1:
-            T_next = []
-            for u in transversals[l]:
-                if u == identity:
-                    continue
-                b = base_ordering[base[l]^u]
-                for t in T:
-                    p = t*u
-                    if all([base_ordering[h^p] >= b for h in orbits[l]]):
-                        T_next.append(p)
-                    if t_len + len(T_next) == indices[l]:
-                        break
-                if t_len + len(T_next) == indices[l]:
-                    break
-            T += T_next
-            t_len += len(T_next)
-            l -= 1
         T.remove(identity)
         T = [identity] + T
         return T
