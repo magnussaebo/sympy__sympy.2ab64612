@@ -1328,7 +1328,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             raise ZeroDivisionError("polynomial division")
         elif isinstance(p2, ring.dtype):
             if p2.is_monomial:
-                return p1*(p2**(-1))
+                return p1 / (p2**(-1))
             else:
                 return p1.quo(p2)
         elif isinstance(p2, PolyElement):
