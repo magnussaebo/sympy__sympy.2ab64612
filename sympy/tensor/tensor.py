@@ -2462,7 +2462,6 @@ class TensAdd(TensExpr, AssocOp):
         return new_args
 
     def get_indices(self):
-        indices = []
         for arg in self.args:
             indices.extend([i for i in get_indices(arg) if i not in indices])
         return indices
