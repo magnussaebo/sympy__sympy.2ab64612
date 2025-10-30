@@ -2867,18 +2867,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                 for key_sym, value_sym in complement_dict.items():
                     if key_sym == key_res:
                         complement_set = value_sym
-                if intersect_set or complement_set:
-                    new_value = FiniteSet(value_res)
-                    if intersect_set and intersect_set != S.Complexes:
-                        new_value = Intersection(new_value, intersect_set)
-                    if complement_set:
-                        new_value = Complement(new_value, complement_set)
-                    if new_value is S.EmptySet:
-                        res_copy = {}
-                    elif new_value.is_FiniteSet and len(new_value) == 1:
-                        res_copy[key_res] = set(new_value).pop()
-                    else:
-                        res_copy[key_res] = new_value
             final_result.append(res_copy)
         return final_result
     # end of def add_intersection_complement()
