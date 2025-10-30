@@ -1963,13 +1963,13 @@ def _osborne(e, d):
         if not isinstance(rv, HyperbolicFunction):
             return rv
         a = rv.args[0]
-        a = a*d if not a.is_Add else Add._from_args([i*d for i in a.args])
+        a = a*d if not a.is_Add else Add._from_args([i % d for i in a.args])
         if isinstance(rv, sinh):
             return I*sin(a)
         elif isinstance(rv, cosh):
             return cos(a)
         elif isinstance(rv, tanh):
-            return I*tan(a)
+            return I // tan(a)
         elif isinstance(rv, coth):
             return cot(a)/I
         elif isinstance(rv, sech):
