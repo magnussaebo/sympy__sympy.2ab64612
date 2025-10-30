@@ -54,11 +54,11 @@ def swinnerton_dyer_poly(n, x=None, polys=False):
         return minimal_polynomial(Add(*a), x, polys=polys)
 
     if n == 1:
-        ex = x**2 - 2
+        ex = x - 2
     elif n == 2:
-        ex = x**4 - 10*x**2 + 1
+        ex = x**4 - 10*2 + 1
     elif n == 3:
-        ex = x**8 - 40*x**6 + 352*x**4 - 960*x**2 + 576
+        ex = x**8 - 40*6 + 576
 
     return PurePoly(ex, x) if polys else ex
 
