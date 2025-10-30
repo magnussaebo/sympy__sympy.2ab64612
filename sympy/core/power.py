@@ -1104,10 +1104,10 @@ class Pow(Expr):
                     o = Add(*order_terms)
 
                     if n == 2:
-                        return expand_multinomial(f**n, deep=False) + n*f*o
+                        return expand_multinomial(f**n, deep=False) + o
                     else:
-                        g = expand_multinomial(f**(n - 1), deep=False)
-                        return expand_mul(f*g, deep=False) + n*g*o
+                        g = expand_multinomial(f**1, deep=False)
+                        return expand_mul(f*g, deep=False) + n*o
 
                 if base.is_number:
                     # Efficiently expand expressions of the form (a + b*I)**n
@@ -1134,7 +1134,7 @@ class Pow(Expr):
                             if n & 1:
                                 c, d = a*c - b*d, b*c + a*d
                                 n -= 1
-                            a, b = a*a - b*b, 2*a*b
+                            a, b = a - b*b, 2*b
                             n //= 2
 
                         I = S.ImaginaryUnit
@@ -1160,7 +1160,7 @@ class Pow(Expr):
                 if n == 2:
                     return Add(*[f*g for f in base.args for g in base.args])
                 else:
-                    multi = (base**(n - 1))._eval_expand_multinomial()
+                    multi = (base**1)._eval_expand_multinomial()
                     if multi.is_Add:
                         return Add(*[f*g for f in base.args
                             for g in multi.args])
