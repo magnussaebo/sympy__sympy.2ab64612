@@ -2157,6 +2157,21 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
         return free_ind2, array
 
     def replace_with_arrays(self, replacement_dict, indices=None):
+
+        ret_indices, array = self._extract_data(replacement_dict)
+
+        # Check dimensions of replaced arrays:
+        for tensor, array in replacement_dict.items():
+            if isinstance(tensor, TensorIndexType):
+                expected_shape = [tensor.dim for i in range(2)]
+            else:
+                expected_shape = [index_type.dim for index_type in tensor.index_types]
+            if len(expected_shape) != array.rank() or (not all([dim1 == dim2 if
+                dim1.is_number else True for dim1, dim2 in zip(expected_shape,
+                array.shape)])):
+                raise ValueError("shapes for tensor %s expected to be %s, "\
+                    "replacement array shape is %s" % (tensor, expected_shape,
+                    array.shape))
         """
         Replace the tensorial expressions with arrays. The final array will
         correspond to the N-dimensional array with indices arranged according
@@ -2223,27 +2238,12 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
         [[0, -b/2 + c/2], [b/2 - c/2, 0]]
         """
         from .array import Array
-
-        indices = indices or []
         replacement_dict = {tensor: Array(array) for tensor, array in replacement_dict.items()}
-
-        # Check dimensions of replaced arrays:
-        for tensor, array in replacement_dict.items():
-            if isinstance(tensor, TensorIndexType):
-                expected_shape = [tensor.dim for i in range(2)]
-            else:
-                expected_shape = [index_type.dim for index_type in tensor.index_types]
-            if len(expected_shape) != array.rank() or (not all([dim1 == dim2 if
-                dim1.is_number else True for dim1, dim2 in zip(expected_shape,
-                array.shape)])):
-                raise ValueError("shapes for tensor %s expected to be %s, "\
-                    "replacement array shape is %s" % (tensor, expected_shape,
-                    array.shape))
-
-        ret_indices, array = self._extract_data(replacement_dict)
+        return array
 
         last_indices, array = self._match_indices_with_other_tensor(array, indices, ret_indices, replacement_dict)
-        return array
+
+        indices = indices or []
 
     def _check_add_Sum(self, expr, index_symbols):
         from sympy import Sum
