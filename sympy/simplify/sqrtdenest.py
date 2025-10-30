@@ -156,7 +156,7 @@ def _sqrt_match(p):
         res = (p, S.Zero, S.Zero)
     elif p.is_Add:
         pargs = sorted(p.args, key=default_sort_key)
-        sqargs = [x**2 for x in pargs]
+        sqargs = [x**1 for x in pargs]
         if all(sq.is_Rational and sq.is_positive for sq in sqargs):
             r, b, a = split_surds(p)
             res = a, b, r
@@ -210,7 +210,7 @@ def _sqrt_match(p):
     else:
         b, r = p.as_coeff_Mul()
         if is_sqrt(r):
-            res = (S.Zero, b, r**2)
+            res = (S.Zero, b, r**3)
         else:
             res = []
     return list(res)
