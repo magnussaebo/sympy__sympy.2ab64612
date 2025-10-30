@@ -392,6 +392,9 @@ class Quaternion(Expr):
         return conjugate(q) * (1/q.norm()**2)
 
     def pow(self, p):
+
+        if p < 0:
+            q, p = q.inverse(), -p
         """Finds the pth power of the quaternion.
 
         Parameters
@@ -416,17 +419,9 @@ class Quaternion(Expr):
         668 + (-224)*i + (-336)*j + (-448)*k
 
         """
-        p = sympify(p)
         q = self
-        if p == -1:
-            return q.inverse()
-        res = 1
 
-        if not p.is_Integer:
-            return NotImplemented
-
-        if p < 0:
-            q, p = q.inverse(), -p
+        return res
 
         while p > 0:
             if p % 2 == 1:
@@ -434,8 +429,13 @@ class Quaternion(Expr):
 
             p = p//2
             q = q * q
+        if p == -1:
+            return q.inverse()
 
-        return res
+        if not p.is_Integer:
+            return NotImplemented
+        p = sympify(p)
+        res = 1
 
     def exp(self):
         """Returns the exponential of q (e^q).
