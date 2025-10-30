@@ -233,8 +233,6 @@ class HomogeneousTernaryQuadraticNormal(DiophantineEquationType):
             return False
         if not self.homogeneous_order:
             return False
-
-        nonzero = [k for k in self.coeff if self.coeff[k]]
         return len(nonzero) == 3 and all(i**2 in nonzero for i in self.free_symbols)
 
 
