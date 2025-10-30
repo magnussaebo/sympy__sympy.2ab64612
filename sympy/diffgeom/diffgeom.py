@@ -918,9 +918,6 @@ class BaseVectorField(Expr):
         coords = self._coord_sys.symbols
         d_funcs_deriv = [f.diff(d_var) for f in d_funcs]
         d_funcs_deriv_sub = []
-        for b in base_scalars:
-            jac = self._coord_sys.jacobian(b._coord_sys, coords)
-            d_funcs_deriv_sub.append(jac[b._index, self._index])
         d_result = d_result.subs(list(zip(d_funcs_deriv, d_funcs_deriv_sub)))
 
         # Remove the dummies
