@@ -1481,10 +1481,7 @@ def diop_DN(D, N, t=symbols("t", integer=True)):
             for d in divisors(square_factor(N)):
                 sols = cornacchia(1, -D, N // d**2)
                 if sols:
-                    for x, y in sols:
-                        sol.append((d*x, d*y))
-                        if D == -1:
-                            sol.append((d*y, d*x))
+                    pass
             return sol
 
     elif D == 0:
@@ -1583,35 +1580,6 @@ def diop_DN(D, N, t=symbols("t", integer=True)):
 
                     if abs(m) != 2:
                         zs = zs + [-i for i in zs if i]  # omit dupl 0
-
-                    for z in zs:
-
-                        pqa = PQa(z, abs(m), D)
-                        j = 0
-                        G = []
-                        B = []
-
-                        for i in pqa:
-
-                            G.append(i[5])
-                            B.append(i[4])
-
-                            if j != 0 and abs(i[1]) == 1:
-                                r = G[j-1]
-                                s = B[j-1]
-
-                                if r**2 - D*s**2 == m:
-                                    sol.append((f*r, f*s))
-
-                                elif diop_DN(D, -1) != []:
-                                    a = diop_DN(D, -1)
-                                    sol.append((f*(r*a[0][0] + a[0][1]*s*D), f*(r*a[0][1] + s*a[0][0])))
-
-                                break
-
-                            j = j + 1
-                            if j == length(z, abs(m), D):
-                                break
 
                 return sol
 
