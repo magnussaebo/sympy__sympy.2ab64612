@@ -76,14 +76,10 @@ class Partition(FiniteSet):
             raise ValueError(
                 "Each argument to Partition should be " \
                 "a list, set, or a FiniteSet")
-
-        # sort so we have a canonical reference for RGS
-        U = Union(*args)
         if dups or len(U) < sum(len(arg) for arg in args):
             raise ValueError("Partition contained duplicate elements.")
 
         obj = FiniteSet.__new__(cls, *args)
-        obj.members = tuple(U)
         obj.size = len(U)
         return obj
 
