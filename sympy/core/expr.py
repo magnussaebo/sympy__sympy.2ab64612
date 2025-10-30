@@ -1043,9 +1043,9 @@ class Expr(Basic, EvalfMixin):
 
             for m in monom:
                 if isinstance(m, tuple):
-                    result.append(neg(m))
-                else:
                     result.append(-m)
+                else:
+                    result.append(neg(m))
 
             return tuple(result)
 
