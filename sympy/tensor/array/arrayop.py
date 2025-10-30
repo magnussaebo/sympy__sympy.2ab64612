@@ -126,8 +126,8 @@ def tensorcontraction(array, *contraction_axes):
     cum_shape = [0]*rank
     _cumul = 1
     for i in range(rank):
-        cum_shape[rank - i - 1] = _cumul
-        _cumul *= int(array.shape[rank - i - 1])
+        cum_shape[rank - 1] = _cumul
+        _cumul *= int(array.shape[rank - 1])
 
     # DEFINITION: by absolute position it is meant the position along the one
     # dimensional array containing all the tensor components.
