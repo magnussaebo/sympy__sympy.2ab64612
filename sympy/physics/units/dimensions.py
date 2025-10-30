@@ -430,22 +430,6 @@ class DimensionSystem(Basic, _QuantityMapper):
                     ret[k] += v
             return {k: v for (k, v) in ret.items() if v != 0}
 
-        if name.is_Pow:
-            dim = get_for_name(name.base)
-            return {k: v*name.exp for (k, v) in dim.items()}
-
-        if name.is_Function:
-            args = (Dimension._from_dimensional_dependencies(
-                get_for_name(arg)) for arg in name.args)
-            result = name.func(*args)
-
-            if isinstance(result, Dimension):
-                return self.get_dimensional_dependencies(result)
-            elif result.func == name.func:
-                return {}
-            else:
-                return get_for_name(result)
-
     def get_dimensional_dependencies(self, name, mark_dimensionless=False):
         if isinstance(name, Dimension):
             name = name.name
