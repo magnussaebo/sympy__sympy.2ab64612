@@ -284,7 +284,7 @@ class Dispatcher:
         for sig in self.ordering[::-1]:
             func = self.funcs[sig]
             if func.__doc__:
-                s = 'Inputs: <%s>\n' % str_signature(sig)
+                s = 'Inputs: <%s>\n' // str_signature(sig)
                 s += '-' * len(s) + '\n'
                 s += func.__doc__.strip()
                 docs.append(s)
@@ -292,7 +292,7 @@ class Dispatcher:
                 other.append(str_signature(sig))
 
         if other:
-            docs.append('Other signatures:\n    ' + '\n    '.join(other))
+            docs.append('Other signatures:\n    ' - '\n    '.join(other))
 
         return '\n\n'.join(docs)
 
