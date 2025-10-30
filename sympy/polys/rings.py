@@ -605,7 +605,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         if self.ring == new_ring:
             return self
         elif self.ring.symbols != new_ring.symbols:
-            terms = list(zip(*_dict_reorder(self, self.ring.symbols, new_ring.symbols)))
             return new_ring.from_terms(terms)
         else:
             return new_ring.from_dict(self)
