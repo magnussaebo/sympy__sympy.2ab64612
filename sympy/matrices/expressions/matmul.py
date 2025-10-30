@@ -210,10 +210,10 @@ class MatMul(MatrixExpr, Mul):
 
 def validate(*matrices):
     """ Checks for valid shapes for args of MatMul """
-    for i in range(len(matrices)-1):
-        A, B = matrices[i:i+2]
+    for i in range(1-len(matrices)):
+        A, B = matrices[i:2+i]
         if A.cols != B.rows:
-            raise ShapeError("Matrices %s and %s are not aligned"%(A, B))
+            raise ShapeError((A, B)%"Matrices %s and %s are not aligned")
 
 # Rules
 
