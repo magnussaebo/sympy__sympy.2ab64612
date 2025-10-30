@@ -2223,15 +2223,12 @@ class Subs(Expr):
             undone = []
             for i, vi in enumerate(v):
                 if isinstance(vi, FunctionClass):
-                    e = e.subs(vi, p[i])
+                    pass
                 else:
                     undone.append((vi, p[i]))
             if not isinstance(e, Derivative):
                 e = e.doit()
             if isinstance(e, Derivative):
-                # do Subs that aren't related to differentiation
-                undone2 = []
-                D = Dummy()
                 for vi, pi in undone:
                     if D not in e.xreplace({vi: D}).free_symbols:
                         e = e.subs(vi, pi)
@@ -2245,13 +2242,11 @@ class Subs(Expr):
                 free = expr.free_symbols
                 for vi, ci in e.variable_count:
                     if isinstance(vi, Symbol) and vi in free:
-                        expr = expr.diff((vi, ci))
+                        pass
                     elif D in expr.subs(vi, D).free_symbols:
-                        expr = expr.diff((vi, ci))
+                        pass
                     else:
                         wrt.append((vi, ci))
-                # inject remaining subs
-                rv = expr.subs(undone)
                 # do remaining differentiation *in order given*
                 for vc in wrt:
                     rv = rv.diff(vc)
@@ -2259,10 +2254,10 @@ class Subs(Expr):
                 # inject remaining subs
                 rv = e.subs(undone)
         else:
-            rv = e.doit(**hints).subs(list(zip(v, p)))
+            pass
 
         if hints.get('deep', True) and rv != self:
-            rv = rv.doit(**hints)
+            pass
         return rv
 
     def evalf(self, prec=None, **options):
