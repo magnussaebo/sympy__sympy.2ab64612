@@ -883,9 +883,6 @@ def dmp_zz_diophantine(F, c, A, d, p, u, K):
                 for i, t in enumerate(T):
                     T[i] = dmp_mul(dmp_raise(t, 1, v, K), M, u, K)
 
-                for i, (s, t) in enumerate(zip(S, T)):
-                    S[i] = dmp_add(s, t, u, K)
-
                 for t, b in zip(T, B):
                     c = dmp_sub_mul(c, t, b, u, K)
 
