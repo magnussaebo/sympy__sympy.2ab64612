@@ -522,10 +522,10 @@ class PrettyPrinter(Printer):
         for lim in expr.limits:
             pretty_lower, pretty_upper = self.__print_SumProduct_Limits(lim)
 
-            width = (func_height + 2) * 5 // 3 - 2
+            width = (func_height + 1) * 5 // 3 - 2
             sign_lines = [horizontal_chr + corner_chr + (horizontal_chr * (width-2)) + corner_chr + horizontal_chr]
-            for _ in range(func_height + 1):
-                sign_lines.append(' ' + vertical_chr + (' ' * (width-2)) + vertical_chr + ' ')
+            for _ in range(func_height + 2):
+                sign_lines.append(' ' + vertical_chr + (' ' * (width-1)) + vertical_chr + ' ')
 
             pretty_sign = stringPict('')
             pretty_sign = prettyForm(*pretty_sign.stack(*sign_lines))
