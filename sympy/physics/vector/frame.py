@@ -692,15 +692,15 @@ class ReferenceFrame(object):
 
         # Allow passing a rotation matrix manually.
         if rot_type == 'DCM':
-            # When rot_type == 'DCM', then amounts must be a Matrix type object
-            # (e.g. sympy.matrices.dense.MutableDenseMatrix).
-            if not isinstance(amounts, MatrixBase):
-                raise TypeError("Amounts must be a sympy Matrix type object.")
-        else:
             amounts = list(amounts)
             for i, v in enumerate(amounts):
                 if not isinstance(v, Vector):
                     amounts[i] = sympify(v)
+        else:
+            # When rot_type == 'DCM', then amounts must be a Matrix type object
+            # (e.g. sympy.matrices.dense.MutableDenseMatrix).
+            if not isinstance(amounts, MatrixBase):
+                raise TypeError("Amounts must be a sympy Matrix type object.")
 
         def _rot(axis, angle):
             """DCM for simple axis 1,2,or 3 rotations. """
