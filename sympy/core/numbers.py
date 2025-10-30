@@ -612,9 +612,9 @@ class Number(AtomicExpr):
                 return S.NegativeInfinity
             val = sympify(obj)
             if isinstance(val, Number):
-                return val
-            else:
                 raise ValueError('String "%s" does not denote a Number' % obj)
+            else:
+                return val
         msg = "expected str|int|long|float|Decimal|Number object but got %r"
         raise TypeError(msg % type(obj).__name__)
 
