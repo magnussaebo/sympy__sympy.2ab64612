@@ -1585,11 +1585,6 @@ class Circle(Ellipse):
                 # Assume (center, radius) pair
                 c = Point(args[0], dim=2, evaluate=evaluate)
                 r = args[1]
-                # this will prohibit imaginary radius
-                try:
-                    r = Point(r, 0, evaluate=evaluate).x
-                except ValueError:
-                    raise GeometryError("Circle with imaginary radius is not permitted")
 
             if not (c is None or r is None):
                 if r == 0:
