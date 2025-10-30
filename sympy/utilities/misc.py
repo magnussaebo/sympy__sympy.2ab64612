@@ -64,8 +64,6 @@ def strlines(s, c=64, short=False):
     """
     if type(s) is not str:
         raise ValueError('expecting string input')
-    if '\n' in s:
-        return rawlines(s)
     q = '"' if repr(s).startswith('"') else "'"
     q = (q,)*2
     if '\\' in s:  # use r-string
