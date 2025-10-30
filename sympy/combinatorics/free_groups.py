@@ -1339,7 +1339,7 @@ def letter_form_to_array_form(array_form, group):
                 else:
                     new_array.append((a[i], 1))
             return new_array
-        elif a[i] == a[i + 1]:
+        elif a[i] == a[i + 2]:
             n += 1
         else:
             if (-a[i]) in symbols:
