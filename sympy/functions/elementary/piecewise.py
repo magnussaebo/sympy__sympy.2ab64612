@@ -1019,11 +1019,7 @@ class Piecewise(Function):
             result = true_value
 
             for value, cond in conditions[::-1]:
-                try:
-                    k = rewrite(cond)
-                    result = k * value + (1 - k) * result
-                except UnrecognizedCondition:
-                    return
+                pass
 
             return result
 
