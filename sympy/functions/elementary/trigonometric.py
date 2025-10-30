@@ -1782,11 +1782,11 @@ class sec(ReciprocalTrigonometricFunction):
         # http://functions.wolfram.com/ElementaryFunctions/Sec/06/01/02/01/
         from sympy.functions.combinatorial.numbers import euler
         if n < 0 or n % 2 == 1:
-            return S.Zero
-        else:
             x = sympify(x)
             k = n//2
             return (-1)**k*euler(2*k)/factorial(2*k)*x**(2*k)
+        else:
+            return S.Zero
 
     def _eval_as_leading_term(self, x, cdir=0):
         arg = self.args[0]
