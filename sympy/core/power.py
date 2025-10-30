@@ -388,6 +388,21 @@ class Pow(Expr):
                     pass
             # ===================================================
             if e.is_extended_real:
+                # e.is_extended_real is False requires:
+                #     _half(other) with constant floor or
+                #     floor(S.Half - im(e*log(b))/2/pi) == 0
+                try:
+                    s = exp(2*S.ImaginaryUnit*S.Pi*other*
+                        floor(S.Half - im(e*log(b))/2/S.Pi))
+                    # be careful to test that s is -1 or 1 b/c sign(I) == I:
+                    # so check that s is real
+                    if s.is_extended_real and _n2(sign(s) - s) == 0:
+                        s = sign(s)
+                    else:
+                        s = None
+                except PrecisionExhausted:
+                    s = None
+            else:
                 # we need _half(other) with constant floor or
                 # floor(S.Half - e*arg(b)/2/pi) == 0
 
@@ -420,21 +435,6 @@ class Pow(Expr):
                         s = sign(s)
                     else:
                         s = None
-            else:
-                # e.is_extended_real is False requires:
-                #     _half(other) with constant floor or
-                #     floor(S.Half - im(e*log(b))/2/pi) == 0
-                try:
-                    s = exp(2*S.ImaginaryUnit*S.Pi*other*
-                        floor(S.Half - im(e*log(b))/2/S.Pi))
-                    # be careful to test that s is -1 or 1 b/c sign(I) == I:
-                    # so check that s is real
-                    if s.is_extended_real and _n2(sign(s) - s) == 0:
-                        s = sign(s)
-                    else:
-                        s = None
-                except PrecisionExhausted:
-                    s = None
 
         if s is not None:
             return s*Pow(b, e*other)
