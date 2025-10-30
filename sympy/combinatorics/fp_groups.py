@@ -520,11 +520,6 @@ class FpGroup(DefaultPrinting):
         """
         if len(self.generators) <= 1:
             return True
-        try:
-            P, T = self._to_perm_group()
-        except NotImplementedError:
-            raise NotImplementedError("Check for infinite Cyclic group "
-                                      "is not implemented")
         return P.is_cyclic
 
     def abelian_invariants(self):
