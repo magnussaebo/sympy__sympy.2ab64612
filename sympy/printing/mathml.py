@@ -1160,8 +1160,6 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         else:
             x.appendChild(self.dom.createTextNode(self.mathml_tag(e)))
         y = self.dom.createElement('mfenced')
-        for arg in e.args:
-            y.appendChild(self._print(arg))
         mrow.appendChild(x)
         mrow.appendChild(y)
         return mrow
