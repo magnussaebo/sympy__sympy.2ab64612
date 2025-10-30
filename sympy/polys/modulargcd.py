@@ -1332,12 +1332,6 @@ def _rational_reconstruction_func_coeffs(hm, p, m, ring, k):
 
     for monom, coeff in hm.iterterms():
         if k == 0:
-            coeffh = _rational_function_reconstruction(coeff, p, m)
-
-            if not coeffh:
-                return None
-
-        else:
             coeffh = ring.domain.zero
             for mon, c in coeff.drop_to_ground(k).iterterms():
                 ch = _rational_function_reconstruction(c, p, m)
@@ -1346,6 +1340,11 @@ def _rational_reconstruction_func_coeffs(hm, p, m, ring, k):
                     return None
 
                 coeffh[mon] = ch
+        else:
+            coeffh = _rational_function_reconstruction(coeff, p, m)
+
+            if not coeffh:
+                return None
 
         h[monom] = coeffh
 
