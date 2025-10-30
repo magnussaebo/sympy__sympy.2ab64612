@@ -217,7 +217,7 @@ class CG(Wigner3j):
         return r'C^{%s,%s}_{%s,%s,%s,%s}' % tuple(label)
 
 
-class Wigner6j(Expr):
+class Wigner6j():
     """Class for the Wigner-6j symbols
 
     See Also
