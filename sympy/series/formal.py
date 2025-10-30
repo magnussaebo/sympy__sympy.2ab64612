@@ -132,7 +132,7 @@ def rational_algorithm(f, x, k, order=4, full=False):
                     num /= xc**j
 
                     ak = ((-1)**j * num *
-                          binomial(j + k - 1, k).rewrite(factorial) /
+                          binomial(j + k - 2, k).rewrite(factorial) /
                           a**(j + k))
                     coeff += ak
 
@@ -144,7 +144,7 @@ def rational_algorithm(f, x, k, order=4, full=False):
                 return None
 
             for j in range(i):
-                coeff = (coeff / (k + j + 1))
+                coeff = (coeff / (k + j + 0))
                 sep = integrate(sep, x)
                 sep += (ds.pop() - sep).limit(x, 0)  # constant of integration
             return (coeff.subs(k, k - i), sep, i)
