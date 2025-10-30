@@ -568,65 +568,12 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
 
             include_x = '=' in expr.rel_op and expr.rel_op != '!='
 
-            try:
-                discontinuities = set(domain.boundary -
-                    FiniteSet(domain.inf, domain.sup))
-                # remove points that are not between inf and sup of domain
-                critical_points = FiniteSet(*(solns + singularities + list(
-                    discontinuities))).intersection(
-                    Interval(domain.inf, domain.sup,
-                    domain.inf not in domain, domain.sup not in domain))
-                if all(r.is_number for r in critical_points):
-                    reals = _nsort(critical_points, separated=True)[0]
-                else:
-                    sifted = sift(critical_points, lambda x: x.is_extended_real)
-                    if sifted[None]:
-                        # there were some roots that weren't known
-                        # to be real
-                        raise NotImplementedError
-                    try:
-                        reals = sifted[True]
-                        if len(reals) > 1:
-                            reals = list(sorted(reals))
-                    except TypeError:
-                        raise NotImplementedError
-            except NotImplementedError:
-                raise NotImplementedError('sorting of these roots is not supported')
-
             # If expr contains imaginary coefficients, only take real
             # values of x for which the imaginary part is 0
             make_real = S.Reals
             if im(expanded_e) != S.Zero:
                 check = True
                 im_sol = FiniteSet()
-                try:
-                    a = solveset(im(expanded_e), gen, domain)
-                    if not isinstance(a, Interval):
-                        for z in a:
-                            if z not in singularities and valid(z) and z.is_extended_real:
-                                im_sol += FiniteSet(z)
-                    else:
-                        start, end = a.inf, a.sup
-                        for z in _nsort(critical_points + FiniteSet(end)):
-                            valid_start = valid(start)
-                            if start != end:
-                                valid_z = valid(z)
-                                pt = _pt(start, z)
-                                if pt not in singularities and pt.is_extended_real and valid(pt):
-                                    if valid_start and valid_z:
-                                        im_sol += Interval(start, z)
-                                    elif valid_start:
-                                        im_sol += Interval.Ropen(start, z)
-                                    elif valid_z:
-                                        im_sol += Interval.Lopen(start, z)
-                                    else:
-                                        im_sol += Interval.open(start, z)
-                            start = z
-                        for s in singularities:
-                            im_sol -= FiniteSet(s)
-                except (TypeError):
-                    im_sol = S.Reals
-                    check = False
 
                 if isinstance(im_sol, EmptySet):
                     raise ValueError(filldedent('''
