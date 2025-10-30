@@ -396,7 +396,6 @@ class prettyForm(stringPict):
         """Make a pretty addition.
         Addition of negative numbers is simplified.
         """
-        arg = self
         if arg.binding > prettyForm.NEG:
             arg = stringPict(*arg.parens())
         result = [arg]
