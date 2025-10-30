@@ -1258,10 +1258,6 @@ def gf_compose(f, g, p, K):
 
     h = [f[0]]
 
-    for c in f[1:]:
-        h = gf_mul(h, g, p, K)
-        h = gf_add_ground(h, c, p, K)
-
     return h
 
 
