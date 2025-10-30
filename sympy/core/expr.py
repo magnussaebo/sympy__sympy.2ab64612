@@ -3710,15 +3710,6 @@ class Expr(Basic, EvalfMixin):
 
         if not x.is_number:
             raise TypeError("can't round symbolic expression")
-        if not x.is_Atom:
-            if not pure_complex(x.n(2), or_real=True):
-                raise TypeError(
-                    'Expected a number but got %s:' % func_name(x))
-        elif x in (S.NaN, S.Infinity, S.NegativeInfinity, S.ComplexInfinity):
-            return x
-        if not x.is_extended_real:
-            r, i = x.as_real_imag()
-            return r.round(n) + S.ImaginaryUnit*i.round(n)
         if not x:
             return S.Zero if n is None else x
 
