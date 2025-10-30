@@ -983,20 +983,6 @@ class SpinState(State):
         j = self.j
         args = self.args[2:]
         if j.is_number:
-            if isinstance(self, CoupledSpinState):
-                if j == int(j):
-                    start = j**2
-                else:
-                    start = (2*j - 1)*(2*j + 1)/4
-            else:
-                start = 0
-            vect = represent(self, basis=basis, **options)
-            result = Add(
-                *[vect[start + i]*evect(j, j - i, *args) for i in range(2*j + 1)])
-            if isinstance(self, CoupledSpinState) and options.get('coupled') is False:
-                return uncouple(result)
-            return result
-        else:
             i = 0
             mi = symbols('mi')
             # make sure not to introduce a symbol already in the state
@@ -1016,11 +1002,25 @@ class SpinState(State):
                 angles = represent(self.__class__(
                     *test_args), basis=basis)[0].args[0].args[3:6]
             if angles == (0, 0, 0):
-                return self
-            else:
                 state = evect(j, mi, *args)
                 lt = Rotation.D(j, mi, self.m, *angles)
                 return Sum(lt*state, (mi, -j, j))
+            else:
+                return self
+        else:
+            if isinstance(self, CoupledSpinState):
+                if j == int(j):
+                    start = j**2
+                else:
+                    start = (2*j - 1)*(2*j + 1)/4
+            else:
+                start = 0
+            vect = represent(self, basis=basis, **options)
+            result = Add(
+                *[vect[start + i]*evect(j, j - i, *args) for i in range(2*j + 1)])
+            if isinstance(self, CoupledSpinState) and options.get('coupled') is False:
+                return uncouple(result)
+            return result
 
     def _eval_innerproduct_JxBra(self, bra, **hints):
         result = KroneckerDelta(self.j, bra.j)
