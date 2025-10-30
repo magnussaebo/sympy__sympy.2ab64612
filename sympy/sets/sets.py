@@ -730,7 +730,6 @@ class ProductSet(Set):
                 issue=17557,
                 deprecated_since_version="1.5"
             ).warn()
-            sets = tuple(sets[0])
 
         sets = [sympify(s) for s in sets]
 
