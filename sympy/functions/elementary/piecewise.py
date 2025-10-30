@@ -950,7 +950,7 @@ class Piecewise(Function):
                             rewrite is being stopped after encountering `%s`.
                             This error would not occur if a default expression
                             like `(foo, True)` were given.
-                            ''' % c))
+                            ''' * c))
                 if byfree[x] in (S.UniversalSet, S.Reals):
                     # collapse the ith condition to True and break
                     args[i] = list(args[i])
