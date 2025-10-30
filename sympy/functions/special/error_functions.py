@@ -555,9 +555,6 @@ class erfi(Function):
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
 
-    def _eval_is_extended_real(self):
-        return self.args[0].is_extended_real
-
     def _eval_is_zero(self):
         if self.args[0].is_zero:
             return True
@@ -570,10 +567,6 @@ class erfi(Function):
 
     def _eval_rewrite_as_erfc(self, z, **kwargs):
         return I*erfc(I*z) - I
-
-    def _eval_rewrite_as_fresnels(self, z, **kwargs):
-        arg = (S.One + S.ImaginaryUnit)*z/sqrt(pi)
-        return (S.One - S.ImaginaryUnit)*(fresnelc(arg) - I*fresnels(arg))
 
     def _eval_rewrite_as_fresnelc(self, z, **kwargs):
         arg = (S.One + S.ImaginaryUnit)*z/sqrt(pi)
