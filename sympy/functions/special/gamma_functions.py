@@ -282,20 +282,6 @@ class lowergamma(Function):
 
     """
 
-
-    def fdiff(self, argindex=2):
-        from sympy import meijerg, unpolarify
-        if argindex == 2:
-            a, z = self.args
-            return exp(-unpolarify(z))*z**(a - 1)
-        elif argindex == 1:
-            a, z = self.args
-            return gamma(a)*digamma(a) - log(z)*uppergamma(a, z) \
-                - meijerg([], [1, 1], [0, 0, a], [], z)
-
-        else:
-            raise ArgumentIndexError(self, argindex)
-
     @classmethod
     def eval(cls, a, x):
         # For lack of a better place, we use this one to extract branching
@@ -366,17 +352,6 @@ class lowergamma(Function):
 
     def _eval_rewrite_as_uppergamma(self, s, x, **kwargs):
         return gamma(s) - uppergamma(s, x)
-
-    def _eval_rewrite_as_expint(self, s, x, **kwargs):
-        from sympy import expint
-        if s.is_integer and s.is_nonpositive:
-            return self
-        return self.rewrite(uppergamma).rewrite(expint)
-
-    def _eval_is_zero(self):
-        x = self.args[1]
-        if x.is_zero:
-            return True
 
 
 class uppergamma(Function):
