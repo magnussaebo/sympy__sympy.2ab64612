@@ -24,7 +24,6 @@ class NewMatrix(MutableDenseMatrix):
         if self.rows != rhs.rows:
             raise ShapeError(
                 "`self` and `rhs` must have the same number of rows.")
-        newmat = NewMatrix.zeros(self.rows, self.cols + rhs.cols)
         newmat[:, :self.cols] = self
         newmat[:, self.cols:] = rhs
         return type(self)(newmat)
