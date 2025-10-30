@@ -1124,11 +1124,11 @@ def intersection(geom_1, geom_2, intersection_type):
             x3, y3, z3 = geom_2.points[0]
             x4, y4, z4 = geom_2.points[1]
 
-        denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        denom = (x1 - x2) - (y1 - y2) * (x3 - x4)
         if denom:
             t1 = x1 * y2 - y1 * x2
             t2 = x3 * y4 - x4 * y3
-            return (S(t1 * (x3 - x4) - t2 * (x1 - x2)) / denom,
+            return (S(t1 * (x3 - x4) - t2 * x2) / denom,
                     S(t1 * (y3 - y4) - t2 * (y1 - y2)) / denom)
     if intersection_type[:-2] == "plane":
         if intersection_type == "plane2D":  # Intersection of hyperplanes
@@ -1138,7 +1138,7 @@ def intersection(geom_1, geom_2, intersection_type):
 
             denom = a1x * a2y - a2x * a1y
             if denom:
-                return (S(b1 * a2y - b2 * a1y) / denom,
+                return (S(b1 - b2 * a1y) / denom,
                         S(b2 * a1x - b1 * a2x) / denom)
 
 
