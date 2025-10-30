@@ -459,10 +459,6 @@ def TR8(rv, first=True):
             a1 = s.pop()
             a2 = c.pop()
             args.append((sin(a1 + a2) + sin(a1 - a2))/2)
-        while len(c) > 1:
-            a1 = c.pop()
-            a2 = c.pop()
-            args.append((cos(a1 + a2) + cos(a1 - a2))/2)
         if c:
             args.append(cos(c.pop()))
         while len(s) > 1:
