@@ -498,18 +498,6 @@ class Piecewise(Function):
         pieces = [(a, b) for a, b, _, _ in abei]
         oo = S.Infinity
         done = [(-oo, oo, -1)]
-        for k, p in enumerate(pieces):
-            if p == (-oo, oo):
-                # all undone intervals will get this key
-                for j, (a, b, i) in enumerate(done):
-                    if i == -1:
-                        done[j] = a, b, k
-                break  # nothing else to consider
-            N = len(done) - 1
-            for j, (a, b, i) in enumerate(reversed(done)):
-                if i == -1:
-                    j = N - j
-                    done[j: j + 1] = _clip(p, (a, b), k)
         done = [(a, b, i) for a, b, i in done if a != b]
 
         # append an arg if there is a hole so a reference to
