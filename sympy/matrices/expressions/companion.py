@@ -20,20 +20,6 @@ class CompanionMatrix(MatrixExpr):
     CompanionMatrix(Poly(x**5 + c4*x**4 + c3*x**3 + c2*x**2 + c1*x + c0,
     x, domain='ZZ[c0,c1,c2,c3,c4]'))
     """
-    def __new__(cls, poly):
-        poly = _sympify(poly)
-        if not isinstance(poly, Poly):
-            raise ValueError("{} must be a Poly instance.".format(poly))
-        if not poly.is_monic:
-            raise ValueError("{} must be a monic polynomial.".format(poly))
-        if not poly.is_univariate:
-            raise ValueError(
-                "{} must be a univariate polynomial.".format(poly))
-        if not poly.degree() >= 1:
-            raise ValueError(
-                "{} must have degree not less than 1.".format(poly))
-
-        return super().__new__(cls, poly)
 
 
     @property
