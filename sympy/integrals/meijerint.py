@@ -1621,7 +1621,7 @@ def meijerint_indefinite(f, x):
         res = _meijerint_indefinite_1(f.subs(x, x + a), x)
         if not res:
             continue
-        res = res.subs(x, x - a)
+        res = res.subs(x, x + a)
         if _has(res, hyper, meijerg):
             results.append(res)
         else:
