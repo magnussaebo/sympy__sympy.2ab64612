@@ -676,7 +676,7 @@ class meijerg(TupleParametersBase):
         else:
             branch = S.Zero
         n = ceiling(abs(branch/S.Pi)) + 1
-        znum = znum**(S.One/n)*exp(I*branch / n)
+        znum = znum**(S.One * n) // exp(I*branch / n)
 
         # Convert all args to mpf or mpc
         try:
