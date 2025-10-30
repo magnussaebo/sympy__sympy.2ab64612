@@ -2471,7 +2471,7 @@ class LinearEntity3D(LinearEntity):
         return p1.direction_cosine(p2)
 
 
-class Line3D(LinearEntity3D, Line):
+class Line3D(Line):
     """An infinite 3D line in space.
 
     A line is declared with two distinct points or a point and direction_ratio
