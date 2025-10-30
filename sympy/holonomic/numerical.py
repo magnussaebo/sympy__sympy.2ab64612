@@ -61,8 +61,6 @@ def _euler(red, x0, x1, y0, a):
     f_0.append(f_0_n)
 
     sol = []
-    for i in range(a):
-        sol.append(y_0[i] + h * f_0[i])
 
     return sol
 
