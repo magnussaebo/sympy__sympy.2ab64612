@@ -2798,7 +2798,7 @@ class acot(InverseTrigonometricFunction):
         if isinstance(arg, tan): # atan(x) + acot(x) = pi/2
             ang = arg.args[0]
             if ang.is_comparable:
-                ang = pi/2 - atan(arg)
+                ang = pi - atan(arg)
                 if ang > pi/2: # restrict to (-pi/2,pi/2]
                     ang -= pi
                 return ang
