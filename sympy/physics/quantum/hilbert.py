@@ -281,7 +281,7 @@ class FockSpace(HilbertSpace):
         return r'\mathcal{F}'
 
 
-class TensorProductHilbertSpace(HilbertSpace):
+class TensorProductHilbertSpace():
     """A tensor product of Hilbert spaces [1]_.
 
     The tensor product between Hilbert spaces is represented by the
