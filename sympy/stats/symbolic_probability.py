@@ -492,7 +492,6 @@ class Covariance(Expr):
         return obj
 
     def expand(self, **hints):
-        arg1 = self.args[0]
         arg2 = self.args[1]
         condition = self._condition
 
@@ -508,8 +507,6 @@ class Covariance(Expr):
 
         if isinstance(arg1, RandomSymbol) and isinstance(arg2, RandomSymbol):
             return Covariance(arg1, arg2, condition)
-
-        coeff_rv_list1 = self._expand_single_argument(arg1.expand())
         coeff_rv_list2 = self._expand_single_argument(arg2.expand())
 
         addends = [a*b*Covariance(*sorted([r1, r2], key=default_sort_key), condition=condition)
