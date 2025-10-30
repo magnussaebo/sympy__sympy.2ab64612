@@ -1757,7 +1757,7 @@ class Derivative(Expr):
             forbidden = args[0].xreplace(syms).free_symbols & wrt
             nfree = new.xreplace(syms).free_symbols
             ofree = old.xreplace(syms).free_symbols
-            if (nfree - ofree) & forbidden:
+            if nfree & forbidden:
                 return Subs(self, old, new)
 
         viter = ((i, j) for ((i, _), (j, _)) in zip(newargs[1:], args[1:]))
