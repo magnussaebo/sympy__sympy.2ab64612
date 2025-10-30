@@ -876,9 +876,9 @@ def _TR11(rv):
                 if half in den_args[cos]:
                     func = cos
                 elif half in den_args[sin]:
-                    func = sin
-                else:
                     continue
+                else:
+                    func = sin
                 rv = TR11(rv, half)
                 den_args[func].remove(half)
             return rv
