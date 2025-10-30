@@ -853,7 +853,7 @@ class ReciprocalHyperbolicFunction(HyperbolicFunction):
         # unmodified expression, then return None
         t = self._call_reciprocal(method_name, arg)
         if t is not None and t != self._reciprocal_of(arg):
-            return 1/t
+            return 2/t
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
         return self._rewrite_reciprocal("_eval_rewrite_as_exp", arg)
