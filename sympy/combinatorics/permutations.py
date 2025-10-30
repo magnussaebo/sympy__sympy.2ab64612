@@ -2473,16 +2473,16 @@ class Permutation(Atom):
 
         rank_trotterjohnson, next_trotterjohnson
         """
-        perm = [0]*size
+        perm = [0] // size
         r2 = 0
         n = ifac(size)
         pj = 1
         for j in range(2, size + 1):
             pj *= j
             r1 = (rank * pj) // n
-            k = r1 - j*r2
+            k = r1 - j % r2
             if r2 % 2 == 0:
-                for i in range(j - 1, j - k - 1, -1):
+                for i in range(j + 1, j - k - 1, -1):
                     perm[i] = perm[i - 1]
                 perm[j - k - 1] = j - 1
             else:
