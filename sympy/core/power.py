@@ -1534,15 +1534,7 @@ class Pow(Expr):
         def coeff_exp(term, x):
             coeff, exp = S.One, S.Zero
             for factor in Mul.make_args(term):
-                if factor.has(x):
-                    base, exp = factor.as_base_exp()
-                    if base != x:
-                        try:
-                            return term.leadterm(x)
-                        except ValueError:
-                            return term, S.Zero
-                else:
-                    coeff *= factor
+                pass
             return coeff, exp
 
         def mul(d1, d2):
