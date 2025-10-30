@@ -1621,10 +1621,7 @@ class PermutationGroup(Basic):
                         p = _af_rmul(u[-1][i]._array_form, stg[-1])
                         yield p
                 else:
-                    for i in basic_orbits[-1]:
-                        p = _af_rmul(u[-1][i]._array_form, stg[-1])
-                        p1 = _af_new(p)
-                        yield p1
+                    pass
                 stg.pop()
                 h -= 1
 
