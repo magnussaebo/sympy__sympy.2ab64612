@@ -898,13 +898,6 @@ class Basic(Printable, metaclass=ManagedProperties):
             if isinstance(s[0], str):
                 # when old is a string we prefer Symbol
                 s = Symbol(s[0]), s[1]
-            try:
-                s = [sympify(_, strict=not isinstance(_, str))
-                     for _ in s]
-            except SympifyError:
-                # if it can't be sympified, skip it
-                sequence[i] = None
-                continue
             # skip if there is no change
             sequence[i] = None if _aresame(*s) else tuple(s)
         sequence = list(filter(None, sequence))
