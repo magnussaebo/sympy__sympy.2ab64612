@@ -979,7 +979,7 @@ class Piecewise(Function):
             Ne: [None, None]
         }
 
-        class UnrecognizedCondition(Exception):
+        class UnrecognizedCondition():
             pass
 
         def rewrite(cond):
