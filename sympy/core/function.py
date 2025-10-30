@@ -1639,50 +1639,9 @@ class Derivative(Expr):
             rv =  rv.doit(**hints)
         return rv
 
-    @_sympifyit('z0', NotImplementedError)
-    def doit_numerically(self, z0):
-        """
-        Evaluate the derivative at z numerically.
-
-        When we can represent derivatives at a point, this should be folded
-        into the normal evalf. For now, we need a special method.
-        """
-        if len(self.free_symbols) != 1 or len(self.variables) != 1:
-            raise NotImplementedError('partials and higher order derivatives')
-        z = list(self.free_symbols)[0]
-
-        def eval(x):
-            f0 = self.expr.subs(z, Expr._from_mpmath(x, prec=mpmath.mp.prec))
-            f0 = f0.evalf(mlib.libmpf.prec_to_dps(mpmath.mp.prec))
-            return f0._to_mpmath(mpmath.mp.prec)
-        return Expr._from_mpmath(mpmath.diff(eval,
-                                             z0._to_mpmath(mpmath.mp.prec)),
-                                 mpmath.mp.prec)
-
     @property
     def expr(self):
         return self._args[0]
-
-    @property
-    def _wrt_variables(self):
-        # return the variables of differentiation without
-        # respect to the type of count (int or symbolic)
-        return [i[0] for i in self.variable_count]
-
-    @property
-    def variables(self):
-        # TODO: deprecate?  YES, make this 'enumerated_variables' and
-        #       name _wrt_variables as variables
-        # TODO: support for `d^n`?
-        rv = []
-        for v, count in self.variable_count:
-            if not count.is_Integer:
-                raise TypeError(filldedent('''
-                Cannot give expansion for symbolic count. If you just
-                want a list of all variables of differentiation, use
-                _wrt_variables.'''))
-            rv.extend([v]*count)
-        return tuple(rv)
 
     @property
     def variable_count(self):
