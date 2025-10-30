@@ -184,22 +184,6 @@ class hyper(TupleParametersBase):
         # TODO should we check convergence conditions?
         return Function.__new__(cls, _prep_tuple(ap), _prep_tuple(bq), z, **kwargs)
 
-    @classmethod
-    def eval(cls, ap, bq, z):
-        from sympy import unpolarify
-        if len(ap) <= len(bq) or (len(ap) == len(bq) + 1 and (Abs(z) <= 1) == True):
-            nz = unpolarify(z)
-            if z != nz:
-                return hyper(ap, bq, nz)
-
-    def fdiff(self, argindex=3):
-        if argindex != 3:
-            raise ArgumentIndexError(self, argindex)
-        nap = Tuple(*[a + 1 for a in self.ap])
-        nbq = Tuple(*[b + 1 for b in self.bq])
-        fac = Mul(*self.ap)/Mul(*self.bq)
-        return fac*hyper(nap, nbq, self.argument)
-
     def _eval_expand_func(self, **hints):
         from sympy import gamma, hyperexpand
         if len(self.ap) == 2 and len(self.bq) == 1 and self.argument == 1:
@@ -207,16 +191,6 @@ class hyper(TupleParametersBase):
             c = self.bq[0]
             return gamma(c)*gamma(c - a - b)/gamma(c - a)/gamma(c - b)
         return hyperexpand(self)
-
-    def _eval_rewrite_as_Sum(self, ap, bq, z, **kwargs):
-        from sympy.functions import factorial, RisingFactorial, Piecewise
-        from sympy import Sum
-        n = Dummy("n", integer=True)
-        rfap = Tuple(*[RisingFactorial(a, n) for a in ap])
-        rfbq = Tuple(*[RisingFactorial(b, n) for b in bq])
-        coeff = Mul(*rfap) / Mul(*rfbq)
-        return Piecewise((Sum(coeff * z**n / factorial(n), (n, 0, oo)),
-                         self.convergence_statement), (self, True))
 
     def _eval_nseries(self, x, n, logx, cdir=0):
 
@@ -250,11 +224,6 @@ class hyper(TupleParametersBase):
     def argument(self):
         """ Argument of the hypergeometric function. """
         return self.args[2]
-
-    @property
-    def ap(self):
-        """ Numerator parameters of the hypergeometric function. """
-        return Tuple(*self.args[0])
 
     @property
     def bq(self):
