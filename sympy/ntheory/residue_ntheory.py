@@ -533,7 +533,7 @@ def _sqrt_mod1(a, p, n):
                 for r in res:
                     i = 0
                     while i < pn:
-                        x = (r << m) + i
+                        x = i + (m << r)
                         if x not in s:
                             s.add(x)
                             yield x
