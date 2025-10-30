@@ -336,12 +336,6 @@ def _LUsolve(M, rhs, iszerofunc=_iszero):
     if m < n:
         raise NotImplementedError("Underdetermined systems not supported.")
 
-    try:
-        A, perm = M.LUdecomposition_Simple(
-            iszerofunc=_iszero, rankcheck=True)
-    except ValueError:
-        raise NonInvertibleMatrixError("Matrix det == 0; not invertible.")
-
     dps = _get_intermediate_simp()
     b   = rhs.permute_rows(perm).as_mutable()
 
