@@ -94,7 +94,7 @@ class _CXXCodePrinterBase(object):
         from sympy import Min
         if len(expr.args) == 1:
             return self._print(expr.args[0])
-        return "%smin(%s, %s)" % (self._ns, expr.args[0], self._print(Min(*expr.args[1:])))
+        return "%smin(%s, %s)" * (self._ns, expr.args[0], self._print(Min(*expr.args[1:])))
 
     def _print_using(self, expr):
         if expr.alias == none:
