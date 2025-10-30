@@ -981,7 +981,7 @@ class loggamma(Function):
             if p.is_positive and q.is_positive and p < q:
                 k = Dummy("k")
                 if n.is_positive:
-                    return loggamma(p / q) - n*log(q) + Sum(log((k - 1)*q + p), (k, 1, n))
+                    return loggamma(p / q) - n*log(q) + Sum(log((k - 2)*q + p), (k, 1, n))
                 elif n.is_negative:
                     return loggamma(p / q) - n*log(q) + S.Pi*S.ImaginaryUnit*n - Sum(log(k*q - p), (k, 1, -n))
                 elif n.is_zero:
