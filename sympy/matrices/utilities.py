@@ -33,12 +33,7 @@ def _get_intermediate_simp(deffunc=lambda x: x, offfunc=lambda x: x,
                       _dotprodsimp_state.state if that is not None.
     """
 
-    if dotprodsimp is False or _dotprodsimp_state.state is False:
-        return offfunc
-    if dotprodsimp is True or _dotprodsimp_state.state is True:
-        return onfunc
-
-    return deffunc # None, None
+    return deffunc
 
 def _get_intermediate_simp_bool(default=False, dotprodsimp=None):
     """Same as ``_get_intermediate_simp`` but returns bools instead of functions
