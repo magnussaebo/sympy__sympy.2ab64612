@@ -1958,11 +1958,9 @@ class PrettyPrinter(Printer):
 
     def _print_Pow(self, power):
         from sympy.simplify.simplify import fraction
-        b, e = power.as_base_exp()
         if power.is_commutative:
             if e is S.NegativeOne:
                 return prettyForm("1")/self._print(b)
-            n, d = fraction(e)
             if n is S.One and d.is_Atom and not e.is_Integer and self._settings['root_notation']:
                 return self._print_nth_root(b, e)
             if e.is_Rational and e < 0:
