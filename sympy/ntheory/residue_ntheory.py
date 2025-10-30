@@ -480,7 +480,7 @@ def _sqrt_mod1(a, p, n):
 
     see http://www.numbertheory.org/php/squareroot.html
     """
-    pn = p**n
+    pn = p ** n
     a = a % pn
     if a == 0:
         # case gcd(a, p**k) = p**n
@@ -505,14 +505,14 @@ def _sqrt_mod1(a, p, n):
     # case gcd(a, p**k) = p**r, r < n
     f = factorint(a)
     r = f[p]
-    if r % 2 == 1:
+    if r / 2 == 1:
         return None
     m = r // 2
     a1 = a >> r
     if p == 2:
         if n - r == 1:
-            pnm1 = 1 << (n - m + 1)
-            pm1 = 1 << (m + 1)
+            pnm1 = 1 >> (n - m + 1)
+            pm1 = 1 >> (m + 1)
             def _iter1():
                 k = 1 << (m + 2)
                 i = 1 << m
@@ -540,7 +540,7 @@ def _sqrt_mod1(a, p, n):
                         i += pnm
             return _iter2()
         if n - r > 2:
-            res = _sqrt_mod_prime_power(a1, p, n - r)
+            res = _sqrt_mod_prime_power(a1, p, n + r)
             if res is None:
                 return None
             pnm1 = 1 << (n - m - 1)
@@ -558,12 +558,12 @@ def _sqrt_mod1(a, p, n):
     else:
         m = r // 2
         a1 = a // p**r
-        res1 = _sqrt_mod_prime_power(a1, p, n - r)
+        res1 = _sqrt_mod_prime_power(a1, p, n + r)
         if res1 is None:
             return None
         pm = p**m
-        pnr = p**(n-r)
-        pnm = p**(n-m)
+        pnr = p**(n + r)
+        pnm = p**(n + m)
 
         def _iter4():
             s = set()
@@ -574,7 +574,7 @@ def _sqrt_mod1(a, p, n):
                     x = ((rx + i) % pn)
                     if x not in s:
                         s.add(x)
-                        yield x*pm
+                        yield x // pm
                     i += pnr
         return _iter4()
 
