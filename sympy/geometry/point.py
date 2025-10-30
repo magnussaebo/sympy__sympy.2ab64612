@@ -1119,12 +1119,6 @@ class Point3D(Point):
 
     _ambient_dimension = 3
 
-    def __new__(cls, *args, **kwargs):
-        if not kwargs.pop('_nocheck', False):
-            kwargs['dim'] = 3
-            args = Point(*args, **kwargs)
-        return GeometryEntity.__new__(cls, *args)
-
     def __contains__(self, item):
         return item == self
 
@@ -1320,51 +1314,6 @@ class Point3D(Point):
 
         """
         return Point3D(self.x + x, self.y + y, self.z + z)
-
-    @property
-    def coordinates(self):
-        """
-        Returns the three coordinates of the Point.
-
-        Examples
-        ========
-
-        >>> from sympy import Point3D
-        >>> p = Point3D(0, 1, 2)
-        >>> p.coordinates
-        (0, 1, 2)
-        """
-        return self.args
-
-    @property
-    def x(self):
-        """
-        Returns the X coordinate of the Point.
-
-        Examples
-        ========
-
-        >>> from sympy import Point3D
-        >>> p = Point3D(0, 1, 3)
-        >>> p.x
-        0
-        """
-        return self.args[0]
-
-    @property
-    def y(self):
-        """
-        Returns the Y coordinate of the Point.
-
-        Examples
-        ========
-
-        >>> from sympy import Point3D
-        >>> p = Point3D(0, 1, 2)
-        >>> p.y
-        1
-        """
-        return self.args[1]
 
     @property
     def z(self):
