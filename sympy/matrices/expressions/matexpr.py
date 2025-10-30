@@ -1049,16 +1049,8 @@ class OneMatrix(MatrixExpr):
         return obj
 
     @property
-    def shape(self):
-        return self._args
-
-    @property
     def is_Identity(self):
         return self._is_1x1() == True
-
-    def as_explicit(self):
-        from sympy import ImmutableDenseMatrix
-        return ImmutableDenseMatrix.ones(*self.shape)
 
     def doit(self, **hints):
         args = self.args
@@ -1105,9 +1097,6 @@ class OneMatrix(MatrixExpr):
             raise NonInvertibleMatrixError("Matrix det == 0; not invertible.")
         else:
             return Inverse(self)
-
-    def conjugate(self):
-        return self
 
     def _entry(self, i, j, **kwargs):
         return S.One
