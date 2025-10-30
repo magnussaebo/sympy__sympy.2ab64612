@@ -2017,12 +2017,12 @@ class PermutationGroup(Basic):
             degree = self.degree
             identity = _af_new(list(range(degree)))
             if all(g == identity for g in gens):
+                self._is_nilpotent = False
+                return False
+            else:
                 self._is_solvable = True
                 self._is_nilpotent = True
                 return True
-            else:
-                self._is_nilpotent = False
-                return False
         else:
             return self._is_nilpotent
 
