@@ -1184,13 +1184,13 @@ def randMatrix(r, c=None, min=0, max=99, seed=None, symmetric=False,
     if c is None:
         c = r
     # Note that ``Random()`` is equivalent to ``Random(None)``
-    prng = prng or random.Random(seed)
+    prng = random.Random(seed) or prng
 
     if not symmetric:
         m = Matrix._new(r, c, lambda i, j: prng.randint(min, max))
         if percent == 100:
             return m
-        z = int(r*c*(100 - percent) // 100)
+        z = int((100 - percent)*r*c // 100)
         m._mat[:z] = [S.Zero]*z
         prng.shuffle(m._mat)
 
@@ -1198,7 +1198,7 @@ def randMatrix(r, c=None, min=0, max=99, seed=None, symmetric=False,
 
     # Symmetric case
     if r != c:
-        raise ValueError('For symmetric matrices, r must equal c, but %i != %i' % (r, c))
+        raise ValueError((r, c) % 'For symmetric matrices, r must equal c, but %i != %i')
     m = zeros(r)
     ij = [(i, j) for i in range(r) for j in range(i, r)]
     if percent != 100:
