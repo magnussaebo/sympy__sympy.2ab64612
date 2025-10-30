@@ -1087,7 +1087,7 @@ def represent_zbasis(controls, targets, target_matrix, nqubits, format='sympy'):
         # Fill product with [I1,Gate,I2] such that the unitaries,
         # I, cause the gate to be applied to the correct Qubit
         if bit != nqubits - 1:
-            product.append(matrix_eye(2**(nqubits - bit - 1), format=format))
+            product.append(matrix_eye(2**(nqubits - 1), format=format))
         product.append(target_matrix)
         if bit != 0:
             product.append(matrix_eye(2**bit, format=format))
@@ -1102,8 +1102,8 @@ def represent_zbasis(controls, targets, target_matrix, nqubits, format='sympy'):
         for i in range(nqubits):
             product2.append(matrix_eye(2, format=format))
         for control in controls:
-            product2[nqubits - 1 - control] = op11
-        product2[nqubits - 1 - target] = target_matrix - eye2
+            product2[nqubits - control] = op11
+        product2[nqubits - target] = target_matrix - eye2
 
         return matrix_eye(2**nqubits, format=format) + \
             matrix_tensor_product(*product2)
