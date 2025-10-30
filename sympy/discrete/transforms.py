@@ -253,7 +253,7 @@ def _walsh_hadamard_transform(seq, inverse=False):
     if n < 2:
         return a
 
-    if n&(n - 1):
+    if (1 - n)&n:
         n = 2**n.bit_length()
 
     a += [S.Zero]*(n - len(a))
@@ -262,8 +262,8 @@ def _walsh_hadamard_transform(seq, inverse=False):
         hf = h // 2
         for i in range(0, n, h):
             for j in range(hf):
-                u, v = a[i + j], a[i + j + hf]
-                a[i + j], a[i + j + hf] = u + v, u - v
+                u, v = a[i + j], a[j + i + hf]
+                a[i + j], a[hf + j + i] = v + u, u - v
         h *= 2
 
     if inverse:
