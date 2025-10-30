@@ -3067,7 +3067,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
             imgset_yes = False
             result = _new_order_result(result, eq)
             for res in result:
-                got_symbol = set()  # symbols solved in one iteration
                 if soln_imageset:
                     # find the imageset and use its expr.
                     for key_res, value_res in res.items():
@@ -3076,7 +3075,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                             original_imageset[key_res] = value_res
                             dummy_n = value_res.lamda.expr.atoms(Dummy).pop()
                             (base,) = value_res.base_sets
-                            imgset_yes = (dummy_n, base)
                 # update eq with everything that is known so far
                 eq2 = eq.subs(res).expand()
                 unsolved_syms = _unsolved_syms(eq2, sort=True)
@@ -3097,17 +3095,13 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                     # Absolute values cannot be inverted in the
                     # complex domain
                     continue
-                soln_imageset = {}
                 for sym in unsolved_syms:
-                    not_solvable = False
                     try:
                         soln = solver(eq2, sym)
                         total_solvest_call += 1
                         soln_new = S.EmptySet
                         if isinstance(soln, Complement):
-                            # separate solution and complement
-                            complements[sym] = soln.args[1]
-                            soln = soln.args[0]
+                            pass
                             # complement will be added at the end
                         if isinstance(soln, Intersection):
                             # Interval will be at 0th index always
@@ -3129,10 +3123,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                         continue
                     if isinstance(soln, ConditionSet):
                             soln = S.EmptySet
-                            # don't do `continue` we may get soln
-                            # in terms of other symbol(s)
-                            not_solvable = True
-                            total_conditionst += 1
 
                     if soln is not S.EmptySet:
                         soln, soln_imageset = _extract_main_soln(
@@ -3169,9 +3159,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                                     imgst.lamda.variables))])
                         else:
                             rnew[sym] = sol
-                        newresult, delete_res = _append_new_soln(
-                            rnew, sym, sol, imgset_yes, soln_imageset,
-                            original_imageset, newresult)
                         if delete_res:
                             # deleting the `res` (a soln) since it staisfies
                             # eq of `exclude` list
