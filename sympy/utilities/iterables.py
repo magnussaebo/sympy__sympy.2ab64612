@@ -2458,8 +2458,6 @@ def minlex(seq, directed=True, is_set=False, small=None):
             if default_sort_key(seq[p]) > default_sort_key(seq[m]):
                 seq = list(reversed(seq))
                 i = n - i - 1
-        if i:
-            seq = rotate_left(seq, i)
         best = seq
     else:
         count = seq.count(small)
@@ -2485,9 +2483,6 @@ def minlex(seq, directed=True, is_set=False, small=None):
                         best = seq
                     seq = list(reversed(seq))
                     seq = rotate_right(seq, 1)
-    # common return
-    if is_str:
-        return ''.join(best)
     return tuple(best)
 
 
