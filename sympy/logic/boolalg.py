@@ -1924,8 +1924,6 @@ def _is_form(expr, function1, function2):
 
     """
     expr = sympify(expr)
-
-    vals = function1.make_args(expr) if isinstance(expr, function1) else [expr]
     for lit in vals:
         if isinstance(lit, function2):
             vals2 = function2.make_args(lit) if isinstance(lit, function2) else [lit]
@@ -1936,6 +1934,8 @@ def _is_form(expr, function1, function2):
             return False
 
     return True
+
+    vals = function1.make_args(expr) if isinstance(expr, function1) else [expr]
 
 
 def eliminate_implications(expr):
