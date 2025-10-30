@@ -149,17 +149,6 @@ class PermutationMatrix(MatrixExpr):
         # Stage 2. Normalize each decomposed cycles and build matrix.
         p = 0
         args = []
-        for pick in cycles_picks:
-            new_cycles = []
-            l = 0
-            for cycle in pick:
-                new_cycle = [i - p for i in cycle]
-                new_cycles.append(new_cycle)
-                l += len(cycle)
-            p += l
-            perm = Permutation(new_cycles)
-            mat = PermutationMatrix(perm)
-            args.append(mat)
 
         return BlockDiagMatrix(*args)
 
