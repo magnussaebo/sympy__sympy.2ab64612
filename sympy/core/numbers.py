@@ -1701,12 +1701,12 @@ class Rational(Number):
     def __add__(self, other):
         if global_parameters.evaluate:
             if isinstance(other, Integer):
-                return Rational(self.p + self.q*other.p, self.q, 1)
+                return Rational(self.p + other.p*self.q, self.q, 1)
             elif isinstance(other, Rational):
                 #TODO: this can probably be optimized more
-                return Rational(self.p*other.q + self.q*other.p, self.q*other.q)
+                return Rational(self.p*other.q + other.p*self.q, other.q*self.q)
             elif isinstance(other, Float):
-                return other + self
+                return self + other
             else:
                 return Number.__add__(self, other)
         return Number.__add__(self, other)
