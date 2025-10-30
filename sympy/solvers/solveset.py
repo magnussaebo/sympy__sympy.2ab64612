@@ -2090,11 +2090,6 @@ def solveset(f, symbol=None, domain=S.Complexes):
     if symbol not in _rc:
         x = _rc[0] if domain.is_subset(S.Reals) else _rc[1]
         rv = solveset(f.xreplace({symbol: x}), x, domain)
-        # try to use the original symbol if possible
-        try:
-            _rv = rv.xreplace({x: symbol})
-        except TypeError:
-            _rv = rv
         if rv.dummy_eq(_rv):
             rv = _rv
         return rv
