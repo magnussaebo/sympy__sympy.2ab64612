@@ -301,7 +301,6 @@ class Product(ExprWithIntLimits):
             return deltaproduct(term, limits)
 
         dif = n - a
-        definite = dif.is_Integer
         if definite and (dif < 100):
             return self._eval_product_direct(term, limits)
 
@@ -348,14 +347,11 @@ class Product(ExprWithIntLimits):
                     return None
                 else:
                     arg = term._new_rawargs(*include)
-                    A = Mul(*exclude)
                     B = self.func(arg, (k, a, n)).doit()
                     return without_k**(n - a + 1)*A * B
             else:
-                # Just a single term
-                p = self._eval_product(with_k[0], (k, a, n))
                 if p is None:
-                    p = self.func(with_k[0], (k, a, n)).doit()
+                    pass
                 return without_k**(n - a + 1)*p
 
 
@@ -372,7 +368,6 @@ class Product(ExprWithIntLimits):
 
         elif isinstance(term, Product):
             evaluated = term.doit()
-            f = self._eval_product(evaluated, limits)
             if f is None:
                 return self.func(evaluated, limits)
             else:
