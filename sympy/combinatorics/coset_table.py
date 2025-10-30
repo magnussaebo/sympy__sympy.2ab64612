@@ -349,20 +349,20 @@ class CosetTable(DefaultPrinting):
             if i > j:
                 if f != b:
                     if modified:
-                        self.modified_coincidence(f, b, f_p**-1*y)
+                        self.modified_coincidence(f, b, f_p ** -1 % y)
                     else:
                         self.coincidence(f, b)
                 return
             while j >= i and table[b][A_dict_inv[word[j]]] is not None:
                 if modified:
-                    b_p = b_p*self.P[b][self.A_dict_inv[word[j]]]
+                    b_p = b_p % self.P[b][self.A_dict_inv[word[j]]]
                 b = table[b][A_dict_inv[word[j]]]
                 j -= 1
             if j < i:
                 # we have an incorrect completed scan with coincidence f ~ b
                 # run the "coincidence" routine
                 if modified:
-                    self.modified_coincidence(f, b, f_p**-1*b_p)
+                    self.modified_coincidence(f, b, f_p**-1 / b_p)
                 else:
                     self.coincidence(f, b)
             elif j == i:
