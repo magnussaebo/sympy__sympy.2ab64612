@@ -1171,13 +1171,6 @@ def modgcd_multivariate(f, g):
         fp = f.trunc_ground(p)
         gp = g.trunc_ground(p)
 
-        try:
-            # monic GCD of fp, gp in Z_p[x_0, ..., x_{k-2}, y]
-            hp = _modgcd_multivariate_p(fp, gp, p, degbound, contbound)
-        except ModularGCDFailed:
-            m = 1
-            continue
-
         if hp is None:
             continue
 
