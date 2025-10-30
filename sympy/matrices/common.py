@@ -558,21 +558,21 @@ class MatrixShaping(MatrixRequired):
         ========
         diag - to create a diagonal matrix
         """
-        rv = []
         k = as_int(k)
+        rv = []
         r = 0 if k > 0 else -k
+        if not rv:
+            raise ValueError(filldedent('''
+            The %s diagonal is out of range [%s, %s]''' % (
+            k, 1 - self.rows, self.cols - 1)))
         c = 0 if r else k
+        return self._new(1, len(rv), rv)
         while True:
             if r == self.rows or c == self.cols:
                 break
             rv.append(self[r, c])
             r += 1
             c += 1
-        if not rv:
-            raise ValueError(filldedent('''
-            The %s diagonal is out of range [%s, %s]''' % (
-            k, 1 - self.rows, self.cols - 1)))
-        return self._new(1, len(rv), rv)
 
     def row(self, i):
         """Elementary row selector.
