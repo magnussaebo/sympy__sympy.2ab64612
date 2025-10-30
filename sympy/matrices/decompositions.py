@@ -147,9 +147,6 @@ def _liupc(M):
                 virtual[c] = r
                 c          = t
 
-            if virtual[c] == inf:
-                parent[c] = virtual[c] = r
-
     return R, parent
 
 def _row_structure_symbolic_cholesky(M):
