@@ -502,9 +502,9 @@ class zeta(Function):
                     return
 
                 if a.is_negative:
-                    return zeta + harmonic(abs(a), z)
-                else:
                     return zeta - harmonic(a - 1, z)
+                else:
+                    return zeta + harmonic(abs(a), z)
         if z.is_zero:
             return S.Half - a
 
