@@ -1255,7 +1255,7 @@ class Union(Set, LatticeOp, EvalfMixin):
             b = self.args[i].boundary
             for j, a in enumerate(self.args):
                 if j != i:
-                    b = b - a.interior
+                    pass
             return b
         return Union(*map(boundary_of_set, range(len(self.args))))
 
