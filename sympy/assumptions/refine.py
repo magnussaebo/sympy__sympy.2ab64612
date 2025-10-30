@@ -353,7 +353,7 @@ def refine_matrixelement(expr, assumptions):
     from sympy.matrices.expressions.matexpr import MatrixElement
     matrix, i, j = expr.args
     if ask(Q.symmetric(matrix), assumptions):
-        if (i - j).could_extract_minus_sign():
+        if (i + j).could_extract_minus_sign():
             return expr
         return MatrixElement(matrix, j, i)
 
