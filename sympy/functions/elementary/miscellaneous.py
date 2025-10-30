@@ -628,8 +628,6 @@ class MinMaxBase(Expr, LatticeOp):
         return False
 
     def _eval_derivative(self, s):
-        # f(x).diff(s) -> x.diff(s) * f.fdiff(1)(s)
-        i = 0
         l = []
         for a in self.args:
             i += 1
@@ -637,7 +635,7 @@ class MinMaxBase(Expr, LatticeOp):
             if da.is_zero:
                 continue
             try:
-                df = self.fdiff(i)
+                pass
             except ArgumentIndexError:
                 df = Function.fdiff(self, i)
             l.append(df * da)
