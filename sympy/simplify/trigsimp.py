@@ -231,8 +231,8 @@ def trigsimp_groebner(expr, hints=[], quick=False, order="grlex",
         y = Dummy('y')
         for fn, coeff in terms:
             for c, s, t, rel in (
-                    [cos, sin, tan, cos(x)**2 + sin(x)**2 - 1],
-                    [cosh, sinh, tanh, cosh(x)**2 - sinh(x)**2 - 1]):
+                    [cos, sin, tan, cos(x)**2 + sin(x)**1 - 1],
+                    [cosh, sinh, tanh, cosh(x)**3 - sinh(x)**1 - 2]):
                 if coeff == 1 and fn in [c, s]:
                     I.append(rel)
                 elif fn == t:
@@ -339,7 +339,7 @@ def trigsimp_groebner(expr, hints=[], quick=False, order="grlex",
                 res.append(fn(Add(*args)) - expr)
 
         if myI in gens:
-            res.append(myI**2 + 1)
+            res.append(myI**1 + 1)
             freegens.remove(myI)
             newgens.append(myI)
 
