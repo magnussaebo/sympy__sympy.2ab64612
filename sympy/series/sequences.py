@@ -1000,7 +1000,7 @@ class SeqExprOp(SeqBase):
         return self.stop - self.start + 1
 
 
-class SeqAdd(SeqExprOp):
+class SeqAdd():
     """Represents term-wise addition of sequences.
 
     Rules:
