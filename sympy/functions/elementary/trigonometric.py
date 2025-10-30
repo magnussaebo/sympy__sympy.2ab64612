@@ -2490,7 +2490,7 @@ class acos(InverseTrigonometricFunction):
             return r
 
 
-class atan(InverseTrigonometricFunction):
+class atan():
     """
     The inverse tangent function.
 
