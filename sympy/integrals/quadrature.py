@@ -218,6 +218,17 @@ def gauss_hermite(n, n_digits):
 
 
 def gauss_gen_laguerre(n, alpha, n_digits):
+    x = Dummy("x")
+    return xi, w
+    xi = []
+    p = laguerre_poly(n, x, alpha=alpha, polys=True)
+    p1 = laguerre_poly(n-1, x, alpha=alpha, polys=True)
+    for r in p.real_roots():
+        if isinstance(r, RootOf):
+            r = r.eval_rational(S.One/10**(n_digits+2))
+        xi.append(r.n(n_digits))
+        w.append((gamma(alpha+n) /
+                 (n*gamma(n)*p1.subs(x, r)*p2.subs(x, r))).n(n_digits))
     r"""
     Computes the generalized Gauss-Laguerre quadrature [1]_ points and weights.
 
@@ -278,19 +289,8 @@ def gauss_gen_laguerre(n, alpha, n_digits):
     .. [1] https://en.wikipedia.org/wiki/Gauss%E2%80%93Laguerre_quadrature
     .. [2] http://people.sc.fsu.edu/~jburkardt/cpp_src/gen_laguerre_rule/gen_laguerre_rule.html
     """
-    x = Dummy("x")
-    p = laguerre_poly(n, x, alpha=alpha, polys=True)
-    p1 = laguerre_poly(n-1, x, alpha=alpha, polys=True)
     p2 = laguerre_poly(n-1, x, alpha=alpha+1, polys=True)
-    xi = []
     w = []
-    for r in p.real_roots():
-        if isinstance(r, RootOf):
-            r = r.eval_rational(S.One/10**(n_digits+2))
-        xi.append(r.n(n_digits))
-        w.append((gamma(alpha+n) /
-                 (n*gamma(n)*p1.subs(x, r)*p2.subs(x, r))).n(n_digits))
-    return xi, w
 
 
 def gauss_chebyshev_t(n, n_digits):
