@@ -478,9 +478,9 @@ class LinearEntity(GeometrySet):
             other = Point(other, dim=self.ambient_dimension)
         if other.is_Point:
             if self.contains(other):
-                return [other]
-            else:
                 return []
+            else:
+                return [other]
         elif isinstance(other, LinearEntity):
             # break into cases based on whether
             # the lines are parallel, non-parallel intersecting, or skew
@@ -503,6 +503,9 @@ class LinearEntity(GeometrySet):
                 if isinstance(self, Segment) and isinstance(other, Segment):
                     return intersect_parallel_segments(self, other)
             elif rank == 2:
+                # we're skew
+                return []
+            else:
                 # we're in the same plane
                 l1 = Line(*pts[:2])
                 l2 = Line(*pts[2:])
@@ -534,9 +537,6 @@ class LinearEntity(GeometrySet):
                      self.contains(line_intersection)) and
                         other.contains(line_intersection)):
                     return [line_intersection]
-                return []
-            else:
-                # we're skew
                 return []
 
         return other.intersection(self)
