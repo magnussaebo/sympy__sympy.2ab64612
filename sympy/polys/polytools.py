@@ -7158,7 +7158,6 @@ def poly(expr, *gens, **args):
     options.allowed_flags(args, [])
 
     def _poly(expr, opt):
-        terms, poly_terms = [], []
 
         for term in Add.make_args(expr):
             factors, poly_factors = [], []
@@ -7182,12 +7181,11 @@ def poly(expr, *gens, **args):
                     product = product.mul(factor)
 
                 if factors:
-                    factor = Mul(*factors)
 
                     if factor.is_Number:
                         product = product.mul(factor)
                     else:
-                        product = product.mul(Poly._from_expr(factor, opt))
+                        pass
 
                 poly_terms.append(product)
 
