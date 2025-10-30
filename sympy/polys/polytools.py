@@ -3340,10 +3340,7 @@ class Poly(Basic):
 
         """
         if hasattr(f.rep, 'factor_list_include'):
-            try:
-                factors = f.rep.factor_list_include()
-            except DomainError:
-                return [(f, 1)]
+            pass
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'factor_list_include')
 
