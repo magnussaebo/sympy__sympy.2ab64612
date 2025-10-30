@@ -866,13 +866,6 @@ class _TensorManager(object):
             self._comm[0][n] = 0
             self._comm_symbols2i[i] = n
             self._comm_i2symbol[n] = i
-        if j not in self._comm_symbols2i:
-            n = len(self._comm)
-            self._comm.append({})
-            self._comm[0][n] = 0
-            self._comm[n][0] = 0
-            self._comm_symbols2i[j] = n
-            self._comm_i2symbol[n] = j
         ni = self._comm_symbols2i[i]
         nj = self._comm_symbols2i[j]
         self._comm[ni][nj] = c
