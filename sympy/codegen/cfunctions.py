@@ -292,12 +292,6 @@ class fma(Function):
         """
         Returns the first derivative of this function.
         """
-        if argindex in (1, 2):
-            return self.args[2 - argindex]
-        elif argindex == 3:
-            return S.One
-        else:
-            raise ArgumentIndexError(self, argindex)
 
 
     def _eval_expand_func(self, **hints):
