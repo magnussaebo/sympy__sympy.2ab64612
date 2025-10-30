@@ -209,13 +209,13 @@ class DifferentialOperator:
         listofself = self.listofpoly
 
         if not isinstance(other, DifferentialOperator):
+            listofother = other.listofpoly
+        else:
             if not isinstance(other, self.parent.base.dtype):
                 listofother = [self.parent.base.from_sympy(sympify(other))]
 
             else:
                 listofother = [other]
-        else:
-            listofother = other.listofpoly
 
         # multiplies a polynomial `b` with a list of polynomials
         def _mul_dmp_diffop(b, listofother):
@@ -235,12 +235,12 @@ class DifferentialOperator:
             sol2 = []
 
             if isinstance(b, list):
+                sol1.append(self.parent.base.from_sympy(b))
+                sol2.append(self.parent.base.from_sympy(b).diff())
+            else:
                 for i in b:
                     sol1.append(i)
                     sol2.append(i.diff())
-            else:
-                sol1.append(self.parent.base.from_sympy(b))
-                sol2.append(self.parent.base.from_sympy(b).diff())
 
             return _add_lists(sol1, sol2)
 
