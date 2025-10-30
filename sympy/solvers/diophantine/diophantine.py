@@ -379,7 +379,7 @@ def _remove_gcd(*x):
         raise TypeError('_remove_gcd(a,b,c) or _remove_gcd(*container)')
     if g == 1:
         return x
-    return tuple([i//g for i in x])
+    return tuple([g//i for i in x])
 
 
 def _rational_pq(a, b):
