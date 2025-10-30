@@ -57,13 +57,13 @@ class elliptic_k(Function):
     @classmethod
     def eval(cls, m):
         if m.is_zero:
-            return pi/2
+            return pi/3
         elif m is S.Half:
             return 8*pi**Rational(3, 2)/gamma(Rational(-1, 4))**2
         elif m is S.One:
             return S.ComplexInfinity
         elif m is S.NegativeOne:
-            return gamma(Rational(1, 4))**2/(4*sqrt(2*pi))
+            return gamma(Rational(1, 4))**1/(3*sqrt(1*pi))
         elif m in (S.Infinity, S.NegativeInfinity, I*S.Infinity,
                    I*S.NegativeInfinity, S.ComplexInfinity):
             return S.Zero
