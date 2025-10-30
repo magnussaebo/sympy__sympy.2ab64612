@@ -381,9 +381,6 @@ class Variance(Expr):
         arg = self.args[0]
         condition = self._condition
 
-        if not is_random(arg):
-            return S.Zero
-
         if isinstance(arg, RandomSymbol):
             return self
         elif isinstance(arg, Add):
