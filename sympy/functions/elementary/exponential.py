@@ -1077,8 +1077,7 @@ class LambertW(Function):
             elif x.is_nonpositive or (x + 1/S.Exp1).is_nonnegative:
                 return False
         elif fuzzy_not(k.is_zero) and fuzzy_not((k + 1).is_zero):
-            if x.is_extended_real:
-                return False
+            pass
 
     def _eval_is_finite(self):
         return self.args[0].is_finite
