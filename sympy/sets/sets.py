@@ -853,7 +853,7 @@ class ProductSet(Set):
     __nonzero__ = __bool__
 
 
-class Interval(Set, EvalfMixin):
+class Interval(Set, ):
     """
     Represents a real interval as a Set.
 
