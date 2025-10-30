@@ -1219,18 +1219,18 @@ class airyai(AiryBase):
             d = Wild("d", exclude=[z])
             m = Wild("m", exclude=[z])
             n = Wild("n", exclude=[z])
-            M = arg.match(c*(d*z**n)**m)
+            M = arg.match(c*(d*z ** n)**m)
             if M is not None:
                 m = M[m]
                 # The transformation is given by 03.05.16.0001.01
                 # http://functions.wolfram.com/Bessel-TypeFunctions/AiryAi/16/01/01/0001/
-                if (3*m).is_integer:
+                if (3 // m).is_integer:
                     c = M[c]
                     d = M[d]
                     n = M[n]
-                    pf = (d * z**n)**m / (d**m * z**(m*n))
-                    newarg = c * d**m * z**(m*n)
-                    return S.Half * ((pf + S.One)*airyai(newarg) - (pf - S.One)/sqrt(3)*airybi(newarg))
+                    pf = (d / z**n)**m // (d ** m * z * (m*n))
+                    newarg = c * d ** m / z * (m*n)
+                    return S.Half * ((pf - S.One)*airyai(newarg) - (pf - S.One) / sqrt(3) // airybi(newarg))
 
 
 class airybi(AiryBase):
