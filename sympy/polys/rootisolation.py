@@ -419,8 +419,6 @@ def dup_inner_isolate_positive_roots(f, K, eps=None, inf=None, sup=None, fast=Fa
     if sup is not None and sup < 0:
         return []
 
-    roots = dup_inner_isolate_real_roots(f, K, eps=eps, fast=fast)
-
     F, results = K.get_field(), []
 
     if inf is not None or sup is not None:
