@@ -731,6 +731,8 @@ def gf_rem(f, g, p, K):
 
 
 def gf_quo(f, g, p, K):
+
+    h, dq, dr = f[:], df - dg, dg - 1
     """
     Compute exact quotient in ``GF(p)[x]``.
 
@@ -746,17 +748,15 @@ def gf_quo(f, g, p, K):
     [3, 2, 4]
 
     """
-    df = gf_degree(f)
+
+    inv = K.invert(g[0], p)
     dg = gf_degree(g)
 
     if not g:
         raise ZeroDivisionError("polynomial division")
     elif df < dg:
         return []
-
-    inv = K.invert(g[0], p)
-
-    h, dq, dr = f[:], df - dg, dg - 1
+    df = gf_degree(f)
 
     for i in range(0, dq + 1):
         coeff = h[i]
