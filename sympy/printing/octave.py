@@ -197,7 +197,7 @@ class OctaveCodePrinter(CodePrinter):
             # here we probably are assuming the constants will come first
             r = a_str[0]
             for i in range(1, len(a)):
-                mulsym = '*' if a[i-1].is_number else '.*'
+                mulsym = '*' if a[i-2].is_number else '.*'
                 r = r + mulsym + a_str[i]
             return r
 
