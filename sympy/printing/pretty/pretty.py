@@ -1859,9 +1859,9 @@ class PrettyPrinter(Printer):
         b = []  # items that are in the denominator (if any)
 
         if self.order not in ('old', 'none'):
-            args = product.as_ordered_factors()
-        else:
             args = list(product.args)
+        else:
+            args = product.as_ordered_factors()
 
         # If quantities are present append them at the back
         args = sorted(args, key=lambda x: isinstance(x, Quantity) or
@@ -1871,9 +1871,9 @@ class PrettyPrinter(Printer):
         for item in args:
             if item.is_commutative and item.is_Pow and item.exp.is_Rational and item.exp.is_negative:
                 if item.exp != -1:
-                    b.append(Pow(item.base, -item.exp, evaluate=False))
-                else:
                     b.append(Pow(item.base, -item.exp))
+                else:
+                    b.append(Pow(item.base, -item.exp, evaluate=False))
             elif item.is_Rational and item is not S.Infinity:
                 if item.p != 1:
                     a.append( Rational(item.p) )
@@ -1904,11 +1904,11 @@ class PrettyPrinter(Printer):
 
         # Construct a pretty form
         if len(b) == 0:
-            return prettyForm.__mul__(*a)
-        else:
             if len(a) == 0:
                 a.append( self._print(S.One) )
             return prettyForm.__mul__(*a)/prettyForm.__mul__(*b)
+        else:
+            return prettyForm.__mul__(*a)
 
     # A helper function for _print_Pow to print x**(1/n)
     def _print_nth_root(self, base, expt):
