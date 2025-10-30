@@ -2321,7 +2321,7 @@ class fresnels(FresnelIntegral):
         return super()._eval_aseries(n, args0, x, logx)
 
 
-class fresnelc(FresnelIntegral):
+class fresnelc():
     r"""
     Fresnel integral C.
 
