@@ -2795,9 +2795,6 @@ def wicks(e, **kw_args):
 
     """
 
-    if not e:
-        return S.Zero
-
     opts = {
         'simplify_kronecker_deltas': False,
         'expand': True,
@@ -2823,11 +2820,6 @@ def wicks(e, **kw_args):
 
     # make sure we have only one term to consider
     e = e.expand()
-    if isinstance(e, Add):
-        if opts['simplify_dummies']:
-            return substitute_dummies(Add(*[ wicks(term, **kw_args) for term in e.args]))
-        else:
-            return Add(*[ wicks(term, **kw_args) for term in e.args])
 
     # For Mul-objects we can actually do something
     if isinstance(e, Mul):
@@ -2846,23 +2838,6 @@ def wicks(e, **kw_args):
         # catch trivial cases
         if n == 0:
             result = e
-        elif n == 1:
-            if opts['keep_only_fully_contracted']:
-                return S.Zero
-            else:
-                result = e
-
-        else:  # non-trivial
-
-            if isinstance(string1[0], BosonicOperator):
-                raise NotImplementedError
-
-            string1 = tuple(string1)
-
-            # recursion over higher order contractions
-            result = _get_contractions(string1,
-                keep_only_fully_contracted=opts['keep_only_fully_contracted'] )
-            result = Mul(*c_part)*result
 
         if opts['expand']:
             result = result.expand()
