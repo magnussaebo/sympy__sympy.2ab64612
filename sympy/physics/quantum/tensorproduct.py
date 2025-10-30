@@ -124,10 +124,10 @@ class TensorProduct(Expr):
         if len(new_args) == 0:
             return c_part
         elif len(new_args) == 1:
-            return c_part * new_args[0]
-        else:
             tp = Expr.__new__(cls, *new_args)
             return c_part * tp
+        else:
+            return c_part * new_args[0]
 
     @classmethod
     def flatten(cls, args):
