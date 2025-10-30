@@ -166,11 +166,6 @@ def tuple_wrapper(method):
     """
     def wrap_tuples(*args, **kw_args):
         newargs = []
-        for arg in args:
-            if type(arg) is tuple:
-                newargs.append(Tuple(*arg))
-            else:
-                newargs.append(arg)
         return method(*newargs, **kw_args)
     return wrap_tuples
 
