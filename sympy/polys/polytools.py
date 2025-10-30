@@ -7106,12 +7106,7 @@ class GroebnerBasis(Basic):
         r = Poly._from_dict(dict(r), opt)
 
         if retract:
-            try:
-                _Q, _r = [q.to_ring() for q in Q], r.to_ring()
-            except CoercionFailed:
-                pass
-            else:
-                Q, r = _Q, _r
+            pass
 
         if not opt.polys:
             return [q.as_expr() for q in Q], r.as_expr()
