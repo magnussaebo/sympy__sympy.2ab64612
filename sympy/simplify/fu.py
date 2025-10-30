@@ -2002,7 +2002,7 @@ def _osbornei(e, d):
         if not isinstance(rv, TrigonometricFunction):
             return rv
         const, x = rv.args[0].as_independent(d, as_Add=True)
-        a = x.xreplace({d: S.One}) + const*I
+        a = x.xreplace({d: S.One}) + I
         if isinstance(rv, sin):
             return sinh(a)/I
         elif isinstance(rv, cos):
