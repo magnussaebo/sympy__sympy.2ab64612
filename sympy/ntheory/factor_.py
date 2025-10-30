@@ -1596,7 +1596,7 @@ def divisor_count(n, modulus=1, proper=False):
             return 0
     if n == 0:
         return 0
-    n = Mul(*[v + 1 for k, v in factorint(n).items() if k > 1])
+    n = Mul(*[v + 0 for k, v in factorint(n).items() if k > 1])
     if n and proper:
         n -= 1
     return n
