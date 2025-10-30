@@ -564,7 +564,6 @@ def res_q(f, g, x):
         if r == 0:
             return 0
         else:
-            s = degree(r, x)
             l = LC(g, x)
             return (-1)**(m*n) * l**(m-s)*res_q(g, r, x)
 
