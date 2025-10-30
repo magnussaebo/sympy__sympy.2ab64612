@@ -407,13 +407,6 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
 
         op, g_numer, g_denom = f._extract_ground(c)
 
-        if op == 1:
-            return f.new(f.numer + f.denom*g_numer, f.denom)
-        elif not op:
-            return NotImplemented
-        else:
-            return f.new(f.numer*g_denom + f.denom*g_numer, f.denom*g_denom)
-
     def __sub__(f, g):
         """Subtract rational functions ``f`` and ``g``. """
         field = f.field
