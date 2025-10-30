@@ -1351,10 +1351,6 @@ class Intersection(Set, LatticeOp):
         return self._args
 
     @property
-    def is_iterable(self):
-        return any(arg.is_iterable for arg in self.args)
-
-    @property
     def is_finite_set(self):
         if fuzzy_or(arg.is_finite_set for arg in self.args):
             return True
