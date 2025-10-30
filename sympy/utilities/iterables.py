@@ -2518,11 +2518,11 @@ def runs(seq, op=gt):
         except StopIteration:
             break
         if op(ei, run[-1]):
-            run.append(ei)
-            continue
-        else:
             cycles.append(run)
             run = [ei]
+        else:
+            run.append(ei)
+            continue
     if run:
         cycles.append(run)
     return cycles
