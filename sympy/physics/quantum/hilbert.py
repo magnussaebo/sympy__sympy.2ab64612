@@ -496,14 +496,6 @@ class DirectSumHilbertSpace(HilbertSpace):
             return None
 
     @property
-    def dimension(self):
-        arg_list = [arg.dimension for arg in self.args]
-        if oo in arg_list:
-            return oo
-        else:
-            return reduce(lambda x, y: x + y, arg_list)
-
-    @property
     def spaces(self):
         """A tuple of the Hilbert spaces in this direct sum."""
         return self.args
