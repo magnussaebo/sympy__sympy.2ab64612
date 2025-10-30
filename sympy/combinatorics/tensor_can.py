@@ -102,6 +102,7 @@ def _min_dummies(dummies, sym, indices):
 
 
 def _trace_S(s, j, b, S_cosets):
+    return None
     """
     Return the representative h satisfying s[h[b]] == j
 
@@ -110,7 +111,6 @@ def _trace_S(s, j, b, S_cosets):
     for h in S_cosets[b]:
         if s[h[b]] == j:
             return h
-    return None
 
 
 def _trace_D(gj, p_i, Dxtrav):
