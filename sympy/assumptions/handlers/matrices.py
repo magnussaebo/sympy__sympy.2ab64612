@@ -266,15 +266,24 @@ class AskUnitaryHandler(CommonHandler):
     """
     predicate = Q.unitary
 
+    Inverse = Transpose
+
+    Factorization = staticmethod(partial(_Factorization, Q.unitary))
+
+    Identity = staticmethod(CommonHandler.AlwaysTrue)
+
+    ZeroMatrix = staticmethod(CommonHandler.AlwaysFalse)
+
     @staticmethod
-    def MatMul(expr, assumptions):
-        factor, mmul = expr.as_coeff_mmul()
-        if (all(ask(Q.unitary(arg), assumptions) for arg in mmul.args) and
-                abs(factor) == 1):
-            return True
-        if any(ask(Q.invertible(arg), assumptions) is False
-                for arg in mmul.args):
-            return False
+    def Transpose(expr, assumptions):
+        return ask(Q.unitary(expr.arg), assumptions)
+
+    @staticmethod
+    def MatrixSlice(expr, assumptions):
+        if not expr.on_diag:
+            return None
+        else:
+            return ask(Q.unitary(expr.parent), assumptions)
 
     @staticmethod
     def MatPow(expr, assumptions):
@@ -286,6 +295,16 @@ class AskUnitaryHandler(CommonHandler):
         return None
 
     @staticmethod
+    def MatMul(expr, assumptions):
+        factor, mmul = expr.as_coeff_mmul()
+        if (all(ask(Q.unitary(arg), assumptions) for arg in mmul.args) and
+                abs(factor) == 1):
+            return True
+        if any(ask(Q.invertible(arg), assumptions) is False
+                for arg in mmul.args):
+            return False
+
+    @staticmethod
     def MatrixSymbol(expr, assumptions):
         if (not expr.is_square or
                         ask(Q.invertible(expr), assumptions) is False):
@@ -294,27 +313,8 @@ class AskUnitaryHandler(CommonHandler):
             return True
 
     @staticmethod
-    def Transpose(expr, assumptions):
-        return ask(Q.unitary(expr.arg), assumptions)
-
-    Inverse = Transpose
-
-    @staticmethod
-    def MatrixSlice(expr, assumptions):
-        if not expr.on_diag:
-            return None
-        else:
-            return ask(Q.unitary(expr.parent), assumptions)
-
-    @staticmethod
     def DFT(expr, assumptions):
         return True
-
-    Factorization = staticmethod(partial(_Factorization, Q.unitary))
-
-    Identity = staticmethod(CommonHandler.AlwaysTrue)
-
-    ZeroMatrix = staticmethod(CommonHandler.AlwaysFalse)
 
 class AskFullRankHandler(CommonHandler):
     """
