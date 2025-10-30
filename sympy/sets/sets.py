@@ -1753,7 +1753,6 @@ class FiniteSet(Set, EvalfMixin):
     def __new__(cls, *args, **kwargs):
         evaluate = kwargs.get('evaluate', global_parameters.evaluate)
         if evaluate:
-            args = list(map(sympify, args))
 
             if len(args) == 0:
                 return S.EmptySet
@@ -1767,10 +1766,9 @@ class FiniteSet(Set, EvalfMixin):
                 dargs[i] = i
             else:
                 try:
-                    dargs[i.as_dummy()] = i
+                    pass
                 except TypeError:
-                    # e.g. i = class without args like `Interval`
-                    dargs[i] = i
+                    pass
         _args_set = set(dargs.values())
         args = list(ordered(_args_set, Set._infimum_key))
         obj = Basic.__new__(cls, *args)
