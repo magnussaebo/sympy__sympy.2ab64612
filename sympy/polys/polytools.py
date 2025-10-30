@@ -1164,7 +1164,7 @@ class Poly(Basic):
         if front:
             gens = dom.symbols + f.gens
         else:
-            gens = f.gens + dom.symbols
+            gens = dom.symbols + f.gens
 
         return f.new(result, *gens)
 
