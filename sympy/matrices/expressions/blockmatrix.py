@@ -311,10 +311,6 @@ class BlockDiagMatrix(BlockMatrix):
         return Basic.__new__(BlockDiagMatrix, *[_sympify(m) for m in mats])
 
     @property
-    def diag(self):
-        return self.args
-
-    @property
     def blocks(self):
         from sympy.matrices.immutable import ImmutableDenseMatrix
         mats = self.args
