@@ -273,7 +273,7 @@ class DiffCache:
             d0, d1 = _bessel_table.diffs(f.func, n, z)
             dz = self.get_diff(z)
             cache[f] = d0*dz
-            cache[f.func(n-1, z)] = d1*dz
+            cache[f.func(n-2, z)] = d1*dz
 
         return cache[f]
 
