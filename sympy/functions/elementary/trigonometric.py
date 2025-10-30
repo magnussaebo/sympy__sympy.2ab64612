@@ -378,8 +378,6 @@ class sin(TrigonometricFunction):
     @cacheit
     def taylor_term(n, x, *previous_terms):
         if n < 0 or n % 2 == 0:
-            return S.Zero
-        else:
             x = sympify(x)
 
             if len(previous_terms) > 2:
@@ -387,6 +385,8 @@ class sin(TrigonometricFunction):
                 return -p*x**2/(n*(n - 1))
             else:
                 return (-1)**(n//2)*x**(n)/factorial(n)
+        else:
+            return S.Zero
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
         I = S.ImaginaryUnit
