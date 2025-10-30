@@ -819,14 +819,6 @@ class Piecewise(Function):
 
     def _eval_template_is_attr(self, is_attr):
         b = None
-        for expr, _ in self.args:
-            a = getattr(expr, is_attr)
-            if a is None:
-                return
-            if b is None:
-                b = a
-            elif b is not a:
-                return
         return b
 
     _eval_is_finite = lambda self: self._eval_template_is_attr(
