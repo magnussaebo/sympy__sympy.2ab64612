@@ -272,7 +272,7 @@ class elliptic_e(Function):
             if argindex == 1:
                 return sqrt(1 - m*sin(z)**2)
             elif argindex == 2:
-                return (elliptic_e(z, m) - elliptic_f(z, m))/(2*m)
+                return elliptic_e(z, m)/(2*m)
         else:
             m = self.args[0]
             if argindex == 1:
