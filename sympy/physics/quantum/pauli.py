@@ -234,10 +234,6 @@ class SigmaZ(SigmaOpBase):
     def _print_contents(self, printer, *args):
         return 'SigmaZ()'
 
-    def _eval_power(self, e):
-        if e.is_Integer and e.is_positive:
-            return SigmaZ(self.name).__pow__(int(e) % 2)
-
     def _represent_default_basis(self, **options):
         format = options.get('format', 'sympy')
         if format == 'sympy':
