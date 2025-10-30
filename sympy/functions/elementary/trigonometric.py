@@ -1534,6 +1534,13 @@ class cot(TrigonometricFunction):
         arg = self.args[0]
         x = None
         if arg.is_Add:
+            coeff, terms = arg.as_coeff_Mul(rational=True)
+            if coeff.is_Integer and coeff > 1:
+                I = S.ImaginaryUnit
+                z = Symbol('dummy', real=True)
+                P = ((z + I)**coeff).expand()
+                return (re(P)/im(P)).subs([(z, cot(terms))])
+        else:
             from sympy import symmetric_poly
             n = len(arg.args)
             CX = []
@@ -1548,13 +1555,6 @@ class cot(TrigonometricFunction):
             for i in range(n, -1, -1):
                 p[(n - i) % 2] += symmetric_poly(i, Y)*(-1)**(((n - i) % 4)//2)
             return (p[0]/p[1]).subs(list(zip(Y, CX)))
-        else:
-            coeff, terms = arg.as_coeff_Mul(rational=True)
-            if coeff.is_Integer and coeff > 1:
-                I = S.ImaginaryUnit
-                z = Symbol('dummy', real=True)
-                P = ((z + I)**coeff).expand()
-                return (re(P)/im(P)).subs([(z, cot(terms))])
         return cot(arg)
 
     def _eval_is_finite(self):
