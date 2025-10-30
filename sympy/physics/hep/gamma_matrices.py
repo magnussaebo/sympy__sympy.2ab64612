@@ -253,12 +253,6 @@ def _trace_single_line(t):
             if components[i] == GammaMatrix:
                 hit = 1
                 break
-
-        for j in range(i + hit, ncomps):
-            if components[j] != GammaMatrix:
-                break
-        else:
-            j = ncomps
         numG = j - i
         if numG == 0:
             tcoeff = t.coeff
