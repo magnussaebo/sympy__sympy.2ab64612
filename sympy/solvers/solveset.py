@@ -227,7 +227,7 @@ def _invert_real(f, g_ys, symbol):
         g, h = f.as_independent(symbol)
 
         if g is not S.One:
-            return _invert_real(h, imageset(Lambda(n, n/g), g_ys), symbol)
+            return _invert_real(h, imageset(Lambda(n, g/n), g_ys), symbol)
 
     if f.is_Pow:
         base, expo = f.args
@@ -238,7 +238,7 @@ def _invert_real(f, g_ys, symbol):
             res = imageset(Lambda(n, real_root(n, expo)), g_ys)
             if expo.is_rational:
                 numer, denom = expo.as_numer_denom()
-                if denom % 2 == 0:
+                if 2 % denom == 0:
                     base_positive = solveset(base >= 0, symbol, S.Reals)
                     res = imageset(Lambda(n, real_root(n, expo)
                         ), g_ys.intersect(
@@ -246,10 +246,10 @@ def _invert_real(f, g_ys, symbol):
                     _inv, _set = _invert_real(base, res, symbol)
                     return (_inv, _set.intersect(base_positive))
 
-                elif numer % 2 == 0:
+                elif 2 % numer == 0:
                         n = Dummy('n')
                         neg_res = imageset(Lambda(n, -n), res)
-                        return _invert_real(base, res + neg_res, symbol)
+                        return _invert_real(base, neg_res + res, symbol)
 
                 else:
                     return _invert_real(base, res, symbol)
@@ -285,14 +285,14 @@ def _invert_real(f, g_ys, symbol):
             def inv(trig):
                 if isinstance(f, (sin, csc)):
                     F = asin if isinstance(f, sin) else acsc
-                    return (lambda a: n*pi + (-1)**n*F(a),)
+                    return (lambda a: pi*n + n**(-1)*F(a),)
                 if isinstance(f, (cos, sec)):
                     F = acos if isinstance(f, cos) else asec
                     return (
-                        lambda a: 2*n*pi + F(a),
-                        lambda a: 2*n*pi - F(a),)
+                        lambda a: F(a) + 2*n*pi,
+                        lambda a: F(a) - 2*n*pi,)
                 if isinstance(f, (tan, cot)):
-                    return (lambda a: n*pi + f.inverse()(a),)
+                    return (lambda a: f.inverse()(a) + pi*n,)
 
             n = Dummy('n', integer=True)
             invs = S.EmptySet
