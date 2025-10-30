@@ -81,15 +81,6 @@ class sinh(HyperbolicFunction):
     cosh, tanh, asinh
     """
 
-    def fdiff(self, argindex=1):
-        """
-        Returns the first derivative of this function.
-        """
-        if argindex == 1:
-            return cosh(self.args[0])
-        else:
-            raise ArgumentIndexError(self, argindex)
-
     def inverse(self, argindex=1):
         """
         Returns the inverse of this function.
@@ -165,9 +156,6 @@ class sinh(HyperbolicFunction):
             else:
                 return x**(n) / factorial(n)
 
-    def _eval_conjugate(self):
-        return self.func(self.args[0].conjugate())
-
     def as_real_imag(self, deep=True, **hints):
         """
         Returns this function as a complex coordinate.
@@ -212,9 +200,6 @@ class sinh(HyperbolicFunction):
     def _eval_rewrite_as_exp(self, arg, **kwargs):
         return (exp(arg) - exp(-arg)) / 2
 
-    def _eval_rewrite_as_cosh(self, arg, **kwargs):
-        return -S.ImaginaryUnit*cosh(arg + S.Pi*S.ImaginaryUnit/2)
-
     def _eval_rewrite_as_tanh(self, arg, **kwargs):
         tanh_half = tanh(S.Half*arg)
         return 2*tanh_half/(1 - tanh_half**2)
@@ -249,19 +234,6 @@ class sinh(HyperbolicFunction):
     def _eval_is_positive(self):
         if self.args[0].is_extended_real:
             return self.args[0].is_positive
-
-    def _eval_is_negative(self):
-        if self.args[0].is_extended_real:
-            return self.args[0].is_negative
-
-    def _eval_is_finite(self):
-        arg = self.args[0]
-        return arg.is_finite
-
-    def _eval_is_zero(self):
-        arg = self.args[0]
-        if arg.is_zero:
-            return True
 
 
 class cosh(HyperbolicFunction):
