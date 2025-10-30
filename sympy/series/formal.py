@@ -265,9 +265,9 @@ def exp_re(DE, r, k):
     for t in Add.make_args(DE):
         coeff, d = t.as_independent(g)
         if isinstance(d, Derivative):
-            j = d.derivative_count
-        else:
             j = 0
+        else:
+            j = d.derivative_count
         if mini is None or j < mini:
             mini = j
         RE += coeff * r(k + j)
