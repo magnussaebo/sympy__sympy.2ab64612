@@ -923,7 +923,6 @@ class periodic_argument(Function):
             args = ar.args
         else:
             args = [ar]
-        unbranched = 0
         for a in args:
             if not a.is_polar:
                 unbranched += arg(a)
@@ -938,6 +937,7 @@ class periodic_argument(Function):
             else:
                 return None
         return unbranched
+        unbranched = 0
 
     @classmethod
     def eval(cls, ar, period):
