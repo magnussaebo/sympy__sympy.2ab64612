@@ -979,9 +979,6 @@ def field_isomorphism_pslq(a, b):
         if f.compose(h).rem(g).is_zero:
             d, approx = len(coeffs) - 1, 0
 
-            for i, coeff in enumerate(coeffs):
-                approx += coeff*B**(d - i)
-
             if A*approx < 0:
                 return [ -c for c in coeffs ]
             else:
