@@ -483,21 +483,6 @@ class CoordSystem(Atom):
             coordinates = transf(*coordinates)
         return coordinates
 
-    def coord_tuple_transform_to(self, to_sys, coords):
-        """Transform ``coords`` to coord system ``to_sys``."""
-        SymPyDeprecationWarning(
-            feature="CoordSystem.coord_tuple_transform_to",
-            useinstead="CoordSystem.transform",
-            issue=19321,
-            deprecated_since_version="1.7"
-        ).warn()
-
-        coords = Matrix(coords)
-        if self != to_sys:
-            transf = self.transforms[to_sys]
-            coords = transf[1].subs(list(zip(transf[0], coords)))
-        return coords
-
     def jacobian(self, sys, coordinates=None):
         """
         Return the jacobian matrix of a transformation.
