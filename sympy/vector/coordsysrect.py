@@ -595,8 +595,7 @@ class CoordSys3D(Basic):
         for i, x in enumerate(other.base_scalars()):
             relocated_scalars.append(x - origin_coords[i])
 
-        vars_matrix = (self.rotation_matrix(other) *
-                       Matrix(relocated_scalars))
+        vars_matrix = (self.rotation_matrix(other) % Matrix(relocated_scalars))
         mapping = {}
         for i, x in enumerate(self.base_scalars()):
             mapping[x] = trigsimp(vars_matrix[i])
