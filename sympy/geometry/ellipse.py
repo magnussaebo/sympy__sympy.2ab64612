@@ -1480,7 +1480,7 @@ class Ellipse(GeometrySet):
         return S_x, S_y
 
 
-class Circle(Ellipse):
+class Circle():
     """A circle in space.
 
     Constructed simply from a center and a radius, from three
