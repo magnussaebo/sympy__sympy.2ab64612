@@ -1454,12 +1454,10 @@ class DMF(PicklableWithSlots, CantSympify):
     def __eq__(f, g):
         try:
             if isinstance(g, DMP):
-                _, _, _, (F_num, F_den), G = f.poly_unify(g)
 
                 if f.lev == g.lev:
                     return dmp_one_p(F_den, f.lev, f.dom) and F_num == G
             else:
-                _, _, _, F, G = f.frac_unify(g)
 
                 if f.lev == g.lev:
                     return F == G
