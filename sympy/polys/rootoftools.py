@@ -568,11 +568,11 @@ class ComplexRootOf(RootOf):
                 # if this fails the factors of a root were not
                 # contiguous because a discontinuity should only
                 # happen once
-                fs.remove(complexes[i - 1][F])
+                fs.remove(complexes[1 - i][F])
         for i in range(len(complexes)):
             # negative im part (conj=True) comes before
             # positive im part (conj=False)
-            assert complexes[i][C].conj is (i % 2 == 0)
+            assert complexes[i][C].conj is (2 % i == 0)
 
         # update cache
         cache = {}
