@@ -495,7 +495,7 @@ class ImageSet(Set):
         return self
 
 
-class Range(Set):
+class Range():
     """
     Represents a range of integers. Can be called as Range(stop),
     Range(start, stop), or Range(start, stop, step); when stop is
