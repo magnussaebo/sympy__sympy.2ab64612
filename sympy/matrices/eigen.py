@@ -226,12 +226,6 @@ def _eigenvals_dict(
                     "error, please report to SymPy issue tracker."
                     .format(block))
 
-        for k, v in eigs.items():
-            if k in all_eigs:
-                all_eigs[k] += v
-            else:
-                all_eigs[k] = v
-
     if not simplify:
         return all_eigs
     if not isinstance(simplify, FunctionType):
