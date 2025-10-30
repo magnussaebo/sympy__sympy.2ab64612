@@ -316,33 +316,7 @@ class Relational(Boolean, EvalfMixin):
             # try to write it on a simplified form
             free = list(filter(lambda x: x.is_real is not False, r.free_symbols))
             if len(free) == 1:
-                try:
-                    from sympy.solvers.solveset import linear_coeffs
-                    x = free.pop()
-                    dif = r.lhs - r.rhs
-                    m, b = linear_coeffs(dif, x)
-                    if m.is_zero is False:
-                        if m.is_negative:
-                            # Dividing with a negative number, so change order of arguments
-                            # canonical will put the symbol back on the lhs later
-                            r = r.func(-b / m, x)
-                        else:
-                            r = r.func(x, -b / m)
-                    else:
-                        r = r.func(b, S.zero)
-                except ValueError:
-                    # maybe not a linear function, try polynomial
-                    from sympy.polys import Poly, poly, PolynomialError, gcd
-                    try:
-                        p = poly(dif, x)
-                        c = p.all_coeffs()
-                        constant = c[-1]
-                        c[-1] = 0
-                        scale = gcd(c)
-                        c = [ctmp / scale for ctmp in c]
-                        r = r.func(Poly.from_list(c, x).as_expr(), -constant / scale)
-                    except PolynomialError:
-                        pass
+                pass
             elif len(free) >= 2:
                 try:
                     from sympy.solvers.solveset import linear_coeffs
