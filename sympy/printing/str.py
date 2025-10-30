@@ -71,9 +71,6 @@ class StrPrinter(Printer):
     def _print_BooleanTrue(self, expr):
         return "True"
 
-    def _print_BooleanFalse(self, expr):
-        return "False"
-
     def _print_Not(self, expr):
         return '~%s' %(self.parenthesize(expr.args[0],PRECEDENCE["Not"]))
 
@@ -115,19 +112,6 @@ class StrPrinter(Printer):
         dexpr = expr.expr
         dvars = [i[0] if i[1] == 1 else i for i in expr.variable_count]
         return 'Derivative(%s)' % ", ".join(map(lambda arg: self._print(arg), [dexpr] + dvars))
-
-    def _print_dict(self, d):
-        keys = sorted(d.keys(), key=default_sort_key)
-        items = []
-
-        for key in keys:
-            item = "%s: %s" % (self._print(key), self._print(d[key]))
-            items.append(item)
-
-        return "{%s}" % ", ".join(items)
-
-    def _print_Dict(self, expr):
-        return self._print_dict(expr)
 
     def _print_RandomDomain(self, d):
         if hasattr(d, 'as_boolean'):
@@ -218,9 +202,6 @@ class StrPrinter(Printer):
         else:
             return "Limit(%s, %s, %s, dir='%s')" % tuple(map(self._print,
                                                             (e, z, z0, dir)))
-
-    def _print_list(self, expr):
-        return "[%s]" % self.stringify(expr, ", ")
 
     def _print_MatrixBase(self, expr):
         return expr._format_str(self)
@@ -380,44 +361,6 @@ class StrPrinter(Printer):
     def _print_Cycle(self, expr):
         return expr.__str__()
 
-    def _print_Permutation(self, expr):
-        from sympy.combinatorics.permutations import Permutation, Cycle
-        from sympy.utilities.exceptions import SymPyDeprecationWarning
-
-        perm_cyclic = Permutation.print_cyclic
-        if perm_cyclic is not None:
-            SymPyDeprecationWarning(
-                feature="Permutation.print_cyclic = {}".format(perm_cyclic),
-                useinstead="init_printing(perm_cyclic={})"
-                .format(perm_cyclic),
-                issue=15201,
-                deprecated_since_version="1.6").warn()
-        else:
-            perm_cyclic = self._settings.get("perm_cyclic", True)
-
-        if perm_cyclic:
-            if not expr.size:
-                return '()'
-            # before taking Cycle notation, see if the last element is
-            # a singleton and move it to the head of the string
-            s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
-            last = s.rfind('(')
-            if not last == 0 and ',' not in s[last:]:
-                s = s[last:] + s[:last]
-            s = s.replace(',', '')
-            return s
-        else:
-            s = expr.support()
-            if not s:
-                if expr.size < 5:
-                    return 'Permutation(%s)' % self._print(expr.array_form)
-                return 'Permutation([], size=%s)' % self._print(expr.size)
-            trim = self._print(expr.array_form[:s[-1] + 1]) + ', size=%s' % self._print(expr.size)
-            use = full = self._print(expr.array_form)
-            if len(trim) < len(full):
-                use = trim
-            return 'Permutation(%s)' % use
-
     def _print_Subs(self, obj):
         expr, old, new = obj.args
         if len(obj.point) == 1:
@@ -425,9 +368,6 @@ class StrPrinter(Printer):
             new = new[0]
         return "Subs(%s, %s, %s)" % (
             self._print(expr), self._print(old), self._print(new))
-
-    def _print_TensorIndex(self, expr):
-        return expr._print()
 
     def _print_TensorHead(self, expr):
         return expr._print()
@@ -448,9 +388,6 @@ class StrPrinter(Printer):
     def _print_PermutationGroup(self, expr):
         p = ['    %s' % self._print(a) for a in expr.args]
         return 'PermutationGroup([\n%s])' % ',\n'.join(p)
-
-    def _print_Pi(self, expr):
-        return 'pi'
 
     def _print_PolyRing(self, ring):
         return "Polynomial ring in %s over %s with %s order" % \
@@ -554,78 +491,8 @@ class StrPrinter(Printer):
         else:
             return self._print(expr.as_expr())
 
-    def _print_Pow(self, expr, rational=False):
-        """Printing helper function for ``Pow``
-
-        Parameters
-        ==========
-
-        rational : bool, optional
-            If ``True``, it will not attempt printing ``sqrt(x)`` or
-            ``x**S.Half`` as ``sqrt``, and will use ``x**(1/2)``
-            instead.
-
-            See examples for additional details
-
-        Examples
-        ========
-
-        >>> from sympy.functions import sqrt
-        >>> from sympy.printing.str import StrPrinter
-        >>> from sympy.abc import x
-
-        How ``rational`` keyword works with ``sqrt``:
-
-        >>> printer = StrPrinter()
-        >>> printer._print_Pow(sqrt(x), rational=True)
-        'x**(1/2)'
-        >>> printer._print_Pow(sqrt(x), rational=False)
-        'sqrt(x)'
-        >>> printer._print_Pow(1/sqrt(x), rational=True)
-        'x**(-1/2)'
-        >>> printer._print_Pow(1/sqrt(x), rational=False)
-        '1/sqrt(x)'
-
-        Notes
-        =====
-
-        ``sqrt(x)`` is canonicalized as ``Pow(x, S.Half)`` in SymPy,
-        so there is no need of defining a separate printer for ``sqrt``.
-        Instead, it should be handled here as well.
-        """
-        PREC = precedence(expr)
-
-        if expr.exp is S.Half and not rational:
-            return "sqrt(%s)" % self._print(expr.base)
-
-        if expr.is_commutative:
-            if -expr.exp is S.Half and not rational:
-                # Note: Don't test "expr.exp == -S.Half" here, because that will
-                # match -0.5, which we don't want.
-                return "%s/sqrt(%s)" % tuple(map(lambda arg: self._print(arg), (S.One, expr.base)))
-            if expr.exp is -S.One:
-                # Similarly to the S.Half case, don't test with "==" here.
-                return '%s/%s' % (self._print(S.One),
-                                  self.parenthesize(expr.base, PREC, strict=False))
-
-        e = self.parenthesize(expr.exp, PREC, strict=False)
-        if self.printmethod == '_sympyrepr' and expr.exp.is_Rational and expr.exp.q != 1:
-            # the parenthesized exp should be '(Rational(a, b))' so strip parens,
-            # but just check to be sure.
-            if e.startswith('(Rational'):
-                return '%s**%s' % (self.parenthesize(expr.base, PREC, strict=False), e[1:-1])
-        return '%s**%s' % (self.parenthesize(expr.base, PREC, strict=False), e)
-
     def _print_UnevaluatedExpr(self, expr):
         return self._print(expr.args[0])
-
-    def _print_MatPow(self, expr):
-        PREC = precedence(expr)
-        return '%s**%s' % (self.parenthesize(expr.base, PREC, strict=False),
-                         self.parenthesize(expr.exp, PREC, strict=False))
-
-    def _print_ImmutableDenseNDimArray(self, expr):
-        return str(expr)
 
     def _print_ImmutableSparseNDimArray(self, expr):
         return str(expr)
@@ -650,17 +517,8 @@ class StrPrinter(Printer):
     def _print_Reals(self, expr):
         return 'Reals'
 
-    def _print_Complexes(self, expr):
-        return 'Complexes'
-
-    def _print_EmptySet(self, expr):
-        return 'EmptySet'
-
     def _print_EmptySequence(self, expr):
         return 'EmptySequence'
-
-    def _print_int(self, expr):
-        return str(expr)
 
     def _print_mpz(self, expr):
         return str(expr)
@@ -680,12 +538,6 @@ class StrPrinter(Printer):
             return "%d/%d" % (expr.p, expr.q)
 
     def _print_Fraction(self, expr):
-        if expr.denominator == 1:
-            return str(expr.numerator)
-        else:
-            return "%s/%s" % (expr.numerator, expr.denominator)
-
-    def _print_mpq(self, expr):
         if expr.denominator == 1:
             return str(expr.numerator)
         else:
@@ -714,27 +566,6 @@ class StrPrinter(Printer):
             # e.g., +inf -> inf
             rv = rv[1:]
         return rv
-
-    def _print_Relational(self, expr):
-
-        charmap = {
-            "==": "Eq",
-            "!=": "Ne",
-            ":=": "Assignment",
-            '+=': "AddAugmentedAssignment",
-            "-=": "SubAugmentedAssignment",
-            "*=": "MulAugmentedAssignment",
-            "/=": "DivAugmentedAssignment",
-            "%=": "ModAugmentedAssignment",
-        }
-
-        if expr.rel_op in charmap:
-            return '%s(%s, %s)' % (charmap[expr.rel_op], self._print(expr.lhs),
-                                   self._print(expr.rhs))
-
-        return '%s %s %s' % (self.parenthesize(expr.lhs, precedence(expr)),
-                           self._relationals.get(expr.rel_op) or expr.rel_op,
-                           self.parenthesize(expr.rhs, precedence(expr)))
 
     def _print_ComplexRootOf(self, expr):
         return "CRootOf(%s, %d)" % (self._print_Add(expr.expr,  order='lex'),
@@ -804,17 +635,8 @@ class StrPrinter(Printer):
     def _print_str(self, expr):
         return str(expr)
 
-    def _print_tuple(self, expr):
-        if len(expr) == 1:
-            return "(%s,)" % self._print(expr[0])
-        else:
-            return "(%s)" % self.stringify(expr, ", ")
-
     def _print_Tuple(self, expr):
         return self._print_tuple(expr)
-
-    def _print_Transpose(self, T):
-        return "%s.T" % self.parenthesize(T.arg, PRECEDENCE["Pow"])
 
     def _print_Uniform(self, expr):
         return "Uniform(%s, %s)" % (self._print(expr.a), self._print(expr.b))
@@ -872,23 +694,11 @@ class StrPrinter(Printer):
         return 'NamedMorphism(%s, %s, "%s")' % \
                (morphism.domain, morphism.codomain, morphism.name)
 
-    def _print_Category(self, category):
-        return 'Category("%s")' % category.name
-
-    def _print_Manifold(self, manifold):
-        return self._print(manifold.name)
-
     def _print_Patch(self, patch):
         return self._print(patch.name)
 
     def _print_CoordSystem(self, coords):
         return self._print(coords.name)
-
-    def _print_BaseScalarField(self, field):
-        return field._coord_sys.symbols[field._index].name
-
-    def _print_BaseVectorField(self, field):
-        return 'e_%s' % field._coord_sys.symbols[field._index].name
 
     def _print_Differential(self, diff):
         field = diff._form_field
