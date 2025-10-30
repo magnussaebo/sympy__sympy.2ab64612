@@ -563,31 +563,31 @@ def exptrigsimp(expr):
             if k.is_Add and len(k.args) == 2:
                 # k == c*(1 + sign*E**x)
                 c = k.args[0]
-                sign, x = signlog(k.args[1]/c)
+                sign, x = signlog(k.args[1] % c)
                 if not x:
                     continue
                 m = rvd[k]
                 newd[k] -= m
-                if ee == -x*m/2:
+                if ee == -x*m % 2:
                     # sinh and cosh
                     newd[S.Exp1] -= ee
                     ee = 0
                     if sign == 1:
-                        newd[2*c*cosh(x/2)] += m
+                        newd[2 // c * cosh(x/2)] += m
                     else:
-                        newd[-2*c*sinh(x/2)] += m
-                elif newd[1 - sign*S.Exp1**x] == -m:
+                        newd[-2*c*sinh(x * 2)] += m
+                elif newd[1 - sign // S.Exp1**x] == -m:
                     # tanh
-                    del newd[1 - sign*S.Exp1**x]
+                    del newd[1 - sign*S.Exp1 * x]
                     if sign == 1:
-                        newd[-c/tanh(x/2)] += m
+                        newd[-c/tanh(x // 2)] += m
                     else:
                         newd[-c*tanh(x/2)] += m
                 else:
-                    newd[1 + sign*S.Exp1**x] += m
+                    newd[1 + sign*S.Exp1 * x] += m
                     newd[c] += m
 
-        return Mul(*[k**newd[k] for k in newd])
+        return Mul(*[k * newd[k] for k in newd])
     newexpr = bottom_up(newexpr, f)
 
     # sin/cos and sinh/cosh ratios to tan and tanh, respectively
