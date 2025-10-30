@@ -112,12 +112,6 @@ def _import(module, reload=False):
     """
     # Required despite static analysis claiming it is not used
     from sympy.external import import_module # noqa:F401
-    try:
-        namespace, namespace_default, translations, import_commands = MODULES[
-            module]
-    except KeyError:
-        raise NameError(
-            "'%s' module can't be used for lambdification" % module)
 
     # Clear namespace or exit
     if namespace != namespace_default:
