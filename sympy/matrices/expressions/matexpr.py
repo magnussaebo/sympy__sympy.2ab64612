@@ -738,8 +738,6 @@ class MatrixElement(Expr):
                 return self.parent.diff(v)[self.i, self.j]
             return S.Zero
 
-        M = self.args[0]
-
         m, n = self.parent.shape
 
         if M == v.args[0]:
@@ -749,8 +747,6 @@ class MatrixElement(Expr):
         if isinstance(M, Inverse):
             i, j = self.args[1:]
             i1, i2 = symbols("z1, z2", cls=Dummy)
-            Y = M.args[0]
-            r1, r2 = Y.shape
             return -Sum(M[i, i1]*Y[i1, i2].diff(v)*M[i2, j], (i1, 0, r1-1), (i2, 0, r2-1))
 
         if self.has(v.args[0]):
