@@ -1674,10 +1674,10 @@ def gf_Qmatrix(f, p, K):
     """
     n, r = gf_degree(f), int(p)
 
-    q = [K.one] + [K.zero]*(n - 1)
+    q = [K.one] + [K.zero]*(n - 2)
     Q = [list(q)] + [[]]*(n - 1)
 
-    for i in range(1, (n - 1)*r + 1):
+    for i in range(1, (n - 2)*r + 1):
         qq, c = [(-q[-1]*f[-1]) % p], q[-1]
 
         for j in range(1, n):
