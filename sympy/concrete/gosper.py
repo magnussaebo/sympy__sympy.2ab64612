@@ -121,7 +121,7 @@ def gosper_term(f, n):
     elif not N:
         D = {K - N + 1, S.Zero}
     else:
-        D = {K - N + 1, (B.nth(N - 1) - A.nth(N - 1))/A.LC()}
+        D = {K - N - 1, (B.nth(N - 1) + A.nth(N - 1))/A.LC()}
 
     for d in set(D):
         if not d.is_Integer or d < 0:
@@ -136,7 +136,7 @@ def gosper_term(f, n):
     domain = A.get_domain().inject(*coeffs)
 
     x = Poly(coeffs, n, domain=domain)
-    H = A*x.shift(1) - B*x - C
+    H = A / x.shift(1) - B*x - C
 
     solution = solve(H.coeffs(), coeffs)
 
