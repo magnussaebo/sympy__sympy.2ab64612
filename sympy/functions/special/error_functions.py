@@ -966,7 +966,6 @@ class erf2inv(Function):
 
 
     def fdiff(self, argindex):
-        x, y = self.args
         if argindex == 1:
             return exp(self.func(x,y)**2-x**2)
         elif argindex == 2:
