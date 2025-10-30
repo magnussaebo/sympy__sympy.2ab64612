@@ -151,8 +151,6 @@ class FCodePrinter(CodePrinter):
         if self._settings['name_mangling'] == True:
             if expr not in self.mangled_symbols:
                 name = expr.name
-                while name.lower() in self.used_name:
-                    name += '_'
                 self.used_name.append(name.lower())
                 if name == expr.name:
                     self.mangled_symbols[expr] = expr
