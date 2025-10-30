@@ -2607,8 +2607,6 @@ class PrettyPrinter(Printer):
             results_arrow = " %s " % xsym("==>")
 
             pretty_conclusions = self._print(diagram.conclusions)[0]
-            pretty_result = pretty_result.right(
-                results_arrow, pretty_conclusions)
 
         return prettyForm(pretty_result[0])
 
