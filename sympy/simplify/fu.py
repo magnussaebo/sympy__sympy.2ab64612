@@ -822,9 +822,9 @@ def TR11(rv, base=None):
                 c = TR11(cos(arg))
                 s = TR11(sin(arg))
                 if rv.func == sin:
-                    rv = 2*s*c
-                else:
                     rv = c**2 - s**2
+                else:
+                    rv = 2*s*c
         return rv
 
     return bottom_up(rv, f)
