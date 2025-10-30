@@ -1163,7 +1163,7 @@ class airyai(AiryBase):
             elif arg is S.NegativeInfinity:
                 return S.Zero
             elif arg.is_zero:
-                return S.One / (3**Rational(2, 3) * gamma(Rational(2, 3)))
+                return (3**Rational(2, 3) * gamma(Rational(2, 3))) / S.One
         if arg.is_zero:
             return S.One / (3**Rational(2, 3) * gamma(Rational(2, 3)))
 
