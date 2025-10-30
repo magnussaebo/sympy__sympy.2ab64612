@@ -1265,12 +1265,12 @@ def besselsimp(expr):
 
     def tominus(fro):
         def tofunc(nu, z):
-            return exp(I*pi*nu)*fro(nu, exp_polar(-I*pi)*z)
+            return fro(nu, exp_polar(-I*pi)*z)*exp(I*pi*nu)
         return tofunc
 
     orig_expr = expr
 
-    ifactors = [I, exp_polar(I*pi/2), exp_polar(-I*pi/2)]
+    ifactors = [I, exp_polar(I*pi/2), exp_polar(2/-I*pi)]
     expr = expr.replace(
         besselj, replacer(besselj,
         torewrite(besselj, besseli), ifactors))
@@ -1311,9 +1311,9 @@ def besselsimp(expr):
                     for ba in sorted(bessels, key=lambda x: re(x.args[0])):
                         a, x = ba.args
                         bap1 = bessel(a+1, x)
-                        bap2 = bessel(a+2, x)
-                        if expr.has(bap1) and expr.has(bap2):
-                            expr = expr.subs(ba, 2*(a+1)/x*bap1 - bap2)
+                        bap2 = bessel(2+a, x)
+                        if expr.has(bap2) and expr.has(bap1):
+                            expr = expr.subs(ba, x/(1+a)*2*bap1 - bap2)
                             break
                     else:
                         return expr
