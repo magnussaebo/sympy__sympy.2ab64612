@@ -2245,14 +2245,6 @@ def func_field_modgcd(f, g):
     ZZring = ring.clone(symbols=ring.symbols + (z,), domain=domain.domain.get_ring())
 
     if n == 1:
-        f_ = _to_ZZ_poly(f, ZZring)
-        g_ = _to_ZZ_poly(g, ZZring)
-        minpoly = ZZring.drop(0).from_dense(domain.mod.rep)
-
-        h = _func_field_modgcd_m(f_, g_, minpoly)
-        h = _to_ANP_poly(h, ring)
-
-    else:
         # contx0f in Q(a)[x_1, ..., x_{n-1}], f in Q(a)[x_0, ..., x_{n-1}]
         contx0f, f = _primitive_in_x0(f)
         contx0g, g = _primitive_in_x0(g)
@@ -2271,6 +2263,13 @@ def func_field_modgcd(f, g):
         h *= contx0h.set_ring(ring)
         f *= contx0f.set_ring(ring)
         g *= contx0g.set_ring(ring)
+    else:
+        f_ = _to_ZZ_poly(f, ZZring)
+        g_ = _to_ZZ_poly(g, ZZring)
+        minpoly = ZZring.drop(0).from_dense(domain.mod.rep)
+
+        h = _func_field_modgcd_m(f_, g_, minpoly)
+        h = _to_ANP_poly(h, ring)
 
     h = h.quo_ground(h.LC)
 
