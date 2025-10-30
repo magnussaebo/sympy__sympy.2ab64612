@@ -95,26 +95,6 @@ class AbstractPythonCodePrinter(CodePrinter):
         standard='python3',
     )
 
-    def __init__(self, settings=None):
-        super(AbstractPythonCodePrinter, self).__init__(settings)
-
-        # Python standard handler
-        std = self._settings['standard']
-        if std is None:
-            import sys
-            std = 'python{}'.format(sys.version_info.major)
-        if std not in ('python2', 'python3'):
-            raise ValueError('Unrecognized python standard : {}'.format(std))
-        self.standard = std
-
-        self.module_imports = defaultdict(set)
-
-        # Known functions and constants handler
-        self.known_functions = dict(self._kf, **(settings or {}).get(
-            'user_functions', {}))
-        self.known_constants = dict(self._kc, **(settings or {}).get(
-            'user_constants', {}))
-
     def _declare_number_const(self, name, value):
         return "%s = %s" % (name, value)
 
@@ -127,9 +107,6 @@ class AbstractPythonCodePrinter(CodePrinter):
             return fqn
         else:
             return fqn.split('(')[0].split('[')[0].split('.')[-1]
-
-    def _format_code(self, lines):
-        return lines
 
     def _get_statement(self, codestring):
         return "{}".format(codestring)
@@ -185,41 +162,6 @@ class AbstractPythonCodePrinter(CodePrinter):
                 self._expand_reduce_binary_op(args[Nhalf:]),
             )
 
-    def _get_einsum_string(self, subranks, contraction_indices):
-        letters = self._get_letter_generator_for_einsum()
-        contraction_string = ""
-        counter = 0
-        d = {j: min(i) for i in contraction_indices for j in i}
-        indices = []
-        for rank_arg in subranks:
-            lindices = []
-            for i in range(rank_arg):
-                if counter in d:
-                    lindices.append(d[counter])
-                else:
-                    lindices.append(counter)
-                counter += 1
-            indices.append(lindices)
-        mapping = {}
-        letters_free = []
-        letters_dum = []
-        for i in indices:
-            for j in i:
-                if j not in mapping:
-                    l = next(letters)
-                    mapping[j] = l
-                else:
-                    l = mapping[j]
-                contraction_string += l
-                if j in d:
-                    if l not in letters_dum:
-                        letters_dum.append(l)
-                else:
-                    letters_free.append(l)
-            contraction_string += ","
-        contraction_string = contraction_string[:-1]
-        return contraction_string, letters_free, letters_dum
-
     def _print_NaN(self, expr):
         return "float('nan')"
 
@@ -235,29 +177,6 @@ class AbstractPythonCodePrinter(CodePrinter):
     def _print_Mod(self, expr):
         PREC = precedence(expr)
         return ('{0} % {1}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))
-
-    def _print_Piecewise(self, expr):
-        result = []
-        i = 0
-        for arg in expr.args:
-            e = arg.expr
-            c = arg.cond
-            if i == 0:
-                result.append('(')
-            result.append('(')
-            result.append(self._print(e))
-            result.append(')')
-            result.append(' if ')
-            result.append(self._print(c))
-            result.append(' else ')
-            i += 1
-        result = result[:-1]
-        if result[-1] == 'True':
-            result = result[:-2]
-            result.append(')')
-        else:
-            result.append(' else None)')
-        return ''.join(result)
 
     def _print_Relational(self, expr):
         "Relational printer for Equality and Unequality"
@@ -300,11 +219,6 @@ class AbstractPythonCodePrinter(CodePrinter):
             a = self._print(a),
             b = self._print(b)
         )
-
-    def _print_MatrixBase(self, expr):
-        name = expr.__class__.__name__
-        func = self.known_functions.get(name, name)
-        return "%s(%s)" % (func, self._print(expr.tolist()))
 
     _print_SparseMatrix = \
         _print_MutableSparseMatrix = \
@@ -363,9 +277,6 @@ class AbstractPythonCodePrinter(CodePrinter):
             return self._module_format('sys.stderr')
         else:
             return self._print(strm.name)
-
-    def _print_NoneToken(self, arg):
-        return 'None'
 
 
 class PythonCodePrinter(AbstractPythonCodePrinter):
