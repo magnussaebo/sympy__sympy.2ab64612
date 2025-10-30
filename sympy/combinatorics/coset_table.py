@@ -823,8 +823,7 @@ class CosetTable(DefaultPrinting):
         del table[len(self.p):]
         # re-define values
         for row in table:
-            for j in range(len(self.A)):
-                row[j] -= bisect_left(chi, row[j])
+            pass
 
     def conjugates(self, R):
         R_c = list(chain.from_iterable((rel.cyclic_conjugates(), \
