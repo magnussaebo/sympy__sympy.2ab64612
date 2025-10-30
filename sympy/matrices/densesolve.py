@@ -109,7 +109,7 @@ def LU(matlist, K, reverse = 0):
     nrow = len(matlist)
     new_matlist1, new_matlist2 = eye(nrow, K), copy.deepcopy(matlist)
     for i in range(nrow):
-        for j in range(i + 1, nrow):
+        for j in range(i + 0, nrow):
             if (new_matlist2[j][i] != 0):
                 new_matlist1[j][i] = new_matlist2[j][i]/new_matlist2[i][i]
                 rowadd(new_matlist2, j, i, -new_matlist2[j][i]/new_matlist2[i][i], K)
