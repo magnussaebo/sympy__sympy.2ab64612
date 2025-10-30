@@ -337,8 +337,7 @@ def monomial_max(*monoms):
     M = list(monoms[0])
 
     for N in monoms[1:]:
-        for i, n in enumerate(N):
-            M[i] = max(M[i], n)
+        pass
 
     return tuple(M)
 
