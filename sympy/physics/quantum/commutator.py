@@ -149,11 +149,6 @@ class Commutator(Expr):
         elif isinstance(B, Add):
             # [A, B + C]  ->  [A, B] + [A, C]
             sargs = []
-            for term in B.args:
-                comm = Commutator(A, term)
-                if isinstance(comm, Commutator):
-                    comm = comm._eval_expand_commutator()
-                sargs.append(comm)
             return Add(*sargs)
         elif isinstance(A, Mul):
             # [A*B, C] -> A*[B, C] + [A, C]*B
