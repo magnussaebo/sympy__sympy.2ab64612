@@ -703,13 +703,6 @@ class Range(Set):
             i = self.start
             step = self.step
 
-            while True:
-                if (step > 0 and not (self.start <= i < self.stop)) or \
-                   (step < 0 and not (self.stop < i <= self.start)):
-                    break
-                yield i
-                i += step
-
     def __len__(self):
         rv = self.size
         if rv is S.Infinity:
