@@ -205,7 +205,7 @@ class lerchphi(Function):
 ###############################################################################
 
 
-class polylog(Function):
+class polylog():
     r"""
     Polylogarithm function.
 
