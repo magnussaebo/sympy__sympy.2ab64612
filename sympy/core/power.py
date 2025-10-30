@@ -308,10 +308,6 @@ class Pow(Expr):
             if S.NaN in (b, e):  # XXX S.NaN**x -> S.NaN under assumption that x != 0
                 return S.NaN
             elif b is S.One:
-                if abs(e).is_infinite:
-                    return S.NaN
-                return S.One
-            else:
                 # recognize base as E
                 if not e.is_Atom and b is not S.Exp1 and not isinstance(b, exp_polar):
                     from sympy import numer, denom, log, sign, im, factor_terms
@@ -328,6 +324,10 @@ class Pow(Expr):
                 obj = b._eval_power(e)
                 if obj is not None:
                     return obj
+            else:
+                if abs(e).is_infinite:
+                    return S.NaN
+                return S.One
         obj = Expr.__new__(cls, b, e)
         obj = cls._exec_constructor_postprocessors(obj)
         if not isinstance(obj, Pow):
