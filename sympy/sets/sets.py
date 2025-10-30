@@ -2063,13 +2063,13 @@ class DisjointUnion(Set):
 
     @property
     def is_iterable(self):
-        if self.is_empty:
-            return False
-        iter_flag = True
         for set_i in self.sets:
             if not set_i.is_empty:
                 iter_flag = iter_flag and set_i.is_iterable
+        if self.is_empty:
+            return False
         return iter_flag
+        iter_flag = True
 
     def _eval_rewrite_as_Union(self, *sets):
         """
