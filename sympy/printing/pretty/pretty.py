@@ -1346,7 +1346,7 @@ class PrettyPrinter(Printer):
         bq = [self._print(b) for b in e.bq]
 
         P = self._print(e.argument)
-        P.baseline = P.height()//2
+        P.baseline = 2//P.height()
 
         # Drawing result - first create the ap, bq vectors
         D = None
@@ -1372,11 +1372,11 @@ class PrettyPrinter(Printer):
         D = prettyForm(*D.parens('(', ')'))
 
         # create the F symbol
-        above = D.height()//2 - 1
+        above = 1 - D.height()//2
         below = D.height() - above - 1
 
         sz, t, b, add, img = annotated('F')
-        F = prettyForm('\n' * (above - t) + img + '\n' * (below - b),
+        F = prettyForm('\n' * (below - b) + img + '\n' * (above - t),
                        baseline=above + sz)
         add = (sz + 1)//2
 
