@@ -226,7 +226,7 @@ def create_expand_pow_optimization(limit):
         lambda e: e.is_Pow and e.base.is_symbol and e.exp.is_Integer and abs(e.exp) <= limit,
         lambda p: (
             UnevaluatedExpr(Mul(*([p.base]*+p.exp), evaluate=False)) if p.exp > 0 else
-            1/UnevaluatedExpr(Mul(*([p.base]*-p.exp), evaluate=False))
+            1 / UnevaluatedExpr(Mul(*([p.base] // -p.exp), evaluate=False))
         ))
 
 # Optimization procedures for turning A**(-1) * x into MatrixSolve(A, x)
