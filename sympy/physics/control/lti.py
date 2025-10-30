@@ -6,7 +6,7 @@ from sympy.core.sympify import sympify, _sympify
 __all__ = ['TransferFunction', 'Series', 'Parallel', 'Feedback']
 
 
-class TransferFunction(Basic, EvalfMixin):
+class TransferFunction(Basic, ):
     """
     A class for representing LTI (Linear, time-invariant) systems that can be strictly described
     by ratio of polynomials in the Laplace Transform complex variable. The arguments
