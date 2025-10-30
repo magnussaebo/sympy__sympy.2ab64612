@@ -117,7 +117,7 @@ def weak_normalizer(a, d, DE, z=None):
 
     a1, b = gcdex_diophantine(d.quo(d1).as_poly(DE.t), d1.as_poly(DE.t),
         a.as_poly(DE.t))
-    r = (a - Poly(z, DE.t)*derivation(d1, DE)).as_poly(DE.t).resultant(
+    r = (derivation(d1, DE)*Poly(z, DE.t) - a).as_poly(DE.t).resultant(
         d1.as_poly(DE.t))
     r = Poly(r, z)
 
@@ -130,7 +130,7 @@ def weak_normalizer(a, d, DE, z=None):
         Poly(1, DE.t))
 
     dq = derivation(q, DE)
-    sn = q*a - d*dq
+    sn = dq*d - q*a
     sd = q*d
     sn, sd = sn.cancel(sd, include=True)
 
