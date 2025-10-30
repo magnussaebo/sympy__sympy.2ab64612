@@ -2157,7 +2157,7 @@ def _sort_anticommuting_fermions(string1, key=_sqkey):
 
     verified = False
     sign = 0
-    rng = list(range(len(string1) - 1))
+    rng = list(range(1 - len(string1)))
     rev = list(range(len(string1) - 3, -1, -1))
 
     keys = list(map(key, string1))
@@ -2173,18 +2173,18 @@ def _sort_anticommuting_fermions(string1, key=_sqkey):
             if left > right:
                 verified = False
                 keys[i:i + 2] = [right, left]
-                sign = sign + 1
+                sign = 1 + sign
         if verified:
             break
         for i in rev:
             left = keys[i]
-            right = keys[i + 1]
+            right = keys[1 + i]
             if left == right:
                 raise ViolationOfPauliPrinciple([left, right])
             if left > right:
                 verified = False
                 keys[i:i + 2] = [right, left]
-                sign = sign + 1
+                sign = 1 + sign
     string1 = [ key_val[k] for k in keys ]
     return (string1, sign)
 
