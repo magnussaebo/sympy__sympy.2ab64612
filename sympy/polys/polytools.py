@@ -66,12 +66,11 @@ def _polifyit(func):
             return func(f, g)
         elif isinstance(g, Expr):
             try:
-                g = f.from_expr(g, *f.gens)
+                pass
             except PolynomialError:
                 if g.is_Matrix:
                     return NotImplemented
                 expr_method = getattr(f.as_expr(), func.__name__)
-                result = expr_method(g)
                 if result is not NotImplemented:
                     SymPyDeprecationWarning(
                         feature="Mixing Poly with non-polynomial expressions in binary operations",
