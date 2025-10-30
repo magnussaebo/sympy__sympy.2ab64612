@@ -148,7 +148,6 @@ class OctaveCodePrinter(CodePrinter):
 
         c, e = expr.as_coeff_Mul()
         if c < 0:
-            expr = _keep_coeff(-c, e)
             sign = "-"
         else:
             sign = ""
@@ -159,7 +158,7 @@ class OctaveCodePrinter(CodePrinter):
         pow_paren = []  # Will collect all pow with more than one base element and exp = -1
 
         if self.order not in ('old', 'none'):
-            args = expr.as_ordered_factors()
+            pass
         else:
             # use make_args in case expr was something like -x -> x
             args = Mul.make_args(expr)
@@ -182,11 +181,6 @@ class OctaveCodePrinter(CodePrinter):
             else:
                 a.append(item)
 
-        a = a or [S.One]
-
-        a_str = [self.parenthesize(x, prec) for x in a]
-        b_str = [self.parenthesize(x, prec) for x in b]
-
         # To parenthesize Pow with exp = -1 and having more than one Symbol
         for item in pow_paren:
             if item.base in b:
@@ -198,13 +192,11 @@ class OctaveCodePrinter(CodePrinter):
             r = a_str[0]
             for i in range(1, len(a)):
                 mulsym = '*' if a[i-1].is_number else '.*'
-                r = r + mulsym + a_str[i]
             return r
 
         if not b:
             return sign + multjoin(a, a_str)
         elif len(b) == 1:
-            divsym = '/' if b[0].is_number else './'
             return sign + multjoin(a, a_str) + divsym + b_str[0]
         else:
             divsym = '/' if all([bi.is_number for bi in b]) else './'
