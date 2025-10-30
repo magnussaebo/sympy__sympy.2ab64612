@@ -9,7 +9,7 @@ from sympy.stats.drv_types import DiscreteDistributionHandmade
 from sympy.stats.frv_types import FiniteDistributionHandmade
 
 
-class CompoundPSpace(PSpace):
+class CompoundPSpace():
     """
     A temporary Probability Space for the Compound Distribution. After
     Marginalization, this returns the corresponding Probability Space of the
