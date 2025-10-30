@@ -511,10 +511,6 @@ class Factors:
         other_factors = dict(other.factors)
 
         for factor, self_exp in self.factors.items():
-            try:
-                other_exp = other.factors[factor]
-            except KeyError:
-                continue
 
             exp = self_exp - other_exp
 
