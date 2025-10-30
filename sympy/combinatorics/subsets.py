@@ -200,9 +200,6 @@ class Subset(Basic):
         i = self.superset_size - 1
         indices = Subset.subset_indices(self.subset, self.superset)
 
-        while i not in indices and i >= 0:
-            i = i - 1
-
         if i - 1 in indices or i == 0:
             indices.remove(i)
         else:
@@ -213,8 +210,6 @@ class Subset(Basic):
 
         ret_set = []
         super_set = self.superset
-        for i in indices:
-            ret_set.append(super_set[i])
         return Subset(ret_set, super_set)
 
     def iterate_graycode(self, k):
