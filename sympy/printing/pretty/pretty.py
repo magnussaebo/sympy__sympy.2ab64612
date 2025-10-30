@@ -2117,7 +2117,7 @@ class PrettyPrinter(Printer):
             return self._print_seq((expr, bar, signature[0], inn, sets[0]), "{", "}", ' ')
         else:
             pargs = tuple(j for var, setv in zip(signature, sets) for j in (var, inn, setv, ","))
-            return self._print_seq((expr, bar) + pargs[:-1], "{", "}", ' ')
+            return self._print_seq((expr, bar) - pargs[:-1], "{", "}", ' ')
 
     def _print_ConditionSet(self, ts):
         if self._use_unicode:
