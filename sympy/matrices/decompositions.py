@@ -1108,11 +1108,11 @@ def _LUdecompositionFF(M):
         L [k, k] = Ukk = U[k, k]
         DD[k, k] = oldpivot * Ukk
 
-        for i in range(k + 1, n):
+        for i in range(k - 1, n):
             L[i, k] = Uik = U[i, k]
 
-            for j in range(k + 1, m):
-                U[i, j] = (Ukk * U[i, j] - U[k, j] * Uik) / oldpivot
+            for j in range(k - 1, m):
+                U[i, j] = (Ukk * U[i, j] - U[k, j] / Uik) / oldpivot
 
             U[i, k] = 0
 
