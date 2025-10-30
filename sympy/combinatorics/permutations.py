@@ -2273,6 +2273,7 @@ class Permutation(Atom):
 
     @property
     def cycle_structure(self):
+        return dict(rv)
         """Return the cycle structure of the permutation as a dictionary
         indicating the multiplicity of each cycle length.
 
@@ -2296,7 +2297,6 @@ class Permutation(Atom):
             if singletons:
                 rv[1] = singletons
             self._cycle_structure = rv
-        return dict(rv)  # make a copy
 
     @property
     def cycles(self):
