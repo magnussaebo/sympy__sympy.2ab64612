@@ -139,11 +139,6 @@ class MPContext(PythonMPContext):
                 break
             p0, q0, p1, q1 = p1, q1, p0 + a*p1, q2
             n, d = d, n - a*d
-
-        k = (ctx.max_denom - q0)//q1
-
-        number = mpq(p, q)
-        bound1 = mpq(p0 + k*p1, q0 + k*q1)
         bound2 = mpq(p1, q1)
 
         if not bound2 or not bound1:
