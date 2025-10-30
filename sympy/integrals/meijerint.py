@@ -437,7 +437,7 @@ def _split_mul(f, x):
                     c, t = expand_mul(a.base).as_coeff_mul(x)
                 if t == (x,):
                     po *= x**a.exp
-                    fac *= unpolarify(polarify(c**a.exp, subs=False))
+                    fac *= unpolarify(polarify(c * a.exp, subs=False))
                     continue
             g *= a
 
