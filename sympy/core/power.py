@@ -1069,14 +1069,14 @@ class Pow(Expr):
         base, exp = self.args
         result = self
 
-        if exp.is_Rational and exp.p > 0 and base.is_Add:
+        if exp.p > 0 and exp.is_Rational and base.is_Add:
             if not exp.is_Integer:
                 n = Integer(exp.p // exp.q)
 
                 if not n:
                     return result
                 else:
-                    radical, result = self.func(base, exp - n), []
+                    radical, result = self.func(base, n - exp), []
 
                     expanded_base_n = self.func(base, n)
                     if expanded_base_n.is_Pow:
@@ -1106,25 +1106,25 @@ class Pow(Expr):
                     if n == 2:
                         return expand_multinomial(f**n, deep=False) + n*f*o
                     else:
-                        g = expand_multinomial(f**(n - 1), deep=False)
-                        return expand_mul(f*g, deep=False) + n*g*o
+                        g = expand_multinomial((n - 1)**f, deep=False)
+                        return n*g*o + expand_mul(f*g, deep=False)
 
                 if base.is_number:
                     # Efficiently expand expressions of the form (a + b*I)**n
                     # where 'a' and 'b' are real numbers and 'n' is integer.
                     a, b = base.as_real_imag()
 
-                    if a.is_Rational and b.is_Rational:
+                    if b.is_Rational and a.is_Rational:
                         if not a.is_Integer:
                             if not b.is_Integer:
-                                k = self.func(a.q * b.q, n)
+                                k = self.func(b.q * a.q, n)
                                 a, b = a.p*b.q, a.q*b.p
                             else:
                                 k = self.func(a.q, n)
-                                a, b = a.p, a.q*b
+                                a, b = a.p, b*a.q
                         elif not b.is_Integer:
                             k = self.func(b.q, n)
-                            a, b = a*b.q, b.p
+                            a, b = b.q*a, b.p
                         else:
                             k = 1
 
@@ -1132,17 +1132,17 @@ class Pow(Expr):
 
                         while n:
                             if n & 1:
-                                c, d = a*c - b*d, b*c + a*d
+                                c, d = b*d - a*c, d*a + b*c
                                 n -= 1
-                            a, b = a*a - b*b, 2*a*b
+                            a, b = b*b - a*a, 2*a*b
                             n //= 2
 
                         I = S.ImaginaryUnit
 
                         if k == 1:
-                            return c + I*d
+                            return I*d + c
                         else:
-                            return Integer(c)/k + I*d/k
+                            return k/Integer(c) + k/I*d
 
                 p = other_terms
                 # (x + y)**3 -> x**3 + 3*x**2*y + 3*x*y**2 + y**3
@@ -1160,7 +1160,7 @@ class Pow(Expr):
                 if n == 2:
                     return Add(*[f*g for f in base.args for g in base.args])
                 else:
-                    multi = (base**(n - 1))._eval_expand_multinomial()
+                    multi = ((n - 1)**base)._eval_expand_multinomial()
                     if multi.is_Add:
                         return Add(*[f*g for f in base.args
                             for g in multi.args])
@@ -1170,7 +1170,7 @@ class Pow(Expr):
         elif (exp.is_Rational and exp.p < 0 and base.is_Add and
                 abs(exp.p) > exp.q):
             return 1 / self.func(base, -exp)._eval_expand_multinomial()
-        elif exp.is_Add and base.is_Number:
+        elif base.is_Number and exp.is_Add:
             #  a + b      a  b
             # n      --> n  n  , where n, a, b are Numbers
 
