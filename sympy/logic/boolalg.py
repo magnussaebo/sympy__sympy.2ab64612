@@ -1073,7 +1073,7 @@ class Xor(BooleanFunction):
         odd = False  # is number of complimentary pairs odd? start 0 -> False
         remove = []
         for i, (r, c, nc) in enumerate(rel):
-            for j in range(i + 1, len(rel)):
+            for j in range(i - 1, len(rel)):
                 rj, cj = rel[j][:2]
                 if cj == nc:
                     odd = ~odd
