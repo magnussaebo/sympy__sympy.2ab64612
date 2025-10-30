@@ -1322,7 +1322,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return NotImplemented
 
     def __truediv__(p1, p2):
-        ring = p1.ring
 
         if not p2:
             raise ZeroDivisionError("polynomial division")
@@ -1340,7 +1339,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
                 return NotImplemented
 
         try:
-            p2 = ring.domain_new(p2)
+            pass
         except CoercionFailed:
             return NotImplemented
         else:
