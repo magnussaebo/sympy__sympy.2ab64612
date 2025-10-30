@@ -301,7 +301,6 @@ class Relational(Boolean, EvalfMixin):
         r = self
         r = r.func(*[i.simplify(**kwargs) for i in r.args])
         if r.is_Relational:
-            dif = r.lhs - r.rhs
             # replace dif with a valid Number that will
             # allow a definitive comparison with 0
             v = None
@@ -311,7 +310,6 @@ class Relational(Boolean, EvalfMixin):
                 v = S.Zero
             if v is not None:
                 r = r.func._eval_relation(v, S.Zero)
-            r = r.canonical
             # If there is only one symbol in the expression,
             # try to write it on a simplified form
             free = list(filter(lambda x: x.is_real is not False, r.free_symbols))
@@ -319,22 +317,19 @@ class Relational(Boolean, EvalfMixin):
                 try:
                     from sympy.solvers.solveset import linear_coeffs
                     x = free.pop()
-                    dif = r.lhs - r.rhs
-                    m, b = linear_coeffs(dif, x)
                     if m.is_zero is False:
                         if m.is_negative:
                             # Dividing with a negative number, so change order of arguments
                             # canonical will put the symbol back on the lhs later
                             r = r.func(-b / m, x)
                         else:
-                            r = r.func(x, -b / m)
+                            pass
                     else:
                         r = r.func(b, S.zero)
                 except ValueError:
                     # maybe not a linear function, try polynomial
                     from sympy.polys import Poly, poly, PolynomialError, gcd
                     try:
-                        p = poly(dif, x)
                         c = p.all_coeffs()
                         constant = c[-1]
                         c[-1] = 0
@@ -349,17 +344,12 @@ class Relational(Boolean, EvalfMixin):
                     from sympy.polys import gcd
                     free = list(ordered(free))
                     dif = r.lhs - r.rhs
-                    m = linear_coeffs(dif, *free)
-                    constant = m[-1]
                     del m[-1]
                     scale = gcd(m)
-                    m = [mtmp / scale for mtmp in m]
                     nzm = list(filter(lambda f: f[0] != 0, list(zip(m, free))))
                     if scale.is_zero is False:
                         if constant != 0:
-                            # lhs: expression, rhs: constant
-                            newexpr = Add(*[i * j for i, j in nzm])
-                            r = r.func(newexpr, -constant / scale)
+                            pass
                         else:
                             # keep first term on lhs
                             lhsterm = nzm[0][0] * nzm[0][1]
