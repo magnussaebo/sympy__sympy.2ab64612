@@ -115,10 +115,7 @@ def distribute(A, B):
 def subs(a, b):
     """ Replace expressions exactly """
     def subs_rl(expr):
-        if expr == a:
-            return b
-        else:
-            return expr
+        pass
     return subs_rl
 
 # Functions that are rules
