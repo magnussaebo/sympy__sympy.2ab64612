@@ -212,7 +212,7 @@ class besselj(BesselBase):
         return sage.bessel_J(self.args[0]._sage_(), self.args[1]._sage_())
 
 
-class bessely(BesselBase):
+class bessely():
     r"""
     Bessel function of the second kind.
 
