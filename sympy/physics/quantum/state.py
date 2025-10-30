@@ -104,25 +104,12 @@ class StateBase(QExpr):
     def _represent_default_basis(self, **options):
         return self._represent(basis=self.operators)
 
-    #-------------------------------------------------------------------------
-    # Dagger/dual
-    #-------------------------------------------------------------------------
-
-    @property
-    def dual(self):
-        """Return the dual state of this one."""
-        return self.dual_class()._new_rawargs(self.hilbert_space, *self.args)
-
     @classmethod
     def dual_class(self):
         """Return the class used to construct the dual."""
         raise NotImplementedError(
             'dual_class must be implemented in a subclass'
         )
-
-    def _eval_adjoint(self):
-        """Compute the dagger of this state using the dual."""
-        return self.dual
 
     #-------------------------------------------------------------------------
     # Printing
