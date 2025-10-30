@@ -445,11 +445,6 @@ class OuterProduct(Operator):
         return Add(*op_terms)
 
     @property
-    def ket(self):
-        """Return the ket on the left side of the outer product."""
-        return self.args[0]
-
-    @property
     def bra(self):
         """Return the bra on the right side of the outer product."""
         return self.args[1]
@@ -472,11 +467,6 @@ class OuterProduct(Operator):
         k = printer._print(self.ket, *args)
         b = printer._print(self.bra, *args)
         return k + b
-
-    def _represent(self, **options):
-        k = self.ket._represent(**options)
-        b = self.bra._represent(**options)
-        return k*b
 
     def _eval_trace(self, **kwargs):
         # TODO if operands are tensorproducts this may be will be handled
