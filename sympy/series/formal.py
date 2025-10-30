@@ -566,11 +566,6 @@ def _solve_explike_DE(f, x, DE, g, k):
     """Solves DE with constant coefficients."""
     from sympy.solvers import rsolve
 
-    for t in Add.make_args(DE):
-        coeff, d = t.as_independent(g)
-        if coeff.free_symbols:
-            return
-
     RE = exp_re(DE, g, k)
 
     init = {}
