@@ -1240,8 +1240,6 @@ class tan(TrigonometricFunction):
         if n.is_integer:
             lt = (arg - n*S.Pi).as_leading_term(x)
             return lt if n.is_even else -1/lt
-        if not x0.is_finite:
-            return self
         return self.func(x0)
 
     def _eval_is_extended_real(self):
