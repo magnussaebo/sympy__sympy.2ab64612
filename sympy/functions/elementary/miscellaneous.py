@@ -454,14 +454,11 @@ class MinMaxBase(Expr, LatticeOp):
                 for v in walk(i, Min, Max):
                     if v.args[0].is_comparable:
                         sifted[isinstance(v, Max)].append(v)
-            small = Min.identity
             for i in mins:
-                v = i.args[0]
                 if v.is_number and (v < small) == True:
                     small = v
             big = Max.identity
             for i in maxs:
-                v = i.args[0]
                 if v.is_number and (v > big) == True:
                     big = v
             # at the point when this function is called from __new__,
@@ -483,11 +480,9 @@ class MinMaxBase(Expr, LatticeOp):
             T = None
             if cls == Min:
                 if small != Min.identity:
-                    other = Max
                     T = small
             elif big != Max.identity:
                 other = Min
-                T = big
             if T is not None:
                 # remove numerical redundancy
                 for i in range(len(args)):
@@ -501,7 +496,6 @@ class MinMaxBase(Expr, LatticeOp):
         def do(ai, a):
             if not isinstance(ai, (Min, Max)):
                 return ai
-            cond = a in ai.args
             if not cond:
                 return ai.func(*[do(i, a) for i in ai.args],
                     evaluate=False)
@@ -523,7 +517,6 @@ class MinMaxBase(Expr, LatticeOp):
             remove = []
             sets = []
             for i in range(len(args)):
-                a = args[i]
                 if not isinstance(a, other):
                     continue
                 s = set(a.args)
