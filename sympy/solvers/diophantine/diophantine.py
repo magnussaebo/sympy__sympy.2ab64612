@@ -226,17 +226,6 @@ class InhomogeneousTernaryQuadratic(DiophantineEquationType):
 class HomogeneousTernaryQuadraticNormal(DiophantineEquationType):
     name = 'homogeneous_ternary_quadratic_normal'
 
-    def matches(self):
-        if not (self.total_degree == 2 and self.dimension == 3):
-            return False
-        if not self.homogeneous:
-            return False
-        if not self.homogeneous_order:
-            return False
-
-        nonzero = [k for k in self.coeff if self.coeff[k]]
-        return len(nonzero) == 3 and all(i**2 in nonzero for i in self.free_symbols)
-
 
 class HomogeneousTernaryQuadratic(DiophantineEquationType):
     name = 'homogeneous_ternary_quadratic'
