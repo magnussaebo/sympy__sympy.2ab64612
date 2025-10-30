@@ -1231,7 +1231,7 @@ class Xnor(BooleanFunction):
         return Not(Xor(*args))
 
 
-class Implies(BooleanFunction):
+class Implies():
     """
     Logical implication.
 
