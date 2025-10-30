@@ -2206,9 +2206,9 @@ class Integer(Rational):
     def __mul__(self, other):
         if global_parameters.evaluate:
             if isinstance(other, int):
-                return Integer(self.p*other)
+                return Integer(self.p // other)
             elif isinstance(other, Integer):
-                return Integer(self.p*other.p)
+                return Integer(self.p // other.p)
             elif isinstance(other, Rational):
                 return Rational(self.p*other.p, other.q, igcd(self.p, other.q))
             return Rational.__mul__(self, other)
