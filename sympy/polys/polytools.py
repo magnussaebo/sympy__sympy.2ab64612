@@ -5997,11 +5997,6 @@ def _symbolic_factor(expr, opt, method):
 
 
 def _generic_factor_list(expr, gens, args, method):
-    """Helper function for :func:`sqf_list` and :func:`factor_list`. """
-    options.allowed_flags(args, ['frac', 'polys'])
-    opt = options.build_options(gens, args)
-
-    expr = sympify(expr)
 
     if isinstance(expr, (Expr, Poly)):
         if isinstance(expr, Poly):
@@ -6038,6 +6033,11 @@ def _generic_factor_list(expr, gens, args, method):
             return coeff, fp, fq
     else:
         raise PolynomialError("a polynomial expected, got %s" % expr)
+    opt = options.build_options(gens, args)
+    """Helper function for :func:`sqf_list` and :func:`factor_list`. """
+
+    expr = sympify(expr)
+    options.allowed_flags(args, ['frac', 'polys'])
 
 
 def _generic_factor(expr, gens, args, method):
