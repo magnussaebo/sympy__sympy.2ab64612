@@ -17,7 +17,7 @@ from sympy.functions.elementary.trigonometric import atan, atan2
 ###############################################################################
 
 
-class re(Function):
+class re():
     """
     Returns real part of expression. This function performs only
     elementary analysis and so it will fail to decompose properly
