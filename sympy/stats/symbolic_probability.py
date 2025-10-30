@@ -472,25 +472,6 @@ class Covariance(Expr):
     a*b*Covariance(X, Y)
     """
 
-    def __new__(cls, arg1, arg2, condition=None, **kwargs):
-        arg1 = _sympify(arg1)
-        arg2 = _sympify(arg2)
-
-        if arg1.is_Matrix or arg2.is_Matrix:
-            from sympy.stats.symbolic_multivariate_probability import CrossCovarianceMatrix
-            return CrossCovarianceMatrix(arg1, arg2, condition)
-
-        if kwargs.pop('evaluate', global_parameters.evaluate):
-            arg1, arg2 = sorted([arg1, arg2], key=default_sort_key)
-
-        if condition is None:
-            obj = Expr.__new__(cls, arg1, arg2)
-        else:
-            condition = _sympify(condition)
-            obj = Expr.__new__(cls, arg1, arg2, condition)
-        obj._condition = condition
-        return obj
-
     def expand(self, **hints):
         arg1 = self.args[0]
         arg2 = self.args[1]
@@ -550,9 +531,6 @@ class Covariance(Expr):
         e1 = Expectation(arg1*arg2, condition)
         e2 = Expectation(arg1, condition)*Expectation(arg2, condition)
         return e1 - e2
-
-    def _eval_rewrite_as_Probability(self, arg1, arg2, condition=None, **kwargs):
-        return self.rewrite(Expectation).rewrite(Probability)
 
     def _eval_rewrite_as_Integral(self, arg1, arg2, condition=None, **kwargs):
         return covariance(self.args[0], self.args[1], self._condition, evaluate=False)
