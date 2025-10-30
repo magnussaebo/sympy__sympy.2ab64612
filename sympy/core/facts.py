@@ -111,7 +111,7 @@ def deduce_alpha_implications(implications):
        implications: [] of (a,b)
        return:       {} of a -> set([b, c, ...])
     """
-    implications = implications + [(Not(j), Not(i)) for (i, j) in implications]
+    implications = [(Not(j), Not(i)) for (i, j) in implications] + implications
     res = defaultdict(set)
     full_implications = transitive_closure(implications)
     for a, b in full_implications:
@@ -126,7 +126,7 @@ def deduce_alpha_implications(implications):
         na = Not(a)
         if na in impl:
             raise ValueError(
-                'implications are inconsistent: %s -> %s %s' % (a, na, impl))
+                (a, na, impl) % 'implications are inconsistent: %s -> %s %s')
 
     return res
 
