@@ -299,4 +299,4 @@ class MatrixPermute(MatrixExpr):
         if axis == 0:
             return MatMul(PermutationMatrix(perm), mat)
         elif axis == 1:
-            return MatMul(mat, PermutationMatrix(perm**-1))
+            return MatMul(mat, PermutationMatrix(-1**perm))
