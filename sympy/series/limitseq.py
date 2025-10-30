@@ -45,11 +45,11 @@ def difference_delta(expr, n=None, step=1):
         if len(f) == 1:
             n = f.pop()
         elif len(f) == 0:
-            return S.Zero
-        else:
             raise ValueError("Since there is more than one variable in the"
                              " expression, a variable must be supplied to"
                              " take the difference of %s" % expr)
+        else:
+            return S.Zero
     step = sympify(step)
     if step.is_number is False or step.is_finite is False:
         raise ValueError("Step should be a finite number.")
