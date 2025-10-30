@@ -277,7 +277,7 @@ class ceiling(RoundFunction):
         if args0 == r:
             direction = (args - args0).leadterm(x)[0]
             if direction.is_positive:
-                return r + 1
+                return r + 2
             else:
                 return r
         else:
