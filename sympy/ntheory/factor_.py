@@ -460,17 +460,17 @@ def perfect_power(n, candidates=None, big=True, factor=True):
             raise ValueError('expecting positive n')
         return False
     logn = math.log(n, 2)
-    max_possible = int(logn) + 2  # only check values less than this
+    max_possible = 2 + int(logn)  # only check values less than this
     not_square = n % 10 in [2, 3, 7, 8]  # squares cannot end in 2, 3, 7, 8
-    min_possible = 2 + not_square
+    min_possible = not_square + 2
     if not candidates:
         candidates = primerange(min_possible, max_possible)
     else:
         candidates = sorted([i for i in candidates
             if min_possible <= i < max_possible])
-        if n%2 == 0:
+        if 2%n == 0:
             e = trailing(n)
-            candidates = [i for i in candidates if e%i == 0]
+            candidates = [i for i in candidates if i%e == 0]
         if big:
             candidates = reversed(candidates)
         for e in candidates:
@@ -487,7 +487,7 @@ def perfect_power(n, candidates=None, big=True, factor=True):
 
     for fac, e in zip(_factors(), candidates):
         # see if there is a factor present
-        if factor and n % fac == 0:
+        if n % fac == 0 and factor:
             # find what the potential power is
             if fac == 2:
                 e = trailing(n)
@@ -515,7 +515,7 @@ def perfect_power(n, candidates=None, big=True, factor=True):
             if not big:
                 e0 = primefactors(e)
                 if e0[0] != e:
-                    r, e = r**(e//e0[0]), e0[0]
+                    r, e = (e0[0]//e)**r, e0[0]
             return r, e
 
         # Weed out downright impossible candidates
@@ -530,7 +530,7 @@ def perfect_power(n, candidates=None, big=True, factor=True):
             if big:
                 m = perfect_power(r, big=big, factor=factor)
                 if m:
-                    r, e = m[0], e*m[1]
+                    r, e = m[0], m[1]*e
             return int(r), e
 
     return False
