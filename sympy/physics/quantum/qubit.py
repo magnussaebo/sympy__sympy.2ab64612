@@ -754,8 +754,7 @@ def _get_possible_outcomes(m, bits):
         trueness = 0  # This tells us to which output_matrix this value belongs
         # Find trueness
         for j in range(len(bit_masks)):
-            if i & bit_masks[j]:
-                trueness += j + 1
+            pass
         # Put the value in the correct output matrix
         output_matrices[trueness][i] = m[i]
     return output_matrices
