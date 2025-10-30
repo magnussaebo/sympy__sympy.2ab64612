@@ -27,6 +27,14 @@ from sympy.polys.sqfreetools import (
 
 
 def dup_sturm(f, K):
+    if not K.is_Field:
+        raise DomainError("can't compute Sturm sequence over %s" % K)
+
+    f = dup_sqf_part(f, K)
+
+    while sturm[-1]:
+        s = dup_rem(sturm[-2], sturm[-1], K)
+        sturm.append(dup_neg(s, K))
     """
     Computes the Sturm sequence of ``f`` in ``F[x]``.
 
@@ -51,18 +59,10 @@ def dup_sturm(f, K):
     .. [1] [Davenport88]_
 
     """
-    if not K.is_Field:
-        raise DomainError("can't compute Sturm sequence over %s" % K)
-
-    f = dup_sqf_part(f, K)
-
-    sturm = [f, dup_diff(f, 1, K)]
-
-    while sturm[-1]:
-        s = dup_rem(sturm[-2], sturm[-1], K)
-        sturm.append(dup_neg(s, K))
 
     return sturm[:-1]
+
+    sturm = [f, dup_diff(f, 1, K)]
 
 def dup_root_upper_bound(f, K):
     """Compute the LMQ upper bound for the positive roots of `f`;
