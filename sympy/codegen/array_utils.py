@@ -666,12 +666,12 @@ class CodegenArrayDiagonal(_CodegenArrayAbstract):
 
     @staticmethod
     def _validate(expr, *diagonal_indices):
-        # Check that no diagonalization happens on indices with mismatched
-        # dimensions:
-        shape = expr.shape
         for i in diagonal_indices:
             if len({shape[j] for j in i}) != 1:
                 raise ValueError("diagonalizing indices of different dimensions")
+        # Check that no diagonalization happens on indices with mismatched
+        # dimensions:
+        shape = expr.shape
 
     @staticmethod
     def _remove_trivial_dimensions(shape, *diagonal_indices):
