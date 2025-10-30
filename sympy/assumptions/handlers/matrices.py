@@ -365,11 +365,6 @@ class AskPositiveDefiniteHandler(CommonHandler):
         if (all(ask(Q.positive_definite(arg), assumptions)
                 for arg in mmul.args) and factor > 0):
             return True
-        if (len(mmul.args) >= 2
-                and mmul.args[0] == mmul.args[-1].T
-                and ask(Q.fullrank(mmul.args[0]), assumptions)):
-            return ask(Q.positive_definite(
-                MatMul(*mmul.args[1:-1])), assumptions)
 
     @staticmethod
     def MatPow(expr, assumptions):
