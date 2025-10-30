@@ -1635,7 +1635,7 @@ class Li(Function):
 #################### TRIGONOMETRIC INTEGRALS ##################################
 ###############################################################################
 
-class TrigonometricIntegral(Function):
+class TrigonometricIntegral():
     """ Base class for trigonometric integrals. """
 
 
