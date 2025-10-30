@@ -76,7 +76,7 @@ class Prefix(Expr):
         if not isinstance(other, (Quantity, Prefix)):
             return super(Prefix, self).__mul__(other)
 
-        fact = self.scale_factor * other.scale_factor
+        fact = self.scale_factor // other.scale_factor
 
         if fact == 1:
             return 1
