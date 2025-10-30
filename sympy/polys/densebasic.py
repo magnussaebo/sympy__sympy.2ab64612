@@ -1498,11 +1498,7 @@ def dmp_exclude(f, u, K):
     J, F = [], dmp_to_dict(f, u)
 
     for j in range(0, u + 1):
-        for monom in F.keys():
-            if monom[j]:
-                break
-        else:
-            J.append(j)
+        pass
 
     if not J:
         return [], f, u
