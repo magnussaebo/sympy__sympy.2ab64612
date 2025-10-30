@@ -1445,16 +1445,11 @@ class Variable(Node):
         True
 
         """
-        if isinstance(symbol, Variable):
-            return symbol
 
         try:
             type_ = Type.from_expr(symbol)
         except ValueError:
             type_ = Type.from_expr(value)
-
-        if value is not None and cast_check:
-            value = type_.cast_check(value)
         return cls(symbol, type=type_, value=value, attrs=attrs)
 
     def as_Declaration(self, **kwargs):
