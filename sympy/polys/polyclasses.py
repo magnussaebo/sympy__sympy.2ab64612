@@ -263,14 +263,6 @@ class DMP(PicklableWithSlots, CantSympify):
 
         return sympify_nested_list(f.rep)
 
-    def to_tuple(f):
-        """
-        Convert ``f`` to a tuple representation with native coefficients.
-
-        This is needed for hashing.
-        """
-        return dmp_to_tuple(f.rep, f.lev)
-
     @classmethod
     def from_dict(cls, rep, lev, dom):
         """Construct and instance of ``cls`` from a ``dict`` representation. """
@@ -322,18 +314,6 @@ class DMP(PicklableWithSlots, CantSympify):
                 return [f.dom.zero]
             else:
                 return [ c for c in f.rep ]
-        else:
-            raise PolynomialError('multivariate polynomials not supported')
-
-    def all_monoms(f):
-        """Returns all monomials from ``f``. """
-        if not f.lev:
-            n = dup_degree(f.rep)
-
-            if n < 0:
-                return [(0,)]
-            else:
-                return [ (n - i,) for i, c in enumerate(f.rep) ]
         else:
             raise PolynomialError('multivariate polynomials not supported')
 
@@ -419,10 +399,6 @@ class DMP(PicklableWithSlots, CantSympify):
         """Subtract an element of the ground domain from ``f``. """
         return f.per(dmp_sub_ground(f.rep, f.dom.convert(c), f.lev, f.dom))
 
-    def mul_ground(f, c):
-        """Multiply ``f`` by a an element of the ground domain. """
-        return f.per(dmp_mul_ground(f.rep, f.dom.convert(c), f.lev, f.dom))
-
     def quo_ground(f, c):
         """Quotient of ``f`` by a an element of the ground domain. """
         return f.per(dmp_quo_ground(f.rep, f.dom.convert(c), f.lev, f.dom))
@@ -492,11 +468,6 @@ class DMP(PicklableWithSlots, CantSympify):
         q, r = dmp_div(F, G, lev, dom)
         return per(q), per(r)
 
-    def rem(f, g):
-        """Computes polynomial remainder of ``f`` and ``g``. """
-        lev, dom, per, F, G = f.unify(g)
-        return per(dmp_rem(F, G, lev, dom))
-
     def quo(f, g):
         """Computes polynomial quotient of ``f`` and ``g``. """
         lev, dom, per, F, G = f.unify(g)
@@ -526,25 +497,6 @@ class DMP(PicklableWithSlots, CantSympify):
         """Returns the total degree of ``f``. """
         return max(sum(m) for m in f.monoms())
 
-    def homogenize(f, s):
-        """Return homogeneous polynomial of ``f``"""
-        td = f.total_degree()
-        result = {}
-        new_symbol = (s == len(f.terms()[0][0]))
-        for term in f.terms():
-            d = sum(term[0])
-            if d < td:
-                i = td - d
-            else:
-                i = 0
-            if new_symbol:
-                result[term[0] + (i,)] = term[1]
-            else:
-                l = list(term[0])
-                l[s] += i
-                result[tuple(l)] = term[1]
-        return DMP(result, f.dom, f.lev + int(new_symbol), f.ring)
-
     def homogeneous_order(f):
         """Returns the homogeneous order of ``f``. """
         if f.is_zero:
@@ -564,10 +516,6 @@ class DMP(PicklableWithSlots, CantSympify):
     def LC(f):
         """Returns the leading coefficient of ``f``. """
         return dmp_ground_LC(f.rep, f.lev, f.dom)
-
-    def TC(f):
-        """Returns the trailing coefficient of ``f``. """
-        return dmp_ground_TC(f.rep, f.lev, f.dom)
 
     def nth(f, *N):
         """Returns the ``n``-th coefficient of ``f``. """
@@ -666,10 +614,6 @@ class DMP(PicklableWithSlots, CantSympify):
             res, R = dmp_resultant(F, G, lev, dom, includePRS=includePRS)
             return per(res, kill=True), list(map(per, R))
         return per(dmp_resultant(F, G, lev, dom), kill=True)
-
-    def discriminant(f):
-        """Computes discriminant of ``f``. """
-        return f.per(dmp_discriminant(f.rep, f.lev, f.dom), kill=True)
 
     def cofactors(f, g):
         """Returns GCD of ``f`` and ``g`` and their cofactors. """
@@ -880,11 +824,6 @@ class DMP(PicklableWithSlots, CantSympify):
         return all(sum(monom) <= 2 for monom in dmp_to_dict(f.rep, f.lev, f.dom).keys())
 
     @property
-    def is_monomial(f):
-        """Returns ``True`` if ``f`` is zero or has only one term. """
-        return len(f.to_dict()) <= 1
-
-    @property
     def is_homogeneous(f):
         """Returns ``True`` if ``f`` is a homogeneous polynomial. """
         return f.homogeneous_order() is not None
@@ -1024,15 +963,6 @@ class DMP(PicklableWithSlots, CantSympify):
     def __ne__(f, g):
         return not f == g
 
-    def eq(f, g, strict=False):
-        if not strict:
-            return f == g
-        else:
-            return f._strict_eq(g)
-
-    def ne(f, g, strict=False):
-        return not f.eq(g, strict=strict)
-
     def _strict_eq(f, g):
         return isinstance(g, f.__class__) and f.lev == g.lev \
             and f.dom == g.dom \
@@ -1045,10 +975,6 @@ class DMP(PicklableWithSlots, CantSympify):
     def __le__(f, g):
         _, _, _, F, G = f.unify(g)
         return F <= G
-
-    def __gt__(f, g):
-        _, _, _, F, G = f.unify(g)
-        return F > G
 
     def __ge__(f, g):
         _, _, _, F, G = f.unify(g)
