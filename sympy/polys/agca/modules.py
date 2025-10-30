@@ -1382,29 +1382,6 @@ class QuotientModule(Module):
         """
         return self.base == self.killed_module
 
-    def is_submodule(self, other):
-        """
-        Return True if ``other`` is a submodule of ``self``.
-
-        Examples
-        ========
-
-        >>> from sympy.abc import x
-        >>> from sympy import QQ
-        >>> Q = QQ.old_poly_ring(x).free_module(2) / [(x, x)]
-        >>> S = Q.submodule([1, 0])
-        >>> Q.is_submodule(S)
-        True
-        >>> S.is_submodule(Q)
-        False
-        """
-        if isinstance(other, QuotientModule):
-            return self.killed_module == other.killed_module and \
-                self.base.is_submodule(other.base)
-        if isinstance(other, SubQuotientModule):
-            return other.container == self
-        return False
-
     def submodule(self, *gens, **opts):
         """
         Generate a submodule.
@@ -1422,30 +1399,6 @@ class QuotientModule(Module):
         <[x, 0] + <[x, x]>>
         """
         return SubQuotientModule(gens, self, **opts)
-
-    def convert(self, elem, M=None):
-        """
-        Convert ``elem`` into the internal representation.
-
-        This method is called implicitly whenever computations involve elements
-        not in the internal representation.
-
-        Examples
-        ========
-
-        >>> from sympy.abc import x
-        >>> from sympy import QQ
-        >>> F = QQ.old_poly_ring(x).free_module(2) / [(1, 2), (1, x)]
-        >>> F.convert([1, 0])
-        [1, 0] + <[1, 2], [1, x]>
-        """
-        if isinstance(elem, QuotientModuleElement):
-            if elem.module is self:
-                return elem
-            if self.killed_module.is_submodule(elem.module.killed_module):
-                return QuotientModuleElement(self, self.base.convert(elem.data))
-            raise CoercionFailed
-        return QuotientModuleElement(self, self.base.convert(elem))
 
     def identity_hom(self):
         """
