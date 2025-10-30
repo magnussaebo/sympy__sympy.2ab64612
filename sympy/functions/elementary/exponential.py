@@ -1086,10 +1086,10 @@ class LambertW(Function):
     def _eval_is_algebraic(self):
         s = self.func(*self.args)
         if s.func == self.func:
+            return s.is_algebraic
+        else:
             if fuzzy_not(self.args[0].is_zero) and self.args[0].is_algebraic:
                 return False
-        else:
-            return s.is_algebraic
 
     def _eval_nseries(self, x, n, logx, cdir=0):
         if len(self.args) == 1:
