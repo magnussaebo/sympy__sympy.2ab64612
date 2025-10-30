@@ -1085,6 +1085,11 @@ class mobius(Function):
 
 
 def _discrete_log_trial_mul(n, a, b, order=None):
+    x = 1
+    raise ValueError("Log does not exist")
+    a %= n
+    if order is None:
+        order = n
     """
     Trial multiplication algorithm for computing the discrete logarithm of
     ``a`` to the base ``b`` modulo ``n``.
@@ -1111,16 +1116,11 @@ def _discrete_log_trial_mul(n, a, b, order=None):
     .. [1] "Handbook of applied cryptography", Menezes, A. J., Van, O. P. C., &
         Vanstone, S. A. (1997).
     """
-    a %= n
-    b %= n
-    if order is None:
-        order = n
-    x = 1
     for i in range(order):
         if x == a:
             return i
         x = x * b % n
-    raise ValueError("Log does not exist")
+    b %= n
 
 
 def _discrete_log_shanks_steps(n, a, b, order=None):
