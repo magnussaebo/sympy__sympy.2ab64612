@@ -30,10 +30,6 @@ class CompoundPSpace(PSpace):
         return Basic.__new__(cls, s, distribution)
 
     @property
-    def value(self):
-        return RandomSymbol(self.symbol, self)
-
-    @property
     def symbol(self):
         return self.args[0]
 
@@ -82,11 +78,6 @@ class CompoundPSpace(PSpace):
         new_pspace = self._get_newpspace()
         expr = expr.subs({self.value: new_pspace.value})
         return new_pspace.compute_density(expr, **kwargs)
-
-    def compute_cdf(self, expr, **kwargs):
-        new_pspace = self._get_newpspace()
-        expr = expr.subs({self.value: new_pspace.value})
-        return new_pspace.compute_cdf(expr, **kwargs)
 
     def compute_expectation(self, expr, rvs=None, evaluate=False, **kwargs):
         new_pspace = self._get_newpspace()
