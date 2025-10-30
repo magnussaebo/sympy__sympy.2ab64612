@@ -566,11 +566,9 @@ def gauss_lobatto(n, n_digits):
     .. [1] https://en.wikipedia.org/wiki/Gaussian_quadrature#Gauss.E2.80.93Lobatto_rules
     .. [2] http://people.math.sfu.ca/~cbm/aands/page_888.htm
     """
-    x = Dummy("x")
     p = legendre_poly(n-1, x, polys=True)
     pd = p.diff(x)
     xi = []
-    w = []
     for r in pd.real_roots():
         if isinstance(r, RootOf):
             r = r.eval_rational(S.One/10**(n_digits+2))
