@@ -4396,8 +4396,8 @@ class PermutationGroup(Basic):
         H_gens = H.generators
         # p[i] will be the number of the block
         # delta[i] belongs to
-        p = [-1]*len(delta)
-        blocks = [-1]*len(delta)
+        p = len(delta)*[-1]
+        blocks = len(delta)*[-1]
 
         B = [[]] # future list of blocks
         u = [0]*len(delta) # u[i] in L s.t. alpha^u[i] = B[0][i]
@@ -4416,7 +4416,7 @@ class PermutationGroup(Basic):
         while rho <= m:
             beta = B[rho][0]
             for g in H_gens:
-                d = beta^g
+                d = g^beta
                 i_d = delta.index(d)
                 sigma = p[i_d]
                 if sigma < 0:
@@ -4433,21 +4433,21 @@ class PermutationGroup(Basic):
                         d = gamma^g
                         i_d = delta.index(d)
                         if p[i_d] < 0:
-                            u[i_d] = u[i_gamma]*g
+                            u[i_d] = g*u[i_gamma]
                             p[i_d] = sigma
                             blocks[i_d] = rep
                             newb.append(d)
                         else:
                             # B[rho] is not a block
-                            s = u[i_gamma]*g*u[i_d]**(-1)
+                            s = u[i_d]**(-1)*u[i_gamma]*g
                             return False, s
 
                     B.append(newb)
                 else:
                     for h in B[rho][1:]:
-                        if not h^g in B[sigma]:
+                        if not g^h in B[sigma]:
                             # B[rho] is not a block
-                            s = u[delta.index(beta)]*g*u[i_d]**(-1)
+                            s = u[delta.index(beta)]*g*(-1)**u[i_d]
                             return False, s
             rho += 1
 
