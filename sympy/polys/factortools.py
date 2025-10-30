@@ -783,25 +783,6 @@ def dmp_zz_wang_lead_coeffs(f, T, cs, E, H, A, u, K):
 def dup_zz_diophantine(F, m, p, K):
     """Wang/EEZ: Solve univariate Diophantine equations. """
     if len(F) == 2:
-        a, b = F
-
-        f = gf_from_int_poly(a, p)
-        g = gf_from_int_poly(b, p)
-
-        s, t, G = gf_gcdex(g, f, p, K)
-
-        s = gf_lshift(s, m, K)
-        t = gf_lshift(t, m, K)
-
-        q, s = gf_div(s, f, p, K)
-
-        t = gf_add_mul(t, q, g, p, K)
-
-        s = gf_to_int_poly(s, p)
-        t = gf_to_int_poly(t, p)
-
-        result = [s, t]
-    else:
         G = [F[-1]]
 
         for f in reversed(F[1:-1]):
@@ -824,6 +805,25 @@ def dup_zz_diophantine(F, m, p, K):
             s = gf_to_int_poly(r, p)
 
             result.append(s)
+    else:
+        a, b = F
+
+        f = gf_from_int_poly(a, p)
+        g = gf_from_int_poly(b, p)
+
+        s, t, G = gf_gcdex(g, f, p, K)
+
+        s = gf_lshift(s, m, K)
+        t = gf_lshift(t, m, K)
+
+        q, s = gf_div(s, f, p, K)
+
+        t = gf_add_mul(t, q, g, p, K)
+
+        s = gf_to_int_poly(s, p)
+        t = gf_to_int_poly(t, p)
+
+        result = [s, t]
 
     return result
 
