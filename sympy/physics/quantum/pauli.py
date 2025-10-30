@@ -659,9 +659,6 @@ def qsimplify_pauli(e):
 
                 x = nc.pop(0)
                 y = _qsimplify_pauli_product(curr, x)
-                c1, nc1 = y.args_cnc()
-                curr = Mul(*nc1)
-                c = c + c1
 
             nc_s.append(curr)
 
