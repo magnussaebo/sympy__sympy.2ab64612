@@ -713,11 +713,6 @@ def dmp_zz_collins_resultant(f, g, u, K):
         F = dmp_ground_trunc(f, p, u, K)
         G = dmp_ground_trunc(g, p, u, K)
 
-        try:
-            R = dmp_zz_modular_resultant(F, G, p, u, K)
-        except HomomorphismFailed:
-            continue
-
         if K.is_one(P):
             r = R
         else:
