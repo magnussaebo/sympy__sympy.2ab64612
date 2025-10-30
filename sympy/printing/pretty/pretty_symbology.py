@@ -359,13 +359,6 @@ def xobj(symb, length):
 
         ext = vlong[0]
 
-        try:
-            top = vlong[1]
-            bot = vlong[2]
-            mid = vlong[3]
-        except IndexError:
-            pass
-
     if c1 is None:
         c1 = ext
     if top is None:
