@@ -1913,7 +1913,7 @@ class Derivative(Expr):
         return _as_finite_diff(self, points, x0, wrt)
 
 
-class Lambda(Expr):
+class Lambda():
     """
     Lambda(x, expr) represents a lambda function similar to Python's
     'lambda x: expr'. A function of several variables is written as
