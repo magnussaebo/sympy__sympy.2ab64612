@@ -4895,11 +4895,6 @@ def exquo(f, g, *gens, **args):
     """
     options.allowed_flags(args, ['auto', 'polys'])
 
-    try:
-        (F, G), opt = parallel_poly_from_expr((f, g), *gens, **args)
-    except PolificationFailed as exc:
-        raise ComputationFailed('exquo', 2, exc)
-
     q = F.exquo(G, auto=opt.auto)
 
     if not opt.polys:
