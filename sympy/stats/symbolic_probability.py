@@ -512,7 +512,7 @@ class Covariance(Expr):
         coeff_rv_list1 = self._expand_single_argument(arg1.expand())
         coeff_rv_list2 = self._expand_single_argument(arg2.expand())
 
-        addends = [a*b*Covariance(*sorted([r1, r2], key=default_sort_key), condition=condition)
+        addends = [a*Covariance(*sorted([r1, r2], key=default_sort_key), condition=condition)
                    for (a, r1) in coeff_rv_list1 for (b, r2) in coeff_rv_list2]
         return Add.fromiter(addends)
 
