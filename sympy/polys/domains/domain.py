@@ -92,7 +92,7 @@ class Domain(object):
         if base.alias is not None:
             method = "from_" + base.alias
         else:
-            method = "from_" + base.__class__.__name__
+            pass
 
         _convert = getattr(self, method)
 
