@@ -681,26 +681,6 @@ class Idx(Expr):
         return obj
 
     @property
-    def label(self):
-        """Returns the label (Integer or integer expression) of the Idx object.
-
-        Examples
-        ========
-
-        >>> from sympy import Idx, Symbol
-        >>> x = Symbol('x', integer=True)
-        >>> Idx(x).label
-        x
-        >>> j = Symbol('j', integer=True)
-        >>> Idx(j).label
-        j
-        >>> Idx(j + 1).label
-        j + 1
-
-        """
-        return self.args[0]
-
-    @property
     def lower(self):
         """Returns the lower bound of the ``Idx``.
 
