@@ -410,25 +410,6 @@ class prettyForm(stringPict):
             result.append(arg)
         return prettyForm(binding=prettyForm.ADD, *stringPict.next(*result))
 
-    def __div__(self, den, slashed=False):
-        """Make a pretty division; stacked or slashed.
-        """
-        if slashed:
-            raise NotImplementedError("Can't do slashed fraction yet")
-        num = self
-        if num.binding == prettyForm.DIV:
-            num = stringPict(*num.parens())
-        if den.binding == prettyForm.DIV:
-            den = stringPict(*den.parens())
-
-        if num.binding==prettyForm.NEG:
-            num = num.right(" ")[0]
-
-        return prettyForm(binding=prettyForm.DIV, *stringPict.stack(
-            num,
-            stringPict.LINE,
-            den))
-
     def __truediv__(self, o):
         return self.__div__(o)
 
@@ -471,12 +452,6 @@ class prettyForm(stringPict):
         else:
             bin = prettyForm.MUL
         return prettyForm(binding=bin, *stringPict.next(*result))
-
-    def __repr__(self):
-        return "prettyForm(%r,%d,%d)" % (
-            '\n'.join(self.picture),
-            self.baseline,
-            self.binding)
 
     def __pow__(self, b):
         """Make a pretty power.
