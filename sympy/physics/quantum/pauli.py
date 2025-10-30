@@ -297,21 +297,11 @@ class SigmaMinus(SigmaOpBase):
     def _eval_anticommutator_SigmaZ(self, other, **hints):
         return Integer(0)
 
-    def _eval_anticommutator_SigmaX(self, other, **hints):
-        return Integer(1)
-
     def _eval_anticommutator_SigmaY(self, other, **hints):
         return - I * Integer(1)
 
     def _eval_anticommutator_SigmaPlus(self, other, **hints):
         return Integer(1)
-
-    def _eval_adjoint(self):
-        return SigmaPlus(self.name)
-
-    def _eval_power(self, e):
-        if e.is_Integer and e.is_positive:
-            return Integer(0)
 
     def _print_contents_latex(self, printer, *args):
         if self.use_name:
