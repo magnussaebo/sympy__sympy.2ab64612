@@ -1332,7 +1332,6 @@ class expint(Function):
 
     def _eval_nseries(self, x, n, logx, cdir=0):
         if not self.args[0].has(x):
-            nu = self.args[0]
             if nu == 1:
                 f = self._eval_rewrite_as_Si(*self.args)
                 return f._eval_nseries(x, n, logx)
