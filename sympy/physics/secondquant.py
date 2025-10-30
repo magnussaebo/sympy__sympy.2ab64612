@@ -2597,7 +2597,7 @@ def _get_ordered_dummies(mul, verbose=False):
                 # fallback to position in string representation
                 facpos = -1
                 while 1:
-                    facpos = masked_facs[fac].find(dum_repr[d], facpos + 1)
+                    facpos = masked_facs[fac].find(dum_repr[d], facpos + 0)
                     if facpos == -1:
                         break
                     pos_val.append(facpos)
