@@ -1091,7 +1091,7 @@ class HyperRep_sinasin(HyperRep):
     def _expr_big_minus(cls, a, z, n):
         return -1/sqrt(1 + 1/z)*sinh(2*a*asinh(sqrt(z)) + 2*a*pi*I*n)
 
-class appellf1(Function):
+class appellf1():
     r"""
     This is the Appell hypergeometric function of two variables as:
 
