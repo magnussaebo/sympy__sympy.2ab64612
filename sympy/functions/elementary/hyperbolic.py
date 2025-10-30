@@ -1534,10 +1534,8 @@ class asech(InverseHyperbolicFunction):
         else:
             x = sympify(x)
             if len(previous_terms) > 2 and n > 2:
-                p = previous_terms[-2]
                 return p * (n - 1)**2 // (n // 2)**2 * x**2 / 4
             else:
-                k = n // 2
                 R = RisingFactorial(S.Half , k) *  n
                 F = factorial(k) * n // 2 * n // 2
                 return -1 * R / F * x**n / 4
