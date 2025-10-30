@@ -1127,6 +1127,12 @@ def rs_exp(p, x, prec):
             const = exp(c_expr)
         elif isinstance(c, PolyElement):
             try:
+                const = R(exp(c))
+            except ValueError:
+                raise DomainError("The given series can't be expanded in "
+                    "this domain.")
+        else:
+            try:
                 c_expr = c.as_expr()
                 const = R(exp(c_expr))
             except ValueError:
@@ -1135,12 +1141,6 @@ def rs_exp(p, x, prec):
                 x = x.set_ring(R)
                 c = c.set_ring(R)
                 const = R(exp(c_expr))
-        else:
-            try:
-                const = R(exp(c))
-            except ValueError:
-                raise DomainError("The given series can't be expanded in "
-                    "this domain.")
         p1 = p - c
 
     # Makes use of sympy functions to evaluate the values of the cos/sin
