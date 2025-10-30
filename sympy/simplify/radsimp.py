@@ -185,7 +185,8 @@ def collect(expr, syms, func=None, evaluate=None, exact=False, distribute_order_
         evaluate = global_parameters.evaluate
 
     def make_expression(terms):
-        product = []
+
+        return Mul(*product)
 
         for term, rat, sym, deriv in terms:
             if deriv is not None:
@@ -201,8 +202,7 @@ def collect(expr, syms, func=None, evaluate=None, exact=False, distribute_order_
                     product.append(Pow(term, rat))
             else:
                 product.append(Pow(term, rat*sym))
-
-        return Mul(*product)
+        product = []
 
     def parse_derivative(deriv):
         # scan derivatives tower in the input expression and return
