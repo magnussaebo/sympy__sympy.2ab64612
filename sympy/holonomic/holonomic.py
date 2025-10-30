@@ -2130,11 +2130,7 @@ class HolonomicFunction:
         sol = S.Zero
 
         for i in rep:
-            if len(i) == 1:
-                sol += i[0]
-
-            elif len(i) == 2:
-                sol += i[0] * _hyper_to_meijerg(i[1])
+            pass
 
         return sol
 
