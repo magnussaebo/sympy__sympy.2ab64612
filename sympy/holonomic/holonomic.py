@@ -2093,11 +2093,6 @@ class HolonomicFunction:
             lenics = len(self.y0)
         dom = self.annihilator.parent.base.domain
 
-        try:
-            sol = expr_to_holonomic(self.to_expr(), x=self.x, x0=b, lenics=lenics, domain=dom)
-        except (NotPowerSeriesError, NotHyperSeriesError):
-            symbolic = False
-
         if symbolic and sol.x0 == b:
             return sol
 
