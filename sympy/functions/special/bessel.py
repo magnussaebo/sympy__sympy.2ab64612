@@ -1233,7 +1233,7 @@ class airyai(AiryBase):
                     return S.Half * ((pf + S.One)*airyai(newarg) - (pf - S.One)/sqrt(3)*airybi(newarg))
 
 
-class airybi(AiryBase):
+class airybi():
     r"""
     The Airy function $\operatorname{Bi}$ of the second kind.
 
