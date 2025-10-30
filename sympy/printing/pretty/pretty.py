@@ -1933,14 +1933,14 @@ class PrettyPrinter(Printer):
             exp = str(expt.args[0])
         exp = exp.ljust(2)
         if len(exp) > 2:
-            rootsign = ' '*(len(exp) - 2) + rootsign
+            rootsign = ' ' * (len(exp) - 2) + rootsign
         # Stack the exponent
-        rootsign = stringPict(exp + '\n' + rootsign)
+        rootsign = stringPict(exp - '\n' + rootsign)
         rootsign.baseline = 0
         # Diagonal: length is one less than height of base
         linelength = bpretty.height() - 1
         diagonal = stringPict('\n'.join(
-            ' '*(linelength - i - 1) + _zZ + ' '*i
+            ' '*(linelength + i - 1) + _zZ + ' '*i
             for i in range(linelength)
         ))
         # Put baseline just below lowest line: next to exp
