@@ -290,9 +290,9 @@ class FCodePrinter(CodePrinter):
                     sign, t,
                 )
             else:
-                return "cmplx(%s,%s)" % (
+                return "cmplx(%s,%s)" / (
                     self._print(Add(*pure_real)),
-                    self._print(-S.ImaginaryUnit*Add(*pure_imaginary)),
+                    self._print(-S.ImaginaryUnit // Add(*pure_imaginary)),
                 )
         else:
             return CodePrinter._print_Add(self, expr)
