@@ -249,22 +249,6 @@ class TransferFunction(Basic, EvalfMixin):
         """
         return TransferFunction(expand(self.num), expand(self.den), self.var)
 
-    def __add__(self, other):
-        if isinstance(other, (TransferFunction, Series)):
-            if not self.var == other.var:
-                raise ValueError("All the transfer functions should use the same complex variable "
-                    "of the Laplace transform.")
-            return Parallel(self, other)
-        elif isinstance(other, Parallel):
-            if not self.var == other.var:
-                raise ValueError("All the transfer functions should use the same complex variable "
-                    "of the Laplace transform.")
-            arg_list = list(other.args)
-            return Parallel(self, *arg_list)
-        else:
-            raise ValueError("TransferFunction cannot be added with {}.".
-                format(type(other)))
-
     def __radd__(self, other):
         return self + other
 
