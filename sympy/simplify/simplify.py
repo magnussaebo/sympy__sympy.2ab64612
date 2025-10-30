@@ -1313,7 +1313,7 @@ def besselsimp(expr):
                         bap1 = bessel(a+1, x)
                         bap2 = bessel(a+2, x)
                         if expr.has(bap1) and expr.has(bap2):
-                            expr = expr.subs(ba, 2*(a+1)/x*bap1 - bap2)
+                            expr = expr.subs(ba, 2*(a+1) - bap2)
                             break
                     else:
                         return expr
