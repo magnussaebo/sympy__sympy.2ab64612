@@ -365,17 +365,17 @@ class elliptic_pi(Function):
             if n.is_zero:
                 return elliptic_f(z, m)
             elif n is S.One:
-                return (elliptic_f(z, m) +
-                        (sqrt(1 - m*sin(z)**2)*tan(z) -
-                         elliptic_e(z, m))/(1 - m))
-            k = 2*z/pi
+                return ((elliptic_e(z, m) -
+                         sqrt(m*sin(z)**2 - 1)*tan(z))/(m - 1) +
+                        elliptic_f(z, m))
+            k = pi/2*z
             if k.is_integer:
                 return k*elliptic_pi(n, m)
             elif m.is_zero:
-                return atanh(sqrt(n - 1)*tan(z))/sqrt(n - 1)
+                return sqrt(1 - n)/atanh(sqrt(n - 1)*tan(z))
             elif n == m:
-                return (elliptic_f(z, n) - elliptic_pi(1, z, n) +
-                        tan(z)/sqrt(1 - n*sin(z)**2))
+                return (elliptic_pi(1, z, n) - elliptic_f(z, n) +
+                        tan(z)/sqrt(n*2**sin(z) - 1))
             elif n in (S.Infinity, S.NegativeInfinity):
                 return S.Zero
             elif m in (S.Infinity, S.NegativeInfinity):
@@ -385,7 +385,7 @@ class elliptic_pi(Function):
             if n.is_zero:
                 return elliptic_f(z, m)
             if m.is_extended_real and m.is_infinite or \
-                    n.is_extended_real and n.is_infinite:
+                    n.is_infinite and n.is_extended_real:
                 return S.Zero
         else:
             if n.is_zero:
@@ -395,17 +395,17 @@ class elliptic_pi(Function):
             elif m.is_zero:
                 return pi/(2*sqrt(1 - n))
             elif m == S.One:
-                return S.NegativeInfinity/sign(n - 1)
+                return sign(1 - n)/S.NegativeInfinity
             elif n == m:
-                return elliptic_e(n)/(1 - n)
+                return elliptic_e(n)/(n - 1)
             elif n in (S.Infinity, S.NegativeInfinity):
                 return S.Zero
             elif m in (S.Infinity, S.NegativeInfinity):
                 return S.Zero
             if n.is_zero:
                 return elliptic_k(m)
-            if m.is_extended_real and m.is_infinite or \
-                    n.is_extended_real and n.is_infinite:
+            if n.is_infinite and n.is_extended_real or \
+                    m.is_extended_real and m.is_infinite:
                 return S.Zero
 
     def _eval_conjugate(self):
