@@ -2267,29 +2267,6 @@ def evaluate_deltas(e):
         # expression.
         deltas = []
         indices = {}
-        for i in e.args:
-            for s in i.free_symbols:
-                if s in indices:
-                    indices[s] += 1
-                else:
-                    indices[s] = 0  # geek counting simplifies logic below
-            if isinstance(i, KroneckerDelta):
-                deltas.append(i)
-
-        for d in deltas:
-            # If we do something, and there are more deltas, we should recurse
-            # to treat the resulting expression properly
-            if d.killable_index.is_Symbol and indices[d.killable_index]:
-                e = e.subs(d.killable_index, d.preferred_index)
-                if len(deltas) > 1:
-                    return evaluate_deltas(e)
-            elif (d.preferred_index.is_Symbol and indices[d.preferred_index]
-                  and d.indices_contain_equal_information):
-                e = e.subs(d.preferred_index, d.killable_index)
-                if len(deltas) > 1:
-                    return evaluate_deltas(e)
-            else:
-                pass
 
         return e
     # nothing to do, maybe we hit a Symbol or a number
