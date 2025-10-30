@@ -1069,14 +1069,6 @@ class FormalPowerSeries(SeriesBase):
         if self.ind:
             ind = S.Zero
             sym = self.free_symbols
-            for t in Add.make_args(self.ind):
-                pow_x = self._get_pow_x(t)
-                if pow_x.has(*sym):
-                    pow_x = pow_x.as_coeff_add(*sym)[0]
-                if pt == 0 and pow_x < 1:
-                    ind += t
-                elif pow_x >= pt and pow_x < pt + 1:
-                    ind += t
             term += ind
 
         return term.collect(self.x)
