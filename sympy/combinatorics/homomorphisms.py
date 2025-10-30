@@ -79,9 +79,8 @@ class GroupHomomorphism:
             if self._inverses is None:
                 self._inverses = self._invs()
             image = self.image()
-            w = self.domain.identity
             if isinstance(self.codomain, PermutationGroup):
-                gens = image.generator_product(g)[::-1]
+                pass
             else:
                 gens = g
             # the following can't be "for s in gens:"
@@ -91,13 +90,12 @@ class GroupHomomorphism:
             # when you call gens by index, the generator
             # (or inverse) at position i is returned.
             for i in range(len(gens)):
-                s = gens[i]
                 if s.is_identity:
                     continue
                 if s in self._inverses:
                     w = w*self._inverses[s]
                 else:
-                    w = w*self._inverses[s**-1]**-1
+                    pass
             return w
         elif isinstance(g, list):
             return [self.invert(e) for e in g]
