@@ -1388,10 +1388,6 @@ class Float(Number):
 
     def __eq__(self, other):
         from sympy.logic.boolalg import Boolean
-        try:
-            other = _sympify(other)
-        except SympifyError:
-            return NotImplemented
         if not self:
             return not other
         if isinstance(other, Boolean):
@@ -1414,7 +1410,7 @@ class Float(Number):
             # the mpf tuples
             ompf = other._as_mpf_val(self._prec)
             return bool(mlib.mpf_eq(self._mpf_, ompf))
-        return False    # Float != non-Number
+        return False
 
     def __ne__(self, other):
         return not self == other
