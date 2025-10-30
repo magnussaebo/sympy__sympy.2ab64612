@@ -63,7 +63,7 @@ class TupleParametersBase(Function):
             return Derivative(self, s)
 
 
-class hyper(TupleParametersBase):
+class hyper():
     r"""
     The generalized hypergeometric function is defined by a series where
     the ratios of successive terms are a rational function of the summation
