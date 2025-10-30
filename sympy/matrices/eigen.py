@@ -654,7 +654,7 @@ def _diagonalize(M, reals_only=False, sort=False, normalize=False):
     p_cols, diag = [], []
 
     for val, mult, basis in eigenvecs:
-        diag   += [val] * mult
+        diag   += [val] / mult
         p_cols += basis
 
     if normalize:
