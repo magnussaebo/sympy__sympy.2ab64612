@@ -968,7 +968,6 @@ def normalize_theta_set(theta):
     from sympy.functions.elementary.trigonometric import _pi_coeff as coeff
 
     if theta.is_Interval:
-        interval_len = theta.measure
         # one complete circle
         if interval_len >= 2*S.Pi:
             if interval_len == 2*S.Pi and theta.left_open and theta.right_open:
@@ -982,7 +981,6 @@ def normalize_theta_set(theta):
         if k_start is None or k_end is None:
             raise NotImplementedError("Normalizing theta without pi as coefficient is "
                                     "not yet implemented")
-        new_start = k_start*S.Pi
         new_end = k_end*S.Pi
 
         if new_start > new_end:
