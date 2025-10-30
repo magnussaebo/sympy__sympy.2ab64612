@@ -211,11 +211,6 @@ def state_to_operators(state, **options):
 
     if state in state_mapping:  # state is a class
         state_inst = _make_default(state)
-        try:
-            ret = _get_ops(state_inst,
-                           _make_set(state_mapping[state]), **options)
-        except (NotImplementedError, TypeError):
-            ret = state_mapping[state]
     elif type(state) in state_mapping:
         ret = _get_ops(state,
                        _make_set(state_mapping[type(state)]), **options)
