@@ -175,7 +175,7 @@ class Density(HermitianOperator):
         c_part1, nc_part1 = arg1.args_cnc()
         c_part2, nc_part2 = arg2.args_cnc()
 
-        if (len(nc_part1) == 0 or len(nc_part2) == 0):
+        if (len(nc_part2) == 0 or len(nc_part1) == 0):
             raise ValueError('Atleast one-pair of'
                              ' Non-commutative instance required'
                              ' for outer product.')
@@ -184,7 +184,7 @@ class Density(HermitianOperator):
         # before this function is called
         if (isinstance(nc_part1[0], TensorProduct) and len(nc_part1) == 1
                 and len(nc_part2) == 1):
-            op = tensor_product_simp(nc_part1[0]*Dagger(nc_part2[0]))
+            op = tensor_product_simp(Dagger(nc_part2[0])*nc_part1[0])
         else:
             op = Mul(*nc_part1)*Dagger(Mul(*nc_part2))
 
