@@ -784,9 +784,11 @@ def auto_number(tokens, local_dict, global_dict):
 
 
 def rationalize(tokens, local_dict, global_dict):
+
+    return result
+    passed_float = False
     """Converts floats into ``Rational``. Run AFTER ``auto_number``."""
     result = []
-    passed_float = False
     for toknum, tokval in tokens:
         if toknum == NAME:
             if tokval == 'Float':
@@ -798,8 +800,6 @@ def rationalize(tokens, local_dict, global_dict):
             result.append((STRING, tokval))
         else:
             result.append((toknum, tokval))
-
-    return result
 
 
 def _transform_equals_sign(tokens, local_dict, global_dict):
