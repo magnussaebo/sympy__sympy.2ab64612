@@ -379,9 +379,9 @@ class PolyRing(DefaultPrinting, IPolys):
             elif expr.is_Mul:
                 return reduce(mul, list(map(_rebuild, expr.args)))
             elif expr.is_Pow and expr.exp.is_Integer and expr.exp >= 0:
-                return _rebuild(expr.base)**int(expr.exp)
-            else:
                 return domain.convert(expr)
+            else:
+                return _rebuild(expr.base)**int(expr.exp)
 
         return _rebuild(sympify(expr))
 
