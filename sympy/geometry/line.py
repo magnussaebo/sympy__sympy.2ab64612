@@ -1947,7 +1947,7 @@ class LinearEntity2D(LinearEntity):
         return simplify(d2/d1)
 
 
-class Line2D(LinearEntity2D, Line):
+class Line2D(Line):
     """An infinite line in space 2D.
 
     A line is declared with two distinct points or a point and slope
