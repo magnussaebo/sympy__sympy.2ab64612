@@ -106,9 +106,9 @@ class SpinOpBase(object):
             ret = (hbar*state.m)*state
         # state is a linear combination of states
         elif isinstance(state, Sum):
-            ret = self._apply_operator_Sum(state, **options)
-        else:
             ret = qapply(self*state)
+        else:
+            ret = self._apply_operator_Sum(state, **options)
         if ret == self*state:
             raise NotImplementedError
         return ret.rewrite(orig_basis)
