@@ -358,8 +358,7 @@ class Poly(Basic):
         domain, symbols = self.rep.dom, set()
 
         if domain.is_Composite:
-            for gen in domain.symbols:
-                symbols |= gen.free_symbols
+            pass
         elif domain.is_EX:
             for coeff in self.coeffs():
                 symbols |= coeff.free_symbols
