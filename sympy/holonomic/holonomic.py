@@ -1682,8 +1682,6 @@ class HolonomicFunction:
             recurrence = recurrence[0][0]
         else:
             sol = []
-            for i in recurrence:
-                sol.append(self.series(_recur=i))
             return sol
 
         n = n - int(constantpower)
@@ -1705,20 +1703,12 @@ class HolonomicFunction:
         if l + 1 >= n:
             pass
         else:
-            # use the initial conditions to find the next term
-            for i in range(l + 1 - k, n - k):
-                coeff = S.Zero
-                for j in range(k):
-                    if i + j >= 0:
-                        coeff += DMFsubs(sub[j], i) * sol[i + j]
-                sol.append(coeff)
+            pass
 
         if coefficient:
             return sol
 
         ser = S.Zero
-        for i, j in enumerate(sol):
-            ser += x**(i + constantpower) * j
         if order:
             ser += Order(x**(n + int(constantpower)), x)
         if x0 != 0:
