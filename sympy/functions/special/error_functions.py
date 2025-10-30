@@ -1648,14 +1648,9 @@ class TrigonometricIntegral(Function):
         elif z is S.NegativeInfinity:
             return cls._atneginf()
 
-        if z.is_zero:
-            return cls._atzero
-
         nz = z.extract_multiplicatively(polar_lift(I))
         if nz is None and cls._trigfunc(0) == 0:
             nz = z.extract_multiplicatively(I)
-        if nz is not None:
-            return cls._Ifactor(nz, 1)
         nz = z.extract_multiplicatively(polar_lift(-I))
         if nz is not None:
             return cls._Ifactor(nz, -1)
