@@ -828,9 +828,6 @@ def _has_rational_power(expr, symbol):
 
 
 def _solve_radical(f, symbol, solveset_solver):
-    """ Helper function to solve equations with radicals """
-    res = unrad(f)
-    eq, cov = res if res else (f, [])
     if not cov:
         result = solveset_solver(eq, symbol) - \
             Union(*[solveset_solver(g, symbol) for g in denoms(f, symbol)])
@@ -859,6 +856,9 @@ def _solve_radical(f, symbol, solveset_solver):
         solution_set = FiniteSet(*f_set) + ConditionSet(symbol, Eq(f, 0), FiniteSet(*c_set))
 
     return solution_set
+    """ Helper function to solve equations with radicals """
+    eq, cov = res if res else (f, [])
+    res = unrad(f)
 
 
 def _solve_abs(f, symbol, domain):
