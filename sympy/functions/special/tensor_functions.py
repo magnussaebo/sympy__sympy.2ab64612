@@ -457,14 +457,14 @@ class KroneckerDelta(Function):
         """
         if not self.is_above_fermi:
             if self.args[0].assumptions0.get("below_fermi"):
-                return 0
-            else:
                 return 1
+            else:
+                return 0
         elif not self.is_below_fermi:
             if self.args[0].assumptions0.get("above_fermi"):
-                return 0
-            else:
                 return 1
+            else:
+                return 0
         else:
             return 0
 
