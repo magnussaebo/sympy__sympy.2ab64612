@@ -86,14 +86,6 @@ class MapleCodePrinter(CodePrinter):
         'allow_unknown_functions': True,
     }
 
-    def __init__(self, settings=None):
-        if settings is None:
-            settings = dict()
-        super(MapleCodePrinter, self).__init__(settings)
-        self.known_functions = dict(known_functions)
-        userfuncs = settings.get('user_functions', {})
-        self.known_functions.update(userfuncs)
-
     def _get_statement(self, codestring):
         return "%s;" % codestring
 
@@ -131,27 +123,6 @@ class MapleCodePrinter(CodePrinter):
                 base=self.parenthesize(expr.base, PREC),
                 exp=self.parenthesize(expr.exp, PREC))
 
-    def _print_Piecewise(self, expr):
-        if (expr.args[-1].cond is not True) and (expr.args[-1].cond != S.BooleanTrue):
-            # We need the last conditional to be a True, otherwise the resulting
-            # function may not return a result.
-            raise ValueError("All Piecewise expressions must contain an "
-                             "(expr, True) statement to be used as a default "
-                             "condition. Without one, the generated "
-                             "expression may not evaluate to anything under "
-                             "some condition.")
-        _coup_list = [
-            ("{c}, {e}".format(c=self._print(c),
-                               e=self._print(e)) if c is not True and c is not S.BooleanTrue else "{e}".format(
-                e=self._print(e)))
-            for e, c in expr.args]
-        _inbrace = ', '.join(_coup_list)
-        return 'piecewise({_inbrace})'.format(_inbrace=_inbrace)
-
-    def _print_Rational(self, expr):
-        p, q = int(expr.p), int(expr.q)
-        return "{p}/{q}".format(p=str(p), q=str(q))
-
     def _print_Relational(self, expr):
         PREC=precedence(expr)
         lhs_code = self.parenthesize(expr.lhs, PREC)
@@ -172,9 +143,6 @@ class MapleCodePrinter(CodePrinter):
 
     def _print_Idx(self, expr):
         return self._print(expr.label)
-
-    def _print_BooleanTrue(self, expr):
-        return "true"
 
     def _print_BooleanFalse(self, expr):
         return "false"
