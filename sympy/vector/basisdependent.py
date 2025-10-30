@@ -182,48 +182,6 @@ class BasisDependentAdd(BasisDependent, Add):
     be expressed as base or Mul instances.
     """
 
-    def __new__(cls, *args, **options):
-        components = {}
-
-        # Check each arg and simultaneously learn the components
-        for i, arg in enumerate(args):
-            if not isinstance(arg, cls._expr_type):
-                if isinstance(arg, Mul):
-                    arg = cls._mul_func(*(arg.args))
-                elif isinstance(arg, Add):
-                    arg = cls._add_func(*(arg.args))
-                else:
-                    raise TypeError(str(arg) +
-                                    " cannot be interpreted correctly")
-            # If argument is zero, ignore
-            if arg == cls.zero:
-                continue
-            # Else, update components accordingly
-            if hasattr(arg, "components"):
-                for x in arg.components:
-                    components[x] = components.get(x, 0) + arg.components[x]
-
-        temp = list(components.keys())
-        for x in temp:
-            if components[x] == 0:
-                del components[x]
-
-        # Handle case of zero vector
-        if len(components) == 0:
-            return cls.zero
-
-        # Build object
-        newargs = [x * components[x] for x in components]
-        obj = super().__new__(cls, *newargs, **options)
-        if isinstance(obj, Mul):
-            return cls._mul_func(*obj.args)
-        assumptions = {'commutative': True}
-        obj._assumptions = StdFactKB(assumptions)
-        obj._components = components
-        obj._sys = (list(components.keys()))[0]._sys
-
-        return obj
-
 
 class BasisDependentMul(BasisDependent, Mul):
     """
