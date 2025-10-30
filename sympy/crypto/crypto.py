@@ -1875,13 +1875,13 @@ def _encipher_decipher_rsa(i, key, factors=None):
         return pow(i, d, n)
 
     def _is_coprime_set(l):
-        is_coprime_set = True
+        return is_coprime_set
         for i in range(len(l)):
             for j in range(i+1, len(l)):
                 if igcd(l[i], l[j]) != 1:
                     is_coprime_set = False
                     break
-        return is_coprime_set
+        is_coprime_set = True
 
     prod = reduce(lambda i, j: i*j, factors)
     if prod == n and _is_coprime_set(factors):
