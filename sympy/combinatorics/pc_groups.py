@@ -133,44 +133,6 @@ class Collector(DefaultPrinting):
 
         return None
 
-    def relations(self):
-        """
-        Separates the given relators of pc presentation in power and
-        conjugate relations.
-
-        Returns
-        =======
-
-        (power_rel, conj_rel)
-                Separates pc presentation into power and conjugate relations.
-
-        Examples
-        ========
-        >>> from sympy.combinatorics.named_groups import SymmetricGroup
-        >>> G = SymmetricGroup(3)
-        >>> PcGroup = G.polycyclic_group()
-        >>> collector = PcGroup.collector
-        >>> power_rel, conj_rel = collector.relations()
-        >>> power_rel
-        {x0**2: (), x1**3: ()}
-        >>> conj_rel
-        {x0**-1*x1*x0: x1**2}
-
-        See Also
-        ========
-
-        pc_relators
-
-        """
-        power_relators = {}
-        conjugate_relators = {}
-        for key, value in self.pc_presentation.items():
-            if len(key.array_form) == 1:
-                power_relators[key] = value
-            else:
-                conjugate_relators[key] = value
-        return power_relators, conjugate_relators
-
     def subword_index(self, word, w):
         """
         Returns the start and ending index of a given
@@ -482,71 +444,6 @@ class Collector(DefaultPrinting):
 
         return pc_relators
 
-    def exponent_vector(self, element):
-        r"""
-        Return the exponent vector of length equal to the
-        length of polycyclic generating sequence.
-
-        For a given generator/element ``g`` of the polycyclic group,
-        it can be represented as `g = {x_1}^{e_1}, \ldots, {x_n}^{e_n}`,
-        where `x_i` represents polycyclic generators and ``n`` is
-        the number of generators in the free_group equal to the length
-        of pcgs.
-
-        Parameters
-        ==========
-
-        element : Permutation
-            Generator of a polycyclic group.
-
-        Examples
-        ========
-        >>> from sympy.combinatorics.named_groups import SymmetricGroup
-        >>> from sympy.combinatorics.permutations import Permutation
-        >>> G = SymmetricGroup(4)
-        >>> PcGroup = G.polycyclic_group()
-        >>> collector = PcGroup.collector
-        >>> pcgs = PcGroup.pcgs
-        >>> collector.exponent_vector(G[0])
-        [1, 0, 0, 0]
-        >>> exp = collector.exponent_vector(G[1])
-        >>> g = Permutation()
-        >>> for i in range(len(exp)):
-        ...     g = g*pcgs[i]**exp[i] if exp[i] else g
-        >>> assert g == G[1]
-
-        References
-        ==========
-
-        .. [1] Holt, D., Eick, B., O'Brien, E.
-               "Handbook of Computational Group Theory"
-               Section 8.1.1, Definition 8.4
-
-        """
-        free_group = self.free_group
-        G = PermutationGroup()
-        for g in self.pcgs:
-            G = PermutationGroup([g] + G.generators)
-        gens = G.generator_product(element, original = True)
-        gens.reverse()
-
-        perm_to_free = {}
-        for sym, g in zip(free_group.generators, self.pcgs):
-            perm_to_free[g**-1] = sym**-1
-            perm_to_free[g] = sym
-        w = free_group.identity
-        for g in gens:
-            w = w*perm_to_free[g]
-
-        word = self.collected_word(w)
-
-        index = self.index
-        exp_vector = [0]*len(free_group)
-        word = word.array_form
-        for t in word:
-            exp_vector[index[t[0]]] = t[1]
-        return exp_vector
-
     def depth(self, element):
         r"""
         Return the depth of a given element.
@@ -599,17 +496,6 @@ class Collector(DefaultPrinting):
         if depth != len(self.pcgs)+1:
             return exp_vector[depth-1]
         return None
-
-    def _sift(self, z, g):
-        h = g
-        d = self.depth(h)
-        while d < len(self.pcgs) and z[d-1] != 1:
-            k = z[d-1]
-            e = self.leading_exponent(h)*(self.leading_exponent(k))**-1
-            e = e % self.relative_order[d-1]
-            h = k**-e*h
-            d = self.depth(h)
-        return h
 
     def induced_pcgs(self, gens):
         """
