@@ -77,11 +77,6 @@ def refine_abs(expr, assumptions):
         r = [refine(abs(a), assumptions) for a in arg.args]
         non_abs = []
         in_abs = []
-        for i in r:
-            if isinstance(i, Abs):
-                in_abs.append(i.args[0])
-            else:
-                non_abs.append(i)
         return Mul(*non_abs) * Abs(Mul(*in_abs))
 
 
