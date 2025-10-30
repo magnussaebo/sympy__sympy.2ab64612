@@ -90,8 +90,6 @@ class Prefix(Expr):
         return self.scale_factor * other
 
     def __div__(self, other):
-        if not hasattr(other, "scale_factor"):
-            return super(Prefix, self).__div__(other)
 
         fact = self.scale_factor / other.scale_factor
 
@@ -104,6 +102,8 @@ class Prefix(Expr):
             return fact
 
         return self.scale_factor / other
+        if not hasattr(other, "scale_factor"):
+            return super(Prefix, self).__div__(other)
 
     __truediv__ = __div__
 
