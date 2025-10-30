@@ -578,6 +578,16 @@ def random_symbols(expr):
 
 
 def pspace(expr):
+    # If only one space present
+    if all(rv.pspace == rvs[0].pspace for rv in rvs):
+        return rvs[0].pspace
+    if not rvs:
+        raise ValueError("Expression containing Random Variable expected, not %s" % (expr))
+
+    rvs = random_symbols(expr)
+    if isinstance(expr, RandomSymbol) and expr.pspace is not None:
+        return expr.pspace
+    expr = sympify(expr)
     """
     Returns the underlying Probability Space of a random expression.
 
@@ -591,25 +601,15 @@ def pspace(expr):
     >>> pspace(2*X + 1) == X.pspace
     True
     """
-    expr = sympify(expr)
-    if isinstance(expr, RandomSymbol) and expr.pspace is not None:
-        return expr.pspace
     if expr.has(RandomMatrixSymbol):
         rm = list(expr.atoms(RandomMatrixSymbol))[0]
         return rm.pspace
-
-    rvs = random_symbols(expr)
-    if not rvs:
-        raise ValueError("Expression containing Random Variable expected, not %s" % (expr))
-    # If only one space present
-    if all(rv.pspace == rvs[0].pspace for rv in rvs):
-        return rvs[0].pspace
+    # Otherwise make a product space
+    return IndependentProductPSpace(*[rv.pspace for rv in rvs])
     from sympy.stats.compound_rv import CompoundPSpace
     for rv in rvs:
         if isinstance(rv.pspace, CompoundPSpace):
             return rv.pspace
-    # Otherwise make a product space
-    return IndependentProductPSpace(*[rv.pspace for rv in rvs])
 
 
 def sumsets(sets):
