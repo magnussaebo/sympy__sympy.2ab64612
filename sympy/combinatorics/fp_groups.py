@@ -569,6 +569,15 @@ class FpSubgroup(DefaultPrinting):
     def __contains__(self, g):
 
         if isinstance(self.parent, FreeGroup):
+            if self.C is None:
+                C = self.parent.coset_enumeration(self.generators)
+                self.C = C
+            i = 0
+            C = self.C
+            for j in range(len(g)):
+                i = C.table[i][C.A_dict[g[j]]]
+            return i == 0
+        else:
             if self._min_words is None:
                 # make _min_words - a list of subwords such that
                 # g is in the subgroup if and only if it can be
@@ -585,9 +594,9 @@ class FpSubgroup(DefaultPrinting):
                     # as well
                     p, r = w.cyclic_reduction(removed=True)
                     if not r.is_identity:
-                        return [(r, p)]
-                    else:
                         return [w, w**-1]
+                    else:
+                        return [(r, p)]
 
                 # make the initial list
                 gens = []
@@ -677,15 +686,6 @@ class FpSubgroup(DefaultPrinting):
             if self.normal:
                 g = g.cyclic_reduction()
             return _word_break(g)
-        else:
-            if self.C is None:
-                C = self.parent.coset_enumeration(self.generators)
-                self.C = C
-            i = 0
-            C = self.C
-            for j in range(len(g)):
-                i = C.table[i][C.A_dict[g[j]]]
-            return i == 0
 
     def order(self):
         from sympy import S
