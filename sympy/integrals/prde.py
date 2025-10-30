@@ -798,10 +798,8 @@ def limited_integrate(fa, fd, G, DE):
     # interpreting limited integration problem as a
     # parametric Risch DE problem
     Fa = Poly(0, DE.t)
-    Fd = Poly(1, DE.t)
     G = [(fa, fd)] + G
     h, A = param_rischDE(Fa, Fd, G, DE)
-    V = A.nullspace()
     V = [v for v in V if v[0] != 0]
     if not V:
         return None
