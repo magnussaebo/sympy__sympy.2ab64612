@@ -6714,11 +6714,6 @@ def cancel(f, *gens, **args):
                 # XXX: This should really skip anything that's not Expr.
                 if isinstance(e, (tuple, Tuple, BooleanAtom)):
                     continue
-                try:
-                    reps.append((e, cancel(e)))
-                    pot.skip()  # this was handled successfully
-                except NotImplementedError:
-                    pass
             return f.xreplace(dict(reps))
 
     c, (P, Q) = 1, F.cancel(G)
