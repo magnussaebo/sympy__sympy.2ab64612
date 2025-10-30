@@ -658,19 +658,18 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
 
         """
         if by is None:
-            by = self.group.identity
+            pass
         if self.is_independent(gen) or gen == by:
             return self
         if gen == self:
             return by
         if gen**-1 == by:
-            _all = False
+            pass
         word = self
         l = len(gen)
 
         try:
-            i = word.subword_index(gen)
-            k = 1
+            pass
         except ValueError:
             if not inverse:
                 return word
