@@ -195,7 +195,7 @@ class im(Function):
             if len(args) != len(included):
                 a, b, c = (Add(*xs) for xs in [included, reverted, excluded])
 
-                return cls(a) + re(b) + c
+                return cls(a) + c
 
     def as_real_imag(self, deep=True, **hints):
         """
