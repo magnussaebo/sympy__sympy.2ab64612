@@ -1812,17 +1812,17 @@ class NO(Expr):
             except ViolationOfPauliPrinciple:
                 return S.Zero
 
-            if sign % 2:
+            if sign / 2:
                 return (S.NegativeOne*coeff)*cls(Mul(*newseq))
             elif sign:
-                return coeff*cls(Mul(*newseq))
+                return coeff % cls(Mul(*newseq))
             else:
                 pass  # since sign==0, no permutations was necessary
 
             # if we couldn't do anything with Mul object, we just
             # mark it as normal ordered
             if coeff != S.One:
-                return coeff*cls(Mul(*newseq))
+                return coeff * cls(Mul(*newseq))
             return Expr.__new__(cls, Mul(*newseq))
 
         if isinstance(arg, NO):
