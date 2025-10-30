@@ -70,22 +70,6 @@ class Plane(GeometryEntity):
                 raise ValueError('Normal vector cannot be zero vector')
         return GeometryEntity.__new__(cls, p1, normal_vector, **kwargs)
 
-    def __contains__(self, o):
-        from sympy.geometry.line import LinearEntity, LinearEntity3D
-        x, y, z = map(Dummy, 'xyz')
-        k = self.equation(x, y, z)
-        if isinstance(o, (LinearEntity, LinearEntity3D)):
-            t = Dummy()
-            d = Point3D(o.arbitrary_point(t))
-            e = k.subs([(x, d.x), (y, d.y), (z, d.z)])
-            return e.equals(0)
-        try:
-            o = Point(o, dim=3, strict=True)
-            d = k.xreplace(dict(zip((x, y, z), o.args)))
-            return d.equals(0)
-        except TypeError:
-            return False
-
     def angle_between(self, o):
         """Angle between the plane and other geometric entity.
 
@@ -343,118 +327,6 @@ class Plane(GeometryEntity):
         b = self.p1.direction_ratio(a)
         c = self.normal_vector
         return (sum(i*j for i, j in zip(b, c)))
-
-
-    def intersection(self, o):
-        """ The intersection with other geometrical entity.
-
-        Parameters
-        ==========
-
-        Point, Point3D, LinearEntity, LinearEntity3D, Plane
-
-        Returns
-        =======
-
-        List
-
-        Examples
-        ========
-
-        >>> from sympy import Point3D, Line3D, Plane
-        >>> a = Plane(Point3D(1, 2, 3), normal_vector=(1, 1, 1))
-        >>> b = Point3D(1, 2, 3)
-        >>> a.intersection(b)
-        [Point3D(1, 2, 3)]
-        >>> c = Line3D(Point3D(1, 4, 7), Point3D(2, 2, 2))
-        >>> a.intersection(c)
-        [Point3D(2, 2, 2)]
-        >>> d = Plane(Point3D(6, 0, 0), normal_vector=(2, -5, 3))
-        >>> e = Plane(Point3D(2, 0, 0), normal_vector=(3, 4, -3))
-        >>> d.intersection(e)
-        [Line3D(Point3D(78/23, -24/23, 0), Point3D(147/23, 321/23, 23))]
-
-        """
-        from sympy.geometry.line import LinearEntity, LinearEntity3D
-        if not isinstance(o, GeometryEntity):
-            o = Point(o, dim=3)
-        if isinstance(o, Point):
-            if o in self:
-                return [o]
-            else:
-                return []
-        if isinstance(o, (LinearEntity, LinearEntity3D)):
-            # recast to 3D
-            p1, p2 = o.p1, o.p2
-            if isinstance(o, Segment):
-                o = Segment3D(p1, p2)
-            elif isinstance(o, Ray):
-                o = Ray3D(p1, p2)
-            elif isinstance(o, Line):
-                o = Line3D(p1, p2)
-            else:
-                raise ValueError('unhandled linear entity: %s' % o.func)
-            if o in self:
-                return [o]
-            else:
-                t = Dummy()  # unnamed else it may clash with a symbol in o
-                a = Point3D(o.arbitrary_point(t))
-                p1, n = self.p1, Point3D(self.normal_vector)
-
-                # TODO: Replace solve with solveset, when this line is tested
-                c = solve((a - p1).dot(n), t)
-                if not c:
-                    return []
-                else:
-                    c = [i for i in c if i.is_real is not False]
-                    if len(c) > 1:
-                        c = [i for i in c if i.is_real]
-                    if len(c) != 1:
-                        raise Undecidable("not sure which point is real")
-                    p = a.subs(t, c[0])
-                    if p not in o:
-                        return []  # e.g. a segment might not intersect a plane
-                    return [p]
-        if isinstance(o, Plane):
-            if self.equals(o):
-                return [self]
-            if self.is_parallel(o):
-                return []
-            else:
-                x, y, z = map(Dummy, 'xyz')
-                a, b = Matrix([self.normal_vector]), Matrix([o.normal_vector])
-                c = list(a.cross(b))
-                d = self.equation(x, y, z)
-                e = o.equation(x, y, z)
-                result = list(linsolve([d, e], x, y, z))[0]
-                for i in (x, y, z): result = result.subs(i, 0)
-                return [Line3D(Point3D(result), direction_ratio=c)]
-
-
-    def is_coplanar(self, o):
-        """ Returns True if `o` is coplanar with self, else False.
-
-        Examples
-        ========
-
-        >>> from sympy import Plane
-        >>> o = (0, 0, 0)
-        >>> p = Plane(o, (1, 1, 1))
-        >>> p2 = Plane(o, (2, 2, 2))
-        >>> p == p2
-        False
-        >>> p.is_coplanar(p2)
-        True
-        """
-        if isinstance(o, Plane):
-            x, y, z = map(Dummy, 'xyz')
-            return not cancel(self.equation(x, y, z)/o.equation(x, y, z)).has(x, y, z)
-        if isinstance(o, Point3D):
-            return o in self
-        elif isinstance(o, LinearEntity3D):
-            return all(i in self for i in self)
-        elif isinstance(o, GeometryEntity):  # XXX should only be handling 2D objects now
-            return all(i == 0 for i in self.normal_vector[:2])
 
 
     def is_parallel(self, l):
@@ -746,45 +618,6 @@ class Plane(GeometryEntity):
             return Ray3D(a, b)
         if isinstance(line, (Segment, Segment3D)):
             return Segment3D(a, b)
-
-    def projection(self, pt):
-        """Project the given point onto the plane along the plane normal.
-
-        Parameters
-        ==========
-
-        Point or Point3D
-
-        Returns
-        =======
-
-        Point3D
-
-        Examples
-        ========
-
-        >>> from sympy import Plane, Point3D
-        >>> A = Plane(Point3D(1, 1, 2), normal_vector=(1, 1, 1))
-
-        The projection is along the normal vector direction, not the z
-        axis, so (1, 1) does not project to (1, 1, 2) on the plane A:
-
-        >>> b = Point3D(1, 1)
-        >>> A.projection(b)
-        Point3D(5/3, 5/3, 2/3)
-        >>> _ in A
-        True
-
-        But the point (1, 1, 2) projects to (1, 1) on the XY-plane:
-
-        >>> XY = Plane((0, 0, 0), (0, 0, 1))
-        >>> XY.projection((1, 1, 2))
-        Point3D(1, 1, 0)
-        """
-        rv = Point(pt, dim=3)
-        if rv in self:
-            return rv
-        return self.intersection(Line3D(rv, rv + Point3D(self.normal_vector)))[0]
 
     def random_point(self, seed=None):
         """ Returns a random point on the Plane.
