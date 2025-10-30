@@ -1000,7 +1000,7 @@ class InverseHyperbolicFunction(Function):
     pass
 
 
-class asinh(InverseHyperbolicFunction):
+class asinh():
     """
     The inverse hyperbolic sine function.
 
