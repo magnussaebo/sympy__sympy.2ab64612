@@ -337,92 +337,6 @@ class PermutationGroup(Basic):
             for i in range(n):
                 self.random_pr(_random_prec=_random_prec_n[i])
 
-    def _union_find_merge(self, first, second, ranks, parents, not_rep):
-        """Merges two classes in a union-find data structure.
-
-        Used in the implementation of Atkinson's algorithm as suggested in [1],
-        pp. 83-87. The class merging process uses union by rank as an
-        optimization. ([7])
-
-        Notes
-        =====
-
-        THIS FUNCTION HAS SIDE EFFECTS: the list of class representatives,
-        ``parents``, the list of class sizes, ``ranks``, and the list of
-        elements that are not representatives, ``not_rep``, are changed due to
-        class merging.
-
-        See Also
-        ========
-
-        minimal_block, _union_find_rep
-
-        References
-        ==========
-
-        .. [1] Holt, D., Eick, B., O'Brien, E.
-               "Handbook of computational group theory"
-
-        .. [7] http://www.algorithmist.com/index.php/Union_Find
-
-        """
-        rep_first = self._union_find_rep(first, parents)
-        rep_second = self._union_find_rep(second, parents)
-        if rep_first != rep_second:
-            # union by rank
-            if ranks[rep_first] >= ranks[rep_second]:
-                new_1, new_2 = rep_first, rep_second
-            else:
-                new_1, new_2 = rep_second, rep_first
-            total_rank = ranks[new_1] + ranks[new_2]
-            if total_rank > self.max_div:
-                return -1
-            parents[new_2] = new_1
-            ranks[new_1] = total_rank
-            not_rep.append(new_2)
-            return 1
-        return 0
-
-    def _union_find_rep(self, num, parents):
-        """Find representative of a class in a union-find data structure.
-
-        Used in the implementation of Atkinson's algorithm as suggested in [1],
-        pp. 83-87. After the representative of the class to which ``num``
-        belongs is found, path compression is performed as an optimization
-        ([7]).
-
-        Notes
-        =====
-
-        THIS FUNCTION HAS SIDE EFFECTS: the list of class representatives,
-        ``parents``, is altered due to path compression.
-
-        See Also
-        ========
-
-        minimal_block, _union_find_merge
-
-        References
-        ==========
-
-        .. [1] Holt, D., Eick, B., O'Brien, E.
-               "Handbook of computational group theory"
-
-        .. [7] http://www.algorithmist.com/index.php/Union_Find
-
-        """
-        rep, parent = num, parents[num]
-        while parent != rep:
-            rep = parent
-            parent = parents[rep]
-        # path compression
-        temp, parent = num, parents[num]
-        while parent != rep:
-            parents[temp] = rep
-            temp = parent
-            parent = parents[temp]
-        return rep
-
     @property
     def base(self):
         """Return a base from the Schreier-Sims algorithm.
@@ -1178,47 +1092,6 @@ class PermutationGroup(Basic):
         factors = [tr[i][factors[i]] for i in range(len(base))]
         return factors
 
-    def generator_product(self, g, original=False):
-        '''
-        Return a list of strong generators `[s1, ..., sn]`
-        s.t `g = sn*...*s1`. If `original=True`, make the list
-        contain only the original group generators
-
-        '''
-        product = []
-        if g.is_identity:
-            return []
-        if g in self.strong_gens:
-            if not original or g in self.generators:
-                return [g]
-            else:
-                slp = self._strong_gens_slp[g]
-                for s in slp:
-                    product.extend(self.generator_product(s, original=True))
-                return product
-        elif g**-1 in self.strong_gens:
-            g = g**-1
-            if not original or g in self.generators:
-                return [g**-1]
-            else:
-                slp = self._strong_gens_slp[g]
-                for s in slp:
-                    product.extend(self.generator_product(s, original=True))
-                l = len(product)
-                product = [product[l-i-1]**-1 for i in range(l)]
-                return product
-
-        f = self.coset_factor(g, True)
-        for i, j in enumerate(f):
-            slp = self._transversal_slp[i][j]
-            for s in slp:
-                if not original:
-                    product.append(self.strong_gens[s])
-                else:
-                    s = self.strong_gens[s]
-                    product.extend(self.generator_product(s, original=True))
-        return product
-
     def coset_rank(self, g):
         """rank using Schreier-Sims representation
 
@@ -1402,51 +1275,6 @@ class PermutationGroup(Basic):
             current = next
             next = next.derived_subgroup()
         return res
-
-    def derived_subgroup(self):
-        r"""Compute the derived subgroup.
-
-        The derived subgroup, or commutator subgroup is the subgroup generated
-        by all commutators `[g, h] = hgh^{-1}g^{-1}` for `g, h\in G` ; it is
-        equal to the normal closure of the set of commutators of the generators
-        ([1], p.28, [11]).
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics import Permutation
-        >>> from sympy.combinatorics.perm_groups import PermutationGroup
-        >>> a = Permutation([1, 0, 2, 4, 3])
-        >>> b = Permutation([0, 1, 3, 2, 4])
-        >>> G = PermutationGroup([a, b])
-        >>> C = G.derived_subgroup()
-        >>> list(C.generate(af=True))
-        [[0, 1, 2, 3, 4], [0, 1, 3, 4, 2], [0, 1, 4, 2, 3]]
-
-        See Also
-        ========
-
-        derived_series
-
-        """
-        r = self._r
-        gens = [p._array_form for p in self.generators]
-        set_commutators = set()
-        degree = self._degree
-        rng = list(range(degree))
-        for i in range(r):
-            for j in range(r):
-                p1 = gens[i]
-                p2 = gens[j]
-                c = list(range(degree))
-                for k in rng:
-                    c[p2[p1[k]]] = p1[p2[k]]
-                ct = tuple(c)
-                if not ct in set_commutators:
-                    set_commutators.add(ct)
-        cms = [_af_new(p) for p in set_commutators]
-        G2 = self.normal_closure(cms)
-        return G2
 
     def generate(self, method="coset", af=False):
         """Return iterator to generate the elements of the group
@@ -1832,60 +1660,6 @@ class PermutationGroup(Basic):
                 inv.extend(pows)
         inv.sort()
         return inv
-
-    def is_elementary(self, p):
-        """Return ``True`` if the group is elementary abelian. An elementary
-        abelian group is a finite abelian group, where every nontrivial
-        element has order `p`, where `p` is a prime.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics import Permutation
-        >>> from sympy.combinatorics.perm_groups import PermutationGroup
-        >>> a = Permutation([0, 2, 1])
-        >>> G = PermutationGroup([a])
-        >>> G.is_elementary(2)
-        True
-        >>> a = Permutation([0, 2, 1, 3])
-        >>> b = Permutation([3, 1, 2, 0])
-        >>> G = PermutationGroup([a, b])
-        >>> G.is_elementary(2)
-        True
-        >>> G.is_elementary(3)
-        False
-
-        """
-        return self.is_abelian and all(g.order() == p for g in self.generators)
-
-    def _eval_is_alt_sym_naive(self, only_sym=False, only_alt=False):
-        """A naive test using the group order."""
-        if only_sym and only_alt:
-            raise ValueError(
-                "Both {} and {} cannot be set to True"
-                .format(only_sym, only_alt))
-
-        n = self.degree
-        sym_order = 1
-        for i in range(2, n+1):
-            sym_order *= i
-        order = self.order()
-
-        if order == sym_order:
-            self._is_sym = True
-            self._is_alt = False
-            if only_alt:
-                return False
-            return True
-
-        elif 2*order == sym_order:
-            self._is_sym = False
-            self._is_alt = True
-            if only_sym:
-                return False
-            return True
-
-        return False
 
     def _eval_is_alt_sym_monte_carlo(self, eps=0.05, perms=None):
         """A test using monte-carlo algorithm.
@@ -2621,35 +2395,6 @@ class PermutationGroup(Basic):
 
         return new_class
 
-
-    def conjugacy_classes(self):
-        r"""Return the conjugacy classes of the group.
-
-        As described in the documentation for the .conjugacy_class() function,
-        conjugacy is an equivalence relation on a group G which partitions the
-        set of elements. This method returns a list of all these conjugacy
-        classes of G.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics import SymmetricGroup
-        >>> SymmetricGroup(3).conjugacy_classes()
-        [{(2)}, {(0 1 2), (0 2 1)}, {(0 2), (1 2), (2)(0 1)}]
-
-        """
-        identity = _af_new(list(range(self.degree)))
-        known_elements = {identity}
-        classes = [known_elements.copy()]
-
-        for x in self.generate():
-            if x not in known_elements:
-                new_class = self.conjugacy_class(x)
-                classes.append(new_class)
-                known_elements.update(new_class)
-
-        return classes
-
     def normal_closure(self, other, k=10):
         r"""Return the normal closure of a subgroup/set of permutations.
 
@@ -2784,43 +2529,6 @@ class PermutationGroup(Basic):
         """
         return _orbit(self.degree, self.generators, alpha, action)
 
-    def orbit_rep(self, alpha, beta, schreier_vector=None):
-        """Return a group element which sends ``alpha`` to ``beta``.
-
-        If ``beta`` is not in the orbit of ``alpha``, the function returns
-        ``False``. This implementation makes use of the schreier vector.
-        For a proof of correctness, see [1], p.80
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.named_groups import AlternatingGroup
-        >>> G = AlternatingGroup(5)
-        >>> G.orbit_rep(0, 4)
-        (0 4 1 2 3)
-
-        See Also
-        ========
-
-        schreier_vector
-
-        """
-        if schreier_vector is None:
-            schreier_vector = self.schreier_vector(alpha)
-        if schreier_vector[beta] is None:
-            return False
-        k = schreier_vector[beta]
-        gens = [x._array_form for x in self.generators]
-        a = []
-        while k != -1:
-            a.append(gens[k])
-            beta = gens[k].index(beta) # beta = (~gens[k])(beta)
-            k = schreier_vector[beta]
-        if a:
-            return _af_new(_af_rmuln(*a))
-        else:
-            return _af_new(list(range(self._degree)))
-
     def orbit_transversal(self, alpha, pairs=False):
         r"""Computes a transversal for the orbit of ``alpha`` as a set.
 
@@ -2918,26 +2626,6 @@ class PermutationGroup(Basic):
             m *= len(x)
         self._order = m
         return m
-
-    def index(self, H):
-        """
-        Returns the index of a permutation group.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.permutations import Permutation
-        >>> from sympy.combinatorics.perm_groups import PermutationGroup
-        >>> a = Permutation(1,2,3)
-        >>> b =Permutation(3)
-        >>> G = PermutationGroup([a])
-        >>> H = PermutationGroup([b])
-        >>> G.index(H)
-        3
-
-        """
-        if H.is_subgroup(self):
-            return self.order()//H.order()
 
     @property
     def is_symmetric(self):
@@ -3307,28 +2995,6 @@ class PermutationGroup(Basic):
             random_gens[s] = _af_rmul(_af_pow(random_gens[t], e), random_gens[s])
             random_gens[r] = _af_rmul(random_gens[s], random_gens[r])
         return _af_new(random_gens[r])
-
-    def random_stab(self, alpha, schreier_vector=None, _random_prec=None):
-        """Random element from the stabilizer of ``alpha``.
-
-        The schreier vector for ``alpha`` is an optional argument used
-        for speeding up repeated calls. The algorithm is described in [1], p.81
-
-        See Also
-        ========
-
-        random_pr, orbit_rep
-
-        """
-        if schreier_vector is None:
-            schreier_vector = self.schreier_vector(alpha)
-        if _random_prec is None:
-            rand = self.random_pr()
-        else:
-            rand = _random_prec['rand']
-        beta = rand(alpha)
-        h = self.orbit_rep(alpha, beta, schreier_vector)
-        return rmul(~h, rand)
 
     def schreier_sims(self):
         """Schreier-Sims algorithm.
@@ -3802,18 +3468,6 @@ class PermutationGroup(Basic):
         if self._strong_gens == []:
             self.schreier_sims()
         return self._strong_gens
-
-    def subgroup(self, gens):
-        """
-           Return the subgroup generated by `gens` which is a list of
-           elements of the group
-        """
-
-        if not all([g in self for g in gens]):
-            raise ValueError("The group doesn't contain the supplied generators")
-
-        G = PermutationGroup(gens)
-        return G
 
     def subgroup_search(self, prop, base=None, strong_gens=None, tests=None,
                         init_subgroup=None):
@@ -4691,121 +4345,6 @@ class PermutationGroup(Basic):
 
         group = FpGroup(F, rels)
         return simplify_presentation(group)
-
-    def presentation(G, eliminate_gens=True):
-        '''
-        Return an `FpGroup` presentation of the group.
-
-        The algorithm is described in [1], Chapter 6.1.
-
-        '''
-        from sympy.combinatorics.fp_groups import (FpGroup,
-                                            simplify_presentation)
-        from sympy.combinatorics.coset_table import CosetTable
-        from sympy.combinatorics.free_groups import free_group
-        from sympy.combinatorics.homomorphisms import homomorphism
-        from itertools import product
-
-        if G._fp_presentation:
-            return G._fp_presentation
-
-        if G._fp_presentation:
-            return G._fp_presentation
-
-        def _factor_group_by_rels(G, rels):
-            if isinstance(G, FpGroup):
-                rels.extend(G.relators)
-                return FpGroup(G.free_group, list(set(rels)))
-            return FpGroup(G, rels)
-
-        gens = G.generators
-        len_g = len(gens)
-
-        if len_g == 1:
-            order = gens[0].order()
-            # handle the trivial group
-            if order == 1:
-                return free_group([])[0]
-            F, x = free_group('x')
-            return FpGroup(F, [x**order])
-
-        if G.order() > 20:
-            half_gens = G.generators[0:(len_g+1)//2]
-        else:
-            half_gens = []
-        H = PermutationGroup(half_gens)
-        H_p = H.presentation()
-
-        len_h = len(H_p.generators)
-
-        C = G.coset_table(H)
-        n = len(C) # subgroup index
-
-        gen_syms = [('x_%d'%i) for i in range(len(gens))]
-        F = free_group(', '.join(gen_syms))[0]
-
-        # mapping generators of H_p to those of F
-        images = [F.generators[i] for i in range(len_h)]
-        R = homomorphism(H_p, F, H_p.generators, images, check=False)
-
-        # rewrite relators
-        rels = R(H_p.relators)
-        G_p = FpGroup(F, rels)
-
-        # injective homomorphism from G_p into G
-        T = homomorphism(G_p, G, G_p.generators, gens)
-
-        C_p = CosetTable(G_p, [])
-
-        C_p.table = [[None]*(2*len_g) for i in range(n)]
-
-        # initiate the coset transversal
-        transversal = [None]*n
-        transversal[0] = G_p.identity
-
-        # fill in the coset table as much as possible
-        for i in range(2*len_h):
-            C_p.table[0][i] = 0
-
-        gamma = 1
-        for alpha, x in product(range(0, n), range(2*len_g)):
-            beta = C[alpha][x]
-            if beta == gamma:
-                gen = G_p.generators[x//2]**((-1)**(x % 2))
-                transversal[beta] = transversal[alpha]*gen
-                C_p.table[alpha][x] = beta
-                C_p.table[beta][x + (-1)**(x % 2)] = alpha
-                gamma += 1
-                if gamma == n:
-                    break
-
-        C_p.p = list(range(n))
-        beta = x = 0
-
-        while not C_p.is_complete():
-            # find the first undefined entry
-            while C_p.table[beta][x] == C[beta][x]:
-                x = (x + 1) % (2*len_g)
-                if x == 0:
-                    beta = (beta + 1) % n
-
-            # define a new relator
-            gen = G_p.generators[x//2]**((-1)**(x % 2))
-            new_rel = transversal[beta]*gen*transversal[C[beta][x]]**-1
-            perm = T(new_rel)
-            next = G_p.identity
-            for s in H.generator_product(perm, original=True):
-                next = next*T.invert(s)**-1
-            new_rel = new_rel*next
-
-            # continue coset enumeration
-            G_p = _factor_group_by_rels(G_p, [new_rel])
-            C_p.scan_and_fill(0, new_rel)
-            C_p = G_p.coset_enumeration([], strategy="coset_table",
-                                draft=C_p, max_cosets=n, incomplete=True)
-
-        G._fp_presentation = simplify_presentation(G_p)
-        return G._fp_presentation
 
     def polycyclic_group(self):
         """
