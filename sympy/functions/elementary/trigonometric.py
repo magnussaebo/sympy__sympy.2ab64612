@@ -551,163 +551,6 @@ class cos(TrigonometricFunction):
         else:
             raise ArgumentIndexError(self, argindex)
 
-    @classmethod
-    def eval(cls, arg):
-        from sympy.functions.special.polynomials import chebyshevt
-        from sympy.calculus.util import AccumBounds
-        from sympy.sets.setexpr import SetExpr
-        if arg.is_Number:
-            if arg is S.NaN:
-                return S.NaN
-            elif arg.is_zero:
-                return S.One
-            elif arg is S.Infinity or arg is S.NegativeInfinity:
-                # In this case it is better to return AccumBounds(-1, 1)
-                # rather than returning S.NaN, since AccumBounds(-1, 1)
-                # preserves the information that sin(oo) is between
-                # -1 and 1, where S.NaN does not do that.
-                return AccumBounds(-1, 1)
-
-        if arg is S.ComplexInfinity:
-            return S.NaN
-
-        if isinstance(arg, AccumBounds):
-            return sin(arg + S.Pi/2)
-        elif isinstance(arg, SetExpr):
-            return arg._eval_func(cls)
-
-        if arg.could_extract_minus_sign():
-            return cls(-arg)
-
-        i_coeff = arg.as_coefficient(S.ImaginaryUnit)
-        if i_coeff is not None:
-            return cosh(i_coeff)
-
-        pi_coeff = _pi_coeff(arg)
-        if pi_coeff is not None:
-            if pi_coeff.is_integer:
-                return (S.NegativeOne)**pi_coeff
-
-            if (2*pi_coeff).is_integer:
-                # is_even-case handled above as then pi_coeff.is_integer,
-                # so check if known to be not even
-                if pi_coeff.is_even is False:
-                    return S.Zero
-
-            if not pi_coeff.is_Rational:
-                narg = pi_coeff*S.Pi
-                if narg != arg:
-                    return cls(narg)
-                return None
-
-            # cosine formula #####################
-            # https://github.com/sympy/sympy/issues/6048
-            # explicit calculations are performed for
-            # cos(k pi/n) for n = 8,10,12,15,20,24,30,40,60,120
-            # Some other exact values like cos(k pi/240) can be
-            # calculated using a partial-fraction decomposition
-            # by calling cos( X ).rewrite(sqrt)
-            cst_table_some = {
-                3: S.Half,
-                5: (sqrt(5) + 1)/4,
-            }
-            if pi_coeff.is_Rational:
-                q = pi_coeff.q
-                p = pi_coeff.p % (2*q)
-                if p > q:
-                    narg = (pi_coeff - 1)*S.Pi
-                    return -cls(narg)
-                if 2*p > q:
-                    narg = (1 - pi_coeff)*S.Pi
-                    return -cls(narg)
-
-                # If nested sqrt's are worse than un-evaluation
-                # you can require q to be in (1, 2, 3, 4, 6, 12)
-                # q <= 12, q=15, q=20, q=24, q=30, q=40, q=60, q=120 return
-                # expressions with 2 or fewer sqrt nestings.
-                table2 = {
-                    12: (3, 4),
-                    20: (4, 5),
-                    30: (5, 6),
-                    15: (6, 10),
-                    24: (6, 8),
-                    40: (8, 10),
-                    60: (20, 30),
-                    120: (40, 60)
-                    }
-                if q in table2:
-                    a, b = p*S.Pi/table2[q][0], p*S.Pi/table2[q][1]
-                    nvala, nvalb = cls(a), cls(b)
-                    if None == nvala or None == nvalb:
-                        return None
-                    return nvala*nvalb + cls(S.Pi/2 - a)*cls(S.Pi/2 - b)
-
-                if q > 12:
-                    return None
-
-                if q in cst_table_some:
-                    cts = cst_table_some[pi_coeff.q]
-                    return chebyshevt(pi_coeff.p, cts).expand()
-
-                if 0 == q % 2:
-                    narg = (pi_coeff*2)*S.Pi
-                    nval = cls(narg)
-                    if None == nval:
-                        return None
-                    x = (2*pi_coeff + 1)/2
-                    sign_cos = (-1)**((-1 if x < 0 else 1)*int(abs(x)))
-                    return sign_cos*sqrt( (1 + nval)/2 )
-            return None
-
-        if arg.is_Add:
-            x, m = _peeloff_pi(arg)
-            if m:
-                return cos(m)*cos(x) - sin(m)*sin(x)
-
-        if arg.is_zero:
-            return S.One
-
-        if isinstance(arg, acos):
-            return arg.args[0]
-
-        if isinstance(arg, atan):
-            x = arg.args[0]
-            return 1/sqrt(1 + x**2)
-
-        if isinstance(arg, atan2):
-            y, x = arg.args
-            return x/sqrt(x**2 + y**2)
-
-        if isinstance(arg, asin):
-            x = arg.args[0]
-            return sqrt(1 - x ** 2)
-
-        if isinstance(arg, acot):
-            x = arg.args[0]
-            return 1/sqrt(1 + 1/x**2)
-
-        if isinstance(arg, acsc):
-            x = arg.args[0]
-            return sqrt(1 - 1/x**2)
-
-        if isinstance(arg, asec):
-            x = arg.args[0]
-            return 1/x
-
-    @staticmethod
-    @cacheit
-    def taylor_term(n, x, *previous_terms):
-        if n < 0 or n % 2 == 1:
-            return S.Zero
-        else:
-            x = sympify(x)
-
-            if len(previous_terms) > 2:
-                p = previous_terms[-2]
-                return -p*x**2/(n*(n - 1))
-            else:
-                return (-1)**(n//2)*x**(n)/factorial(n)
-
     def _eval_rewrite_as_exp(self, arg, **kwargs):
         I = S.ImaginaryUnit
         if isinstance(arg, TrigonometricFunction) or isinstance(arg, HyperbolicFunction):
@@ -881,9 +724,6 @@ class cos(TrigonometricFunction):
     def _eval_rewrite_as_csc(self, arg, **kwargs):
         return 1/sec(arg).rewrite(csc)
 
-    def _eval_conjugate(self):
-        return self.func(self.args[0].conjugate())
-
     def as_real_imag(self, deep=True, **hints):
         re, im = self._as_real_imag(deep=deep, **hints)
         return (cos(re)*cosh(im), -sin(re)*sinh(im))
@@ -928,11 +768,6 @@ class cos(TrigonometricFunction):
         arg = self.args[0]
 
         if arg.is_extended_real:
-            return True
-
-    def _eval_is_complex(self):
-        if self.args[0].is_extended_real \
-            or self.args[0].is_complex:
             return True
 
 
