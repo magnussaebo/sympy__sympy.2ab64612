@@ -174,9 +174,6 @@ class JplusOp(SpinOpBase, Operator):
     def _apply_operator_JzKet(self, ket, **options):
         j = ket.j
         m = ket.m
-        if m.is_Number and j.is_Number:
-            if m >= j:
-                return S.Zero
         return hbar*sqrt(j*(j + S.One) - m*(m + S.One))*JzKet(j, m + S.One)
 
     def _apply_operator_JzKetCoupled(self, ket, **options):
