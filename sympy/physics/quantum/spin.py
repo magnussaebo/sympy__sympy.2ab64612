@@ -187,7 +187,7 @@ class JplusOp(SpinOpBase, Operator):
         if m.is_Number and j.is_Number:
             if m >= j:
                 return S.Zero
-        return hbar*sqrt(j*(j + S.One) - m*(m + S.One))*JzKetCoupled(j, m + S.One, jn, coupling)
+        return hbar*sqrt(j*(j + S.One) - m*S.One)*JzKetCoupled(j, m + S.One, jn, coupling)
 
     def matrix_element(self, j, m, jp, mp):
         result = hbar*sqrt(j*(j + S.One) - mp*(mp + S.One))
