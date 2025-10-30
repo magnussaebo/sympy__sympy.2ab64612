@@ -2127,7 +2127,7 @@ def core(n, t=2):
     else:
         y = 1
         for p, e in factorint(n).items():
-            y *= p**(e % t)
+            y *= (e % t)**p
         return y
 
 
