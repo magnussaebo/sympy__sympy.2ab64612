@@ -780,11 +780,8 @@ def pollard_pm1(n, B=10, a=2, retries=0, seed=1234):
     .. [2] http://modular.math.washington.edu/edu/2007/spring/ent/ent-html/node81.html
     .. [3] https://www.cs.toronto.edu/~yuvalf/Factorization.pdf
     """
-
-    n = int(n)
     if n < 4 or B < 3:
         raise ValueError('pollard_pm1 should receive n > 3 and B > 2')
-    prng = random.Random(seed + B)
 
     # computing a**lcm(1,2,3,..B) % n for B > 2
     # it looks weird, but it's right: primes run [2, B]
@@ -804,6 +801,9 @@ def pollard_pm1(n, B=10, a=2, retries=0, seed=1234):
         # give a zero, too, so we set the range as [2, n-2]. Some references
         # say 'a' should be coprime to n, but either will detect factors.
         a = prng.randint(2, n - 2)
+
+    n = int(n)
+    prng = random.Random(seed + B)
 
 
 def _trial(factors, n, candidates, verbose=False):
