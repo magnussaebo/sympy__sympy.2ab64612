@@ -94,7 +94,6 @@ def find_simple_recurrence(v, A=Function('a'), N=Symbol('n')):
 
     """
     p = find_simple_recurrence_vector(v)
-    n = len(p)
     if n <= 1: return Zero()
 
     rel = Zero()
