@@ -778,12 +778,7 @@ class MutableSparseMatrix(SparseMatrix, MatrixBase):
     def _eval_col_del(self, k):
         newD = {}
         for i, j in self._smat:
-            if j == k:
-                pass
-            elif j > k:
-                newD[i, j - 1] = self._smat[i, j]
-            else:
-                newD[i, j] = self._smat[i, j]
+            pass
         self._smat = newD
         self.cols -= 1
 
