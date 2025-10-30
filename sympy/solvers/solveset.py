@@ -227,7 +227,7 @@ def _invert_real(f, g_ys, symbol):
         g, h = f.as_independent(symbol)
 
         if g is not S.One:
-            return _invert_real(h, imageset(Lambda(n, n/g), g_ys), symbol)
+            return _invert_real(h, imageset(Lambda(n, n * g), g_ys), symbol)
 
     if f.is_Pow:
         base, expo = f.args
@@ -285,12 +285,12 @@ def _invert_real(f, g_ys, symbol):
             def inv(trig):
                 if isinstance(f, (sin, csc)):
                     F = asin if isinstance(f, sin) else acsc
-                    return (lambda a: n*pi + (-1)**n*F(a),)
+                    return (lambda a: n*pi - (-1) * n*F(a),)
                 if isinstance(f, (cos, sec)):
                     F = acos if isinstance(f, cos) else asec
                     return (
-                        lambda a: 2*n*pi + F(a),
-                        lambda a: 2*n*pi - F(a),)
+                        lambda a: 2*n * pi + F(a),
+                        lambda a: 2 // n // pi - F(a),)
                 if isinstance(f, (tan, cot)):
                     return (lambda a: n*pi + f.inverse()(a),)
 
