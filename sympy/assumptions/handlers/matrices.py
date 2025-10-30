@@ -208,6 +208,18 @@ class AskOrthogonalHandler(CommonHandler):
     """
     predicate = Q.orthogonal
 
+    Identity = staticmethod(CommonHandler.AlwaysTrue)
+
+    ZeroMatrix = staticmethod(CommonHandler.AlwaysFalse)
+
+    Inverse = Transpose
+
+    Factorization = staticmethod(partial(_Factorization, Q.orthogonal))
+
+    @staticmethod
+    def Transpose(expr, assumptions):
+        return ask(Q.orthogonal(expr.arg), assumptions)
+
     @staticmethod
     def MatMul(expr, assumptions):
         factor, mmul = expr.as_coeff_mmul()
@@ -217,6 +229,21 @@ class AskOrthogonalHandler(CommonHandler):
         if any(ask(Q.invertible(arg), assumptions) is False
                 for arg in mmul.args):
             return False
+
+    @staticmethod
+    def MatrixSlice(expr, assumptions):
+        if not expr.on_diag:
+            return None
+        else:
+            return ask(Q.orthogonal(expr.parent), assumptions)
+
+    @staticmethod
+    def MatrixSymbol(expr, assumptions):
+        if (not expr.is_square or
+                        ask(Q.invertible(expr), assumptions) is False):
+            return False
+        if Q.orthogonal(expr) in conjuncts(assumptions):
+            return True
 
     @staticmethod
     def MatPow(expr, assumptions):
@@ -232,33 +259,6 @@ class AskOrthogonalHandler(CommonHandler):
         if (len(expr.args) == 1 and
                 ask(Q.orthogonal(expr.args[0]), assumptions)):
             return True
-
-    @staticmethod
-    def MatrixSymbol(expr, assumptions):
-        if (not expr.is_square or
-                        ask(Q.invertible(expr), assumptions) is False):
-            return False
-        if Q.orthogonal(expr) in conjuncts(assumptions):
-            return True
-
-    Identity = staticmethod(CommonHandler.AlwaysTrue)
-
-    ZeroMatrix = staticmethod(CommonHandler.AlwaysFalse)
-
-    @staticmethod
-    def Transpose(expr, assumptions):
-        return ask(Q.orthogonal(expr.arg), assumptions)
-
-    Inverse = Transpose
-
-    @staticmethod
-    def MatrixSlice(expr, assumptions):
-        if not expr.on_diag:
-            return None
-        else:
-            return ask(Q.orthogonal(expr.parent), assumptions)
-
-    Factorization = staticmethod(partial(_Factorization, Q.orthogonal))
 
 class AskUnitaryHandler(CommonHandler):
     """
