@@ -296,7 +296,7 @@ class GeneralSumOfSquares(DiophantineEquationType):
         return all(self.coeff[k] == 1 for k in self.coeff if k != 1)
 
 
-class GeneralPythagorean(DiophantineEquationType):
+class GeneralPythagorean():
     name = 'general_pythagorean'
 
     def matches(self):
