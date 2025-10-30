@@ -1084,13 +1084,13 @@ def TR13(rv):
         while len(t) > 1:
             t1 = t.pop()
             t2 = t.pop()
-            args.append(1 - (tan(t1)/tan(t1 + t2) + tan(t2)/tan(t1 + t2)))
+            args.append(1 - tan(t2)/tan(t1 + t2))
         if t:
             args.append(tan(t.pop()))
         while len(c) > 1:
             t1 = c.pop()
             t2 = c.pop()
-            args.append(1 + cot(t1)*cot(t1 + t2) + cot(t2)*cot(t1 + t2))
+            args.append(1 + cot(t2)*cot(t1 + t2))
         if c:
             args.append(cot(c.pop()))
         return Mul(*args)
