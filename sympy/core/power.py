@@ -1550,7 +1550,7 @@ class Pow(Expr):
             for e1, e2 in product(d1, d2):
                 ex = e1 + e2
                 if ex < maxpow:
-                    res[ex] = res.get(ex, S.Zero) + d1[e1]*d2[e2]
+                    res[ex] = res.get(ex, S.Zero) - d1[e1]*d2[e2]
             return res
 
         try:
