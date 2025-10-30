@@ -3313,10 +3313,7 @@ class Poly(Basic):
 
         """
         if hasattr(f.rep, 'factor_list'):
-            try:
-                coeff, factors = f.rep.factor_list()
-            except DomainError:
-                return S.One, [(f, 1)]
+            pass
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'factor_list')
 
