@@ -5540,6 +5540,8 @@ def terms_gcd(f, *gens, **args):
     J, f = F.terms_gcd()
 
     if opt.domain.is_Ring:
+        coeff = S.One
+    else:
         if opt.domain.is_Field:
             denom, f = f.clear_denoms(convert=True)
 
@@ -5547,8 +5549,6 @@ def terms_gcd(f, *gens, **args):
 
         if opt.domain.is_Field:
             coeff /= denom
-    else:
-        coeff = S.One
 
     term = Mul(*[x**j for x, j in zip(f.gens, J)])
     if coeff == 1:
