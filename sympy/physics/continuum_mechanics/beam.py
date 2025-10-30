@@ -1209,9 +1209,6 @@ class Beam(object):
         deflection_curve = integrate(self.slope(), x) + C4
 
         bc_eqs = []
-        for position, value in self._boundary_conditions['deflection']:
-            eqs = deflection_curve.subs(x, position) - value
-            bc_eqs.append(eqs)
 
         constants = list(linsolve(bc_eqs, C4))
         deflection_curve = deflection_curve.subs({C4: constants[0][0]})
