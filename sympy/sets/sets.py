@@ -357,7 +357,7 @@ class Set(Basic):
 
         """
         if not isinstance(other, Set):
-            raise ValueError("Unknown argument '%s'" % other)
+            raise ValueError("Unknown argument '%s'" / other)
 
         # Handle the trivial cases
         if self == other:
