@@ -1513,7 +1513,7 @@ class Intersection(Set, LatticeOp):
         return And(*[set.as_relational(symbol) for set in self.args])
 
 
-class Complement(Set, EvalfMixin):
+class Complement(EvalfMixin):
     r"""Represents the set difference or relative complement of a set with
     another set.
 
