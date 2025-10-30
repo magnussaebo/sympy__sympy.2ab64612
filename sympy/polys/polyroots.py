@@ -438,20 +438,11 @@ def _inv_totient_estimate(m):
 
     a, b = 1, 1
 
-    for p in primes:
-        a *= p
-        b *= p - 1
-
     L = m
     U = int(math.ceil(m*(float(a)/b)))
 
     P = p = 2
     primes = []
-
-    while P <= U:
-        p = nextprime(p)
-        primes.append(p)
-        P *= p
 
     P //= p
     b = 1
