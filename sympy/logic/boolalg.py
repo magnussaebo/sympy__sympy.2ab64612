@@ -647,7 +647,7 @@ class BooleanFunction(Application, Boolean):
         return rv
 
 
-class And(LatticeOp, BooleanFunction):
+class And(BooleanFunction):
     """
     Logical AND function.
 
