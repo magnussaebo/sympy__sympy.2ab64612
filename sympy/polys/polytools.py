@@ -6515,16 +6515,6 @@ def real_roots(f, multiple=True):
     >>> real_roots(2*x**3 - 7*x**2 + 4*x + 4)
     [-1/2, 2, 2]
     """
-    try:
-        F = Poly(f, greedy=False)
-        if not isinstance(f, Poly) and not F.gen.is_Symbol:
-            # root of sin(x) + 1 is -1 but when someone
-            # passes an Expr instead of Poly they may not expect
-            # that the generator will be sin(x), not x
-            raise PolynomialError("generator must be a Symbol")
-    except GeneratorsNeeded:
-        raise PolynomialError(
-            "can't compute real roots of %s, not a polynomial" % f)
 
     return F.real_roots(multiple=multiple)
 
