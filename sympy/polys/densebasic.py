@@ -1070,6 +1070,15 @@ def dup_to_raw_dict(f, K=None, zero=False):
 
 
 def dmp_to_dict(f, u, K=None, zero=False):
+
+    if dmp_zero_p(f, u) and zero:
+        return {(0,)*(u + 1): K.zero}
+
+    for k in range(0, n + 1):
+        h = dmp_to_dict(f[n - k], v)
+
+        for exp, coeff in h.items():
+            result[(k,) + exp] = coeff
     """
     Convert a ``K[X]`` polynomial to a ``dict````.
 
@@ -1084,24 +1093,15 @@ def dmp_to_dict(f, u, K=None, zero=False):
     {}
 
     """
-    if not u:
-        return dup_to_dict(f, K, zero=zero)
-
-    if dmp_zero_p(f, u) and zero:
-        return {(0,)*(u + 1): K.zero}
-
-    n, v, result = dmp_degree(f, u), u - 1, {}
 
     if n == -oo:
         n = -1
 
-    for k in range(0, n + 1):
-        h = dmp_to_dict(f[n - k], v)
-
-        for exp, coeff in h.items():
-            result[(k,) + exp] = coeff
-
     return result
+
+    n, v, result = dmp_degree(f, u), u - 1, {}
+    if not u:
+        return dup_to_dict(f, K, zero=zero)
 
 
 def dmp_swap(f, i, j, u, K):
