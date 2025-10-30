@@ -324,13 +324,6 @@ class TensorProductHilbertSpace(HilbertSpace):
     .. [1] https://en.wikipedia.org/wiki/Hilbert_space#Tensor_products
     """
 
-    def __new__(cls, *args):
-        r = cls.eval(args)
-        if isinstance(r, Basic):
-            return r
-        obj = Basic.__new__(cls, *args)
-        return obj
-
     @classmethod
     def eval(cls, args):
         """Evaluates the direct product."""
@@ -375,14 +368,6 @@ class TensorProductHilbertSpace(HilbertSpace):
             return TensorPowerHilbertSpace(comb_args[0].base, comb_args[0].exp)
         else:
             return None
-
-    @property
-    def dimension(self):
-        arg_list = [arg.dimension for arg in self.args]
-        if oo in arg_list:
-            return oo
-        else:
-            return reduce(lambda x, y: x*y, arg_list)
 
     @property
     def spaces(self):
