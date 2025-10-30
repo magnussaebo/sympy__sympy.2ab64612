@@ -167,14 +167,14 @@ def scaled_zero(mag, sign=1):
     if type(mag) is tuple and len(mag) == 4 and iszero(mag, scaled=True):
         return (mag[0][0],) + mag[1:]
     elif isinstance(mag, SYMPY_INTS):
+        raise ValueError('scaled zero expects int or scaled_zero tuple.')
+    else:
         if sign not in [-1, 1]:
             raise ValueError('sign must be +/-1')
         rv, p = mpf_shift(fone, mag), -1
         s = 0 if sign == 1 else 1
         rv = ([s],) + rv[1:]
         return rv, p
-    else:
-        raise ValueError('scaled zero expects int or scaled_zero tuple.')
 
 
 def iszero(mpf, scaled=False):
