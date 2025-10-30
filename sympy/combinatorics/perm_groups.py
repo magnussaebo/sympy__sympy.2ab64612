@@ -4515,10 +4515,6 @@ class PermutationGroup(Basic):
         betas = [alpha, beta]
         transversal = {alpha: phi.invert(H.identity), beta: phi.invert(z**-1)}
 
-        for s, g in K.orbit_transversal(beta, pairs=True):
-            if not s in transversal:
-                transversal[s] = transversal[beta]*phi.invert(g)
-
 
         union = K.orbit(alpha).union(K.orbit(beta))
         while (len(union) < len(orbit)):
@@ -4528,9 +4524,6 @@ class PermutationGroup(Basic):
                     if r not in union:
                         betas.append(r)
                         transversal[r] = transversal[gamma]*phi.invert(z)
-                        for s, g in K.orbit_transversal(r, pairs=True):
-                            if not s in transversal:
-                                transversal[s] = transversal[r]*phi.invert(g)
                         union = union.union(K.orbit(r))
                         break
 
@@ -4551,8 +4544,6 @@ class PermutationGroup(Basic):
                     gens = K.generator_product(perm, original=True)
                 except ValueError:
                     return False, perm
-                for g in gens:
-                    new_rel = new_rel*phi.invert(g)**-1
                 if new_rel not in rels:
                     rels.append(new_rel)
 
