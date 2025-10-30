@@ -3037,7 +3037,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
         # to zero, should be used first then other result(second priority).
         # If it is not done then we may miss some soln.
         first_priority = []
-        second_priority = []
         for res in result:
             if not any(isinstance(val, ImageSet) for val in res.values()):
                 if eq.subs(res) == 0:
