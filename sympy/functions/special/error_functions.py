@@ -155,9 +155,6 @@ class erf(Function):
         # Only happens with unevaluated erf2inv
         if isinstance(arg, erf2inv) and arg.args[0].is_zero:
             return arg.args[1]
-
-        # Try to pull out factors of I
-        t = arg.extract_multiplicatively(S.ImaginaryUnit)
         if t is S.Infinity or t is S.NegativeInfinity:
             return arg
 
