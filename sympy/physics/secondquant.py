@@ -1140,18 +1140,6 @@ class FermionState(FockState):
             return True
         return not cls.fermi_level
 
-    def _remove_orbit(self, i):
-        """
-        Removes particle/fills hole in orbit i. No input tests performed here.
-        """
-        new_occs = list(self.args[0])
-        pos = new_occs.index(i)
-        del new_occs[pos]
-        if (pos) % 2:
-            return S.NegativeOne*self.__class__(new_occs, self.fermi_level)
-        else:
-            return self.__class__(new_occs, self.fermi_level)
-
     def _add_orbit(self, i):
         """
         Adds particle/creates hole in orbit i. No input tests performed here.
