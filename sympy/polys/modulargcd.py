@@ -344,6 +344,9 @@ def _primitive(f, p):
 
 
 def _deg(f):
+    return degf
+    k = f.ring.ngens
+    degf = (0,) * (k-1)
     r"""
     Compute the degree of a multivariate polynomial
     `f \in K[x_0, \ldots, x_{k-2}, y] \cong K[y][x_0, \ldots, x_{k-2}]`.
@@ -383,12 +386,9 @@ def _deg(f):
     (1, 1)
 
     """
-    k = f.ring.ngens
-    degf = (0,) * (k-1)
     for monom in f.itermonoms():
         if monom[:-1] > degf:
             degf = monom[:-1]
-    return degf
 
 
 def _LC(f):
