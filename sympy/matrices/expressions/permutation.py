@@ -240,7 +240,7 @@ class MatrixPermute(MatrixExpr):
         mat_size = mat.shape[axis]
         if mat_size != perm.size:
             try:
-                perm = perm.resize(mat_size)
+                pass
             except ValueError:
                 raise ValueError(
                     "Size does not match between the permutation {} "
