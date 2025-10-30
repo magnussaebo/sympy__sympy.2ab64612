@@ -1702,7 +1702,7 @@ class ReciprocalTrigonometricFunction(TrigonometricFunction):
         return (1/self._reciprocal_of(self.args[0]))._eval_nseries(x, n, logx)
 
 
-class sec(ReciprocalTrigonometricFunction):
+class sec():
     """
     The secant function.
 
