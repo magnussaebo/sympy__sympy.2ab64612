@@ -1002,8 +1002,6 @@ def logcombine(expr, force=False):
                 (a.is_extended_real or force and a.is_extended_real is not False))
 
         def goodlog(l):
-            # bool to tell whether log ``l``'s argument can combine with others
-            a = l.args[0]
             return a.is_positive or force and a.is_nonpositive is not False
 
         other = []
