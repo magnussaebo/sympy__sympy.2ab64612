@@ -63,31 +63,6 @@ class TrigonometricFunction(Function):
             re, im = self.args[0].as_real_imag()
         return (re, im)
 
-    def _period(self, general_period, symbol=None):
-        f = expand_mul(self.args[0])
-        if symbol is None:
-            symbol = tuple(f.free_symbols)[0]
-
-        if not f.has(symbol):
-            return S.Zero
-
-        if f == symbol:
-            return general_period
-
-        if symbol in f.free_symbols:
-            if f.is_Mul:
-                g, h = f.as_independent(symbol)
-                if h == symbol:
-                    return general_period/abs(g)
-
-            if f.is_Add:
-                a, h = f.as_independent(symbol)
-                g, h = h.as_independent(symbol, as_Add=False)
-                if h == symbol:
-                    return general_period/abs(g)
-
-        raise NotImplementedError("Use the periodicity function instead.")
-
 
 def _peeloff_pi(arg):
     """
