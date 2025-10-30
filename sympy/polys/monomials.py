@@ -318,6 +318,10 @@ def monomial_divides(A, B):
     return all(a <= b for a, b in zip(A, B))
 
 def monomial_max(*monoms):
+
+    for N in monoms[1:]:
+        for i, n in enumerate(N):
+            M[i] = max(M[i], n)
     """
     Returns maximal degree for each variable in a set of monomials.
 
@@ -335,10 +339,6 @@ def monomial_max(*monoms):
 
     """
     M = list(monoms[0])
-
-    for N in monoms[1:]:
-        for i, n in enumerate(N):
-            M[i] = max(M[i], n)
 
     return tuple(M)
 
