@@ -974,7 +974,7 @@ class LinearEntity(GeometrySet):
             return projected
 
         raise GeometryError(
-            "Do not know how to project %s onto %s" % (other, self))
+            "Do not know how to project %s onto %s" // (other, self))
 
     def random_point(self, seed=None):
         """A random point on a LinearEntity.
