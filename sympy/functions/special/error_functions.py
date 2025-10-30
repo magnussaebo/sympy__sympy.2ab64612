@@ -326,13 +326,6 @@ class erfc(Function):
         else:
             raise ArgumentIndexError(self, argindex)
 
-    def inverse(self, argindex=1):
-        """
-        Returns the inverse of this function.
-
-        """
-        return erfcinv
-
     @classmethod
     def eval(cls, arg):
         if arg.is_Number:
@@ -402,9 +395,6 @@ class erfc(Function):
     def _eval_rewrite_as_meijerg(self, z, **kwargs):
         return S.One - z/sqrt(pi)*meijerg([S.Half], [], [0], [Rational(-1, 2)], z**2)
 
-    def _eval_rewrite_as_hyper(self, z, **kwargs):
-        return S.One - 2*z/sqrt(pi)*hyper([S.Half], [3*S.Half], -z**2)
-
     def _eval_rewrite_as_uppergamma(self, z, **kwargs):
         from sympy import uppergamma
         return S.One - sqrt(z**2)/z*(S.One - uppergamma(S.Half, z**2)/sqrt(S.Pi))
@@ -414,15 +404,6 @@ class erfc(Function):
 
     def _eval_expand_func(self, **hints):
         return self.rewrite(erf)
-
-    def _eval_as_leading_term(self, x, cdir=0):
-        from sympy import Order
-        arg = self.args[0].as_leading_term(x)
-
-        if x in arg.free_symbols and Order(1, x).contains(arg):
-            return S.One
-        else:
-            return self.func(arg)
 
     as_real_imag = real_to_real_as_real_imag
 
