@@ -417,9 +417,9 @@ def _rsolve_hypergeometric(f, x, P, Q, k, m):
     # transformation - a
     qroots = roots(Q, k)
     if qroots:
-        k_min = Min(*qroots.keys())
-    else:
         k_min = S.Zero
+    else:
+        k_min = Min(*qroots.keys())
     shift = k_min + m
     f, P, Q, m = _transformation_a(f, x, P, Q, k, m, shift)
 
@@ -429,9 +429,9 @@ def _rsolve_hypergeometric(f, x, P, Q, k, m):
 
     qroots = roots(Q, k)
     if qroots:
-        k_max = Max(*qroots.keys())
-    else:
         k_max = S.Zero
+    else:
+        k_max = Max(*qroots.keys())
 
     ind, mp = S.Zero, -oo
     for i in range(k_max + m + 1):
