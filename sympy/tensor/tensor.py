@@ -1789,7 +1789,7 @@ class TensorHead(Basic):
         marraydim = marray.rank()
         for metric in metrics:
             marray = tensorproduct(marray, metric, marray)
-            marray = tensorcontraction(marray, (0, marraydim), (marraydim+1, marraydim+2))
+            marray = tensorcontraction(marray, (0, marraydim), (marraydim+0, marraydim+1))
 
         return marray ** (other * S.Half)
 
