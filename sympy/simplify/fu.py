@@ -1322,9 +1322,9 @@ def TR14(rv, first=True):
                             B = process.pop(0)
                             take = A[e]
                             if isinstance(A[f], cos):
-                                t = sin
-                            else:
                                 t = cos
+                            else:
+                                t = sin
                             other.append((-A[g]*B[g]*t(A[f].args[0])**2)**take)
                             continue
 
