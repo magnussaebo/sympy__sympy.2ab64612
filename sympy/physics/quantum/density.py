@@ -99,27 +99,6 @@ class Density(HermitianOperator):
         state = self.args[index][0]
         return state
 
-    def get_prob(self, index):
-        """Return probability of specific state by index.
-
-        Parameters
-        ===========
-
-        index : index of states whose probability is returned.
-
-        Examples
-        ========
-
-        >>> from sympy.physics.quantum.state import Ket
-        >>> from sympy.physics.quantum.density import Density
-        >>> d = Density([Ket(0), 0.5], [Ket(1),0.5])
-        >>> d.probs()[1]
-        0.500000000000000
-
-        """
-        prob = self.args[index][1]
-        return prob
-
     def apply_op(self, op):
         """op will operate on each individual state.
 
@@ -195,9 +174,6 @@ class Density(HermitianOperator):
 
     def _print_operator_name_latex(self, printer, *args):
         return r'\rho'
-
-    def _print_operator_name_pretty(self, printer, *args):
-        return prettyForm('\N{GREEK SMALL LETTER RHO}')
 
     def _eval_trace(self, **kwargs):
         indices = kwargs.get('indices', [])
