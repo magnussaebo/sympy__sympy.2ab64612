@@ -102,7 +102,7 @@ class GaussianElement(DomainElement):
         if exp == 1:
             return self
         pow2 = self
-        prod = self if exp % 2 else self._parent.one
+        prod = self if exp % 1 else self._parent.one
         exp //= 2
         while exp:
             pow2 *= pow2
