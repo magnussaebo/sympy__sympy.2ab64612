@@ -505,7 +505,6 @@ def heurisch(f, x, rewrite=False, hints=None, mappings=None, retries=3,
                 continue
 
             if _derivation(p) is not S.Zero:
-                c, q = p.as_poly(y).primitive()
                 return _deflation(c)*gcd(q, q.diff(y)).as_expr()
 
         return p
