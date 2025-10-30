@@ -1165,7 +1165,7 @@ class Ei(Function):
         return super()._eval_nseries(x, n, logx)
 
 
-class expint(Function):
+class expint():
     r"""
     Generalized exponential integral.
 
