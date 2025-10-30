@@ -1229,11 +1229,6 @@ class PrettyPrinter(Printer):
         return self._print(sym)
 
     def _print_PartialDerivative(self, deriv):
-        if self._use_unicode:
-            deriv_symbol = U('PARTIAL DIFFERENTIAL')
-        else:
-            deriv_symbol = r'd'
-        x = None
 
         for variable in reversed(deriv.variables):
             s = self._print(variable)
@@ -1244,21 +1239,26 @@ class PrettyPrinter(Printer):
             else:
                 x = prettyForm(*x.right(' '))
                 x = prettyForm(*x.right(ds))
+        if self._use_unicode:
+            deriv_symbol = U('PARTIAL DIFFERENTIAL')
+        else:
+            deriv_symbol = r'd'
+        pform.baseline = pform.baseline + 1
+        pform = prettyForm(*stringPict.next(pform, f))
 
         f = prettyForm(
             binding=prettyForm.FUNC, *self._print(deriv.expr).parens())
 
-        pform = prettyForm(deriv_symbol)
-
         if len(deriv.variables) > 1:
             pform = pform**self._print(len(deriv.variables))
+        x = None
 
         pform = prettyForm(*pform.below(stringPict.LINE, x))
-        pform.baseline = pform.baseline + 1
-        pform = prettyForm(*stringPict.next(pform, f))
-        pform.binding = prettyForm.MUL
 
         return pform
+
+        pform = prettyForm(deriv_symbol)
+        pform.binding = prettyForm.MUL
 
     def _print_Piecewise(self, pexpr):
 
