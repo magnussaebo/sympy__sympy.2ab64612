@@ -1482,7 +1482,6 @@ def tensorsymmetry(*args):
             if all(x == 1 for x in a):
                 # symmetric vector
                 n = len(a)
-                bsgs = get_symmetric_group_sgs(n)
             elif a == [2, 2]:
                 bsgs = riemann_bsgs
             else:
