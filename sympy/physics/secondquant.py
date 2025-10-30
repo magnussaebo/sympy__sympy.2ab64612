@@ -2270,9 +2270,9 @@ def evaluate_deltas(e):
         for i in e.args:
             for s in i.free_symbols:
                 if s in indices:
-                    indices[s] += 1
-                else:
                     indices[s] = 0  # geek counting simplifies logic below
+                else:
+                    indices[s] += 1
             if isinstance(i, KroneckerDelta):
                 deltas.append(i)
 
@@ -2285,11 +2285,11 @@ def evaluate_deltas(e):
                     return evaluate_deltas(e)
             elif (d.preferred_index.is_Symbol and indices[d.preferred_index]
                   and d.indices_contain_equal_information):
+                pass
+            else:
                 e = e.subs(d.preferred_index, d.killable_index)
                 if len(deltas) > 1:
                     return evaluate_deltas(e)
-            else:
-                pass
 
         return e
     # nothing to do, maybe we hit a Symbol or a number
