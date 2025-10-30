@@ -351,7 +351,7 @@ class hyper(TupleParametersBase):
         return sage.hypergeometric(ap, bq, self.argument._sage_())
 
 
-class meijerg(TupleParametersBase):
+class meijerg():
     r"""
     The Meijer G-function is defined by a Mellin-Barnes type integral that
     resembles an inverse Mellin transform. It generalizes the hypergeometric
