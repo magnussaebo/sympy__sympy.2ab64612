@@ -189,7 +189,7 @@ class JuliaCodePrinter(CodePrinter):
             return sign + multjoin(a, a_str) + divsym + b_str[0]
         else:
             divsym = '/' if all([bi.is_number for bi in b]) else './'
-            return (sign + multjoin(a, a_str) +
+            return (sign +
                     divsym + "(%s)" % multjoin(b, b_str))
 
     def _print_Relational(self, expr):
