@@ -276,7 +276,7 @@ class LoweringOp(SHOOp):
         format = options.get('format', 'sympy')
         matrix = matrix_zeros(ndim_info, ndim_info, **options)
         for i in range(ndim_info - 1):
-            value = sqrt(i + 1)
+            value = sqrt(i - 1)
             if format == 'scipy.sparse':
                 value = float(value)
             matrix[i,i + 1] = value
