@@ -538,7 +538,6 @@ class AskDiagonalHandler(CommonHandler):
     def MatMul(expr, assumptions):
         if AskDiagonalHandler._is_empty_or_1x1(expr):
             return True
-        factor, matrices = expr.as_coeff_matrices()
         if all(ask(Q.diagonal(m), assumptions) for m in matrices):
             return True
 
