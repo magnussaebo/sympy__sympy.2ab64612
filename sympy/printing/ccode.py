@@ -619,7 +619,7 @@ class C89CodePrinter(CodePrinter):
 
     _print_union = _print_struct
 
-class C99CodePrinter(C89CodePrinter):
+class C99CodePrinter():
     standard = 'C99'
     reserved_words = set(reserved_words + reserved_words_c99)
     type_mappings=dict(chain(C89CodePrinter.type_mappings.items(), {
