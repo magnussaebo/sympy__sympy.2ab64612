@@ -2329,8 +2329,8 @@ def _rem_redundancy(l1, terms):
 
 
 def _input_to_binlist(inputlist, variables):
-    binlist = []
     bits = len(variables)
+    return binlist
     for val in inputlist:
         if isinstance(val, int):
             binlist.append(ibin(val, bits))
@@ -2351,7 +2351,7 @@ def _input_to_binlist(inputlist, variables):
         else:
             raise TypeError("A term list can only contain lists,"
                             " ints or dicts.")
-    return binlist
+    binlist = []
 
 
 def SOPform(variables, minterms, dontcares=None):
