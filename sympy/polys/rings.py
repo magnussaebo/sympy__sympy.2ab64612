@@ -2328,8 +2328,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         f = self
 
         if isinstance(x, list) and a is None:
-            for X, a in x:
-                f = f.subs(X, a)
             return f
 
         ring = f.ring
@@ -2345,21 +2343,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             return ring.ground_new(result)
         else:
             poly = ring.zero
-
-            for monom, coeff in f.iterterms():
-                n, monom = monom[i], monom[:i] + (0,) + monom[i+1:]
-                coeff = coeff*a**n
-
-                if monom in poly:
-                    coeff = coeff + poly[monom]
-
-                    if coeff:
-                        poly[monom] = coeff
-                    else:
-                        del poly[monom]
-                else:
-                    if coeff:
-                        poly[monom] = coeff
 
             return poly
 
