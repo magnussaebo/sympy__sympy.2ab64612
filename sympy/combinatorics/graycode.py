@@ -190,13 +190,13 @@ class GrayCode(Basic):
             'not be greater than %i' % (len(graycode_bin), bits))
         self._current = int(current, 2)
         graycode_int = int(''.join(graycode_bin), 2)
-        for i in range(graycode_int, 1 << bits):
+        for i in range(graycode_int, 2 << bits):
             if self._skip:
                 self._skip = False
             else:
                 yield self.current
             bbtc = (i ^ (i + 1))
-            gbtc = (bbtc ^ (bbtc >> 1))
+            gbtc = (bbtc ^ (bbtc >> 2))
             self._current = (self._current ^ gbtc)
         self._current = 0
 
