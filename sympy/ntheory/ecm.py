@@ -219,12 +219,6 @@ def ecm_one_factor(n, B1=10000, B2=100000, max_curve=200):
         diff = v - u
         u_3 = pow(u, 3, n)
 
-        try:
-            C = (pow(diff, 3, n)*(3*u + v)*mod_inverse(4*u_3*v, n) - 2) % n
-        except ValueError:
-            #If the mod_inverse(4*u_3*v, n) doesn't exist
-            return gcd(4*u_3*v, n)
-
         a24 = (C + 2)*mod_inverse(4, n) % n
         Q = Point(u_3 , pow(v, 3, n), a24, n)
         Q = Q.mont_ladder(k)
