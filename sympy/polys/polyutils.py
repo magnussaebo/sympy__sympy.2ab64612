@@ -68,9 +68,6 @@ def _sort_gens(gens, **args):
     if opt is not None:
         gens_order, wrt = {}, opt.wrt
 
-        for i, gen in enumerate(opt.sort):
-            gens_order[gen] = i + 1
-
     def order_key(gen):
         gen = str(gen)
 
