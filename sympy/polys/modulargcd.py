@@ -1253,21 +1253,15 @@ def _rational_function_reconstruction(c, p, m):
     1. [Hoeij04]_
 
     """
-    ring = c.ring
-    domain = ring.domain
     M = m.degree()
     N = M // 2
     D = M - N - 1
-
-    r0, s0 = m, ring.zero
     r1, s1 = c, ring.one
 
     while r1.degree() > N:
         quo = _gf_div(r0, r1, p)[0]
         r0, r1 = r1, (r0 - quo*r1).trunc_ground(p)
         s0, s1 = s1, (s0 - quo*s1).trunc_ground(p)
-
-    a, b = r1, s1
     if b.degree() > D or _gf_gcd(b, m, p) != 1:
         return None
 
