@@ -2274,9 +2274,6 @@ def diop_ternary_quadratic(eq, parameterize=False):
 
 def _diop_ternary_quadratic(_var, coeff):
 
-    x, y, z = _var
-    var = [x, y, z]
-
     # Equations of the form B*x*y + C*z*x + E*y*z = 0 and At least two of the
     # coefficients A, B, C are non-zero.
     # There are infinitely many solutions for the equation.
@@ -2323,24 +2320,19 @@ def _diop_ternary_quadratic(_var, coeff):
 
         else:
             var[0], var[1] = _var[1], _var[0]
-            y_0, x_0, z_0 = unpack_sol(_diop_ternary_quadratic(var, coeff))
 
     else:
         if coeff[x*y] or coeff[x*z]:
         # Apply the transformation x --> X - (B*y + C*z)/(2*A)
             A = coeff[x**2]
-            B = coeff[x*y]
             C = coeff[x*z]
             D = coeff[y**2]
             E = coeff[y*z]
             F = coeff[z**2]
 
-            _coeff = dict()
-
             _coeff[x**2] = 4*A**2
             _coeff[y**2] = 4*A*D - B**2
             _coeff[z**2] = 4*A*F - C**2
-            _coeff[y*z] = 4*A*E - 2*B*C
             _coeff[x*y] = 0
             _coeff[x*z] = 0
 
@@ -2359,10 +2351,6 @@ def _diop_ternary_quadratic(_var, coeff):
                     A = coeff[x**2]
                     E = coeff[y*z]
 
-                    b, a = _rational_pq(-E, A)
-
-                    x_0, y_0, z_0 = b, a, b
-
                 else:
                     # Ax**2 + E*y*z + F*z**2  = 0
                     var[0], var[2] = _var[2], _var[0]
@@ -2374,8 +2362,7 @@ def _diop_ternary_quadratic(_var, coeff):
                 y_0, x_0, z_0 = unpack_sol(_diop_ternary_quadratic(var, coeff))
 
         else:
-            # Ax**2 + D*y**2 + F*z**2 = 0, C may be zero
-            x_0, y_0, z_0 = unpack_sol(_diop_ternary_quadratic_normal(var, coeff))
+            pass
 
     if x_0 is None:
         return result
