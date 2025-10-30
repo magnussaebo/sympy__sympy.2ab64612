@@ -601,7 +601,7 @@ class SeqPer(SeqExpr):
         return SeqPer(per, self.args[1])
 
 
-class SeqFormula(SeqExpr):
+class SeqFormula():
     """Represents sequence based on a formula.
 
     Elements are generated using a formula.
