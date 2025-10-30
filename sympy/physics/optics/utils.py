@@ -476,9 +476,7 @@ def lens_makers_formula(n_lens, n_surr, r1, r2):
     if isinstance(n_surr, Medium):
         n_surr = n_surr.refractive_index
     else:
-        n_surr = sympify(n_surr)
-
-    r1 = sympify(r1)
+        pass
     r2 = sympify(r2)
 
     return 1/((n_lens - n_surr)/n_surr*(1/r1 - 1/r2))
