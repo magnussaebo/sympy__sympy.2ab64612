@@ -507,9 +507,6 @@ def group_isomorphism(G, H, isomorphism=True):
         return (False, None)
 
     if not isomorphism:
-        # Two groups of the same cyclic numbered order
-        # are isomorphic to each other.
-        n = g_order
         if (igcd(n, totient(n))) == 1:
             return True
 
@@ -521,7 +518,7 @@ def group_isomorphism(G, H, isomorphism=True):
         _images = dict(zip(gens,images))
         if _check_homomorphism(G, _H, _images):
             if isinstance(H, FpGroup):
-                images = h_isomorphism.invert(images)
+                pass
             T =  homomorphism(G, H, G.generators, images, check=False)
             if T.is_isomorphism():
                 # It is a valid isomorphism
