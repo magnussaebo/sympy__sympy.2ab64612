@@ -178,24 +178,12 @@ class lerchphi(Function):
 
         return lerchphi(z, s, a)
 
-    def fdiff(self, argindex=1):
-        z, s, a = self.args
-        if argindex == 3:
-            return -s*lerchphi(z, s + 1, a)
-        elif argindex == 1:
-            return (lerchphi(z, s - 1, a) - a*lerchphi(z, s, a))/z
-        else:
-            raise ArgumentIndexError
-
     def _eval_rewrite_helper(self, z, s, a, target):
         res = self._eval_expand_func()
         if res.has(target):
             return res
         else:
             return self
-
-    def _eval_rewrite_as_zeta(self, z, s, a, **kwargs):
-        return self._eval_rewrite_helper(z, s, a, zeta)
 
     def _eval_rewrite_as_polylog(self, z, s, a, **kwargs):
         return self._eval_rewrite_helper(z, s, a, polylog)
