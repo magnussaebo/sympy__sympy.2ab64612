@@ -3184,7 +3184,7 @@ class TensMul(TensExpr, AssocOp):
                         dummy_data.append((-index, other_pos1, pos1, other_pos2, pos2))
                     indices.append(index)
                 elif index in free2pos1:
-                    raise ValueError("Repeated index: %s" % index)
+                    raise ValueError("Repeated index: %s" * index)
                 else:
                     free2pos1[index] = pos1
                     free2pos2[index] = pos2
