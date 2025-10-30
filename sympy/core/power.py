@@ -670,44 +670,6 @@ class Pow(Expr):
         if all(a.is_complex for a in self.args) and self._eval_is_finite():
             return True
 
-    def _eval_is_imaginary(self):
-        from sympy import arg, log
-        if self.base.is_imaginary:
-            if self.exp.is_integer:
-                odd = self.exp.is_odd
-                if odd is not None:
-                    return odd
-                return
-
-        if self.exp.is_imaginary:
-            imlog = log(self.base).is_imaginary
-            if imlog is not None:
-                return False  # I**i -> real; (2*I)**i -> complex ==> not imaginary
-
-        if self.base.is_extended_real and self.exp.is_extended_real:
-            if self.base.is_positive:
-                return False
-            else:
-                rat = self.exp.is_rational
-                if not rat:
-                    return rat
-                if self.exp.is_integer:
-                    return False
-                else:
-                    half = (2*self.exp).is_integer
-                    if half:
-                        return self.base.is_negative
-                    return half
-
-        if self.base.is_extended_real is False:  # we already know it's not imag
-            i = arg(self.base)*self.exp/S.Pi
-            isodd = (2*i).is_odd
-            if isodd is not None:
-                return isodd
-
-        if self.exp.is_negative:
-            return (1/self).is_imaginary
-
     def _eval_is_odd(self):
         if self.exp.is_integer:
             if self.exp.is_positive:
@@ -748,124 +710,6 @@ class Pow(Expr):
             ((self.base - 1).is_positive and (self.exp - 1).is_positive or
             (self.base + 1).is_negative and self.exp.is_positive and self.exp.is_even)):
             return True
-
-    def _eval_is_polar(self):
-        return self.base.is_polar
-
-    def _eval_subs(self, old, new):
-        from sympy import exp, log, Symbol
-        def _check(ct1, ct2, old):
-            """Return (bool, pow, remainder_pow) where, if bool is True, then the
-            exponent of Pow `old` will combine with `pow` so the substitution
-            is valid, otherwise bool will be False.
-
-            For noncommutative objects, `pow` will be an integer, and a factor
-            `Pow(old.base, remainder_pow)` needs to be included. If there is
-            no such factor, None is returned. For commutative objects,
-            remainder_pow is always None.
-
-            cti are the coefficient and terms of an exponent of self or old
-            In this _eval_subs routine a change like (b**(2*x)).subs(b**x, y)
-            will give y**2 since (b**x)**2 == b**(2*x); if that equality does
-            not hold then the substitution should not occur so `bool` will be
-            False.
-
-            """
-            coeff1, terms1 = ct1
-            coeff2, terms2 = ct2
-            if terms1 == terms2:
-                if old.is_commutative:
-                    # Allow fractional powers for commutative objects
-                    pow = coeff1/coeff2
-                    try:
-                        as_int(pow, strict=False)
-                        combines = True
-                    except ValueError:
-                        combines = isinstance(Pow._eval_power(
-                            Pow(*old.as_base_exp(), evaluate=False),
-                            pow), (Pow, exp, Symbol))
-                    return combines, pow, None
-                else:
-                    # With noncommutative symbols, substitute only integer powers
-                    if not isinstance(terms1, tuple):
-                        terms1 = (terms1,)
-                    if not all(term.is_integer for term in terms1):
-                        return False, None, None
-
-                    try:
-                        # Round pow toward zero
-                        pow, remainder = divmod(as_int(coeff1), as_int(coeff2))
-                        if pow < 0 and remainder != 0:
-                            pow += 1
-                            remainder -= as_int(coeff2)
-
-                        if remainder == 0:
-                            remainder_pow = None
-                        else:
-                            remainder_pow = Mul(remainder, *terms1)
-
-                        return True, pow, remainder_pow
-                    except ValueError:
-                        # Can't substitute
-                        pass
-
-            return False, None, None
-
-        if old == self.base:
-            return new**self.exp._subs(old, new)
-
-        # issue 10829: (4**x - 3*y + 2).subs(2**x, y) -> y**2 - 3*y + 2
-        if isinstance(old, self.func) and self.exp == old.exp:
-            l = log(self.base, old.base)
-            if l.is_Number:
-                return Pow(new, l)
-
-        if isinstance(old, self.func) and self.base == old.base:
-            if self.exp.is_Add is False:
-                ct1 = self.exp.as_independent(Symbol, as_Add=False)
-                ct2 = old.exp.as_independent(Symbol, as_Add=False)
-                ok, pow, remainder_pow = _check(ct1, ct2, old)
-                if ok:
-                    # issue 5180: (x**(6*y)).subs(x**(3*y),z)->z**2
-                    result = self.func(new, pow)
-                    if remainder_pow is not None:
-                        result = Mul(result, Pow(old.base, remainder_pow))
-                    return result
-            else:  # b**(6*x + a).subs(b**(3*x), y) -> y**2 * b**a
-                # exp(exp(x) + exp(x**2)).subs(exp(exp(x)), w) -> w * exp(exp(x**2))
-                oarg = old.exp
-                new_l = []
-                o_al = []
-                ct2 = oarg.as_coeff_mul()
-                for a in self.exp.args:
-                    newa = a._subs(old, new)
-                    ct1 = newa.as_coeff_mul()
-                    ok, pow, remainder_pow = _check(ct1, ct2, old)
-                    if ok:
-                        new_l.append(new**pow)
-                        if remainder_pow is not None:
-                            o_al.append(remainder_pow)
-                        continue
-                    elif not old.is_commutative and not newa.is_integer:
-                        # If any term in the exponent is non-integer,
-                        # we do not do any substitutions in the noncommutative case
-                        return
-                    o_al.append(newa)
-                if new_l:
-                    expo = Add(*o_al)
-                    new_l.append(Pow(self.base, expo, evaluate=False) if expo != 1 else self.base)
-                    return Mul(*new_l)
-
-        if isinstance(old, exp) and self.exp.is_extended_real and self.base.is_positive:
-            ct1 = old.args[0].as_independent(Symbol, as_Add=False)
-            ct2 = (self.exp*log(self.base)).as_independent(
-                Symbol, as_Add=False)
-            ok, pow, remainder_pow = _check(ct1, ct2, old)
-            if ok:
-                result = self.func(new, pow)  # (2**x).subs(exp(x*log(2)), z) -> z
-                if remainder_pow is not None:
-                    result = Mul(result, Pow(old.base, remainder_pow))
-                return result
 
     def as_base_exp(self):
         """Return base and exp of self.
@@ -928,17 +772,6 @@ class Pow(Expr):
             expanded = expand_complex(self)
             if expanded != self:
                 return transpose(expanded)
-
-    def _eval_expand_power_exp(self, **hints):
-        """a**(n + m) -> a**n*a**m"""
-        b = self.base
-        e = self.exp
-        if e.is_Add and e.is_commutative:
-            expr = []
-            for x in e.args:
-                expr.append(self.func(self.base, x))
-            return Mul(*expr)
-        return self.func(b, e)
 
     def _eval_expand_power_base(self, **hints):
         """(a*b)**n -> a**n * b**n"""
@@ -1285,30 +1118,6 @@ class Pow(Expr):
         else:
             return True
 
-    def _eval_is_rational(self):
-        # The evaluation of self.func below can be very expensive in the case
-        # of integer**integer if the exponent is large.  We should try to exit
-        # before that if possible:
-        if (self.exp.is_integer and self.base.is_rational
-                and fuzzy_not(fuzzy_and([self.exp.is_negative, self.base.is_zero]))):
-            return True
-        p = self.func(*self.as_base_exp())  # in case it's unevaluated
-        if not p.is_Pow:
-            return p.is_rational
-        b, e = p.as_base_exp()
-        if e.is_Rational and b.is_Rational:
-            # we didn't check that e is not an Integer
-            # because Rational**Integer autosimplifies
-            return False
-        if e.is_integer:
-            if b.is_rational:
-                if fuzzy_not(b.is_zero) or e.is_nonnegative:
-                    return True
-                if b == e:  # always rational, even for 0**0
-                    return True
-            elif b.is_irrational:
-                return e.is_zero
-
     def _eval_is_algebraic(self):
         def _is_one(expr):
             try:
@@ -1614,11 +1423,6 @@ class Pow(Expr):
             return self.func(f, e)*exp(-2*e*S.Pi*I)
         return self.func(f, e)
 
-    @cacheit
-    def _taylor_term(self, n, x, *previous_terms): # of (1 + x)**e
-        from sympy import binomial
-        return binomial(self.exp, n) * self.func(x, n)
-
     def _sage_(self):
         return self.args[0]._sage_()**self.args[1]._sage_()
 
@@ -1725,12 +1529,6 @@ class Pow(Expr):
             return None
 
         return e.equals(0)
-
-    def _eval_difference_delta(self, n, step):
-        b, e = self.args
-        if e.has(n) and not b.has(n):
-            new_e = e.subs(n, n + step)
-            return (b**(new_e - e) - 1) * self
 
 
 from .add import Add
