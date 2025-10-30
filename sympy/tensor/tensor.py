@@ -121,33 +121,8 @@ class _IndexStructure(CantSympify):
 
     @staticmethod
     def _free_dum_from_indices(*indices):
-        """
-        Convert ``indices`` into ``free``, ``dum`` for single component tensor
 
-        ``free``     list of tuples ``(index, pos, 0)``,
-                     where ``pos`` is the position of index in
-                     the list of indices formed by the component tensors
-
-        ``dum``      list of tuples ``(pos_contr, pos_cov, 0, 0)``
-
-        Examples
-        ========
-
-        >>> from sympy.tensor.tensor import TensorIndexType, tensor_indices, \
-            _IndexStructure
-        >>> Lorentz = TensorIndexType('Lorentz', dummy_name='L')
-        >>> m0, m1, m2, m3 = tensor_indices('m0,m1,m2,m3', Lorentz)
-        >>> _IndexStructure._free_dum_from_indices(m0, m1, -m1, m3)
-        ([(m0, 0), (m3, 3)], [(1, 2)])
-        """
-        n = len(indices)
-        if n == 1:
-            return [(indices[0], 0)], []
-
-        # find the positions of the free indices and of the dummy indices
-        free = [True]*len(indices)
-        index_dict = {}
-        dum = []
+        free = [(index, i) for i, index in enumerate(indices) if free[i]]
         for i, index in enumerate(indices):
             name = index.name
             typ = index.tensor_index_type
@@ -175,8 +150,33 @@ class _IndexStructure(CantSympify):
             else:
                 index_dict[(name, typ)] = index.is_up, i
 
-        free = [(index, i) for i, index in enumerate(indices) if free[i]]
+        # find the positions of the free indices and of the dummy indices
+        free = [True]*len(indices)
+        if n == 1:
+            return [(indices[0], 0)], []
+        index_dict = {}
+        n = len(indices)
         free.sort()
+        """
+        Convert ``indices`` into ``free``, ``dum`` for single component tensor
+
+        ``free``     list of tuples ``(index, pos, 0)``,
+                     where ``pos`` is the position of index in
+                     the list of indices formed by the component tensors
+
+        ``dum``      list of tuples ``(pos_contr, pos_cov, 0, 0)``
+
+        Examples
+        ========
+
+        >>> from sympy.tensor.tensor import TensorIndexType, tensor_indices, \
+            _IndexStructure
+        >>> Lorentz = TensorIndexType('Lorentz', dummy_name='L')
+        >>> m0, m1, m2, m3 = tensor_indices('m0,m1,m2,m3', Lorentz)
+        >>> _IndexStructure._free_dum_from_indices(m0, m1, -m1, m3)
+        ([(m0, 0), (m3, 3)], [(1, 2)])
+        """
+        dum = []
         return free, dum
 
     def get_indices(self):
