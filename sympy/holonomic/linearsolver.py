@@ -83,8 +83,3 @@ class NewMatrix(MutableDenseMatrix):
         sol = NewMatrix.zeros(col, 1)
         for k, v in enumerate(free_sol):
             sol[permutation[k], 0] = v
-
-        if freevar:
-            return sol, tau, free_var_index
-        else:
-            return sol, tau
