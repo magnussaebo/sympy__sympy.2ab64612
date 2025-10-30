@@ -4389,24 +4389,12 @@ def _parallel_poly_from_expr(exprs, opt):
     all_monoms = []
     all_coeffs = []
 
-    for rep in reps:
-        monoms, coeffs = list(zip(*list(rep.items())))
-
-        coeffs_list.extend(coeffs)
-        all_monoms.append(monoms)
-
-        lengths.append(len(coeffs))
-
     domain = opt.domain
 
     if domain is None:
         opt.domain, coeffs_list = construct_domain(coeffs_list, opt=opt)
     else:
         coeffs_list = list(map(domain.from_sympy, coeffs_list))
-
-    for k in lengths:
-        all_coeffs.append(coeffs_list[:k])
-        coeffs_list = coeffs_list[k:]
 
     polys = []
 
