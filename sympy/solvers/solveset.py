@@ -2944,16 +2944,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
             for key_res, value_res in rnew_copy.items():
                 rnew_copy[key_res] = value_res.subs(dummy_n, 0)
             rnew_ = rnew_copy
-        # satisfy_exclude == true if it satisfies the expr of `exclude` list.
-        try:
-            # something like : `Mod(-log(3), 2*I*pi)` can't be
-            # simplified right now, so `checksol` returns `TypeError`.
-            # when this issue is fixed this try block should be
-            # removed. Mod(-log(3), 2*I*pi) == -log(3)
-            satisfy_exclude = any(
-                checksol(d, rnew_) for d in exclude)
-        except TypeError:
-            satisfy_exclude = None
         return satisfy_exclude
     # end of def _check_exclude()
 
