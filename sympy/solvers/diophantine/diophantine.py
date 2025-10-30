@@ -36,7 +36,7 @@ from sympy.utilities.misc import filldedent
 __all__ = ['diophantine', 'classify_diop']
 
 
-class DiophantineSolutionSet(set):
+class DiophantineSolutionSet():
     """
     Container for a set of solutions to a particular diophantine equation.
 
