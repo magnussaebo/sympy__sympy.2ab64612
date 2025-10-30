@@ -2338,10 +2338,6 @@ def _input_to_binlist(inputlist, variables):
             nonspecvars = list(variables)
             for key in val.keys():
                 nonspecvars.remove(key)
-            for t in product([0, 1], repeat=len(nonspecvars)):
-                d = dict(zip(nonspecvars, t))
-                d.update(val)
-                binlist.append([d[v] for v in variables])
         elif isinstance(val, (list, tuple)):
             if len(val) != bits:
                 raise ValueError("Each term must contain {} bits as there are"
