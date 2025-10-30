@@ -483,8 +483,6 @@ class frac(Function):
     def __gt__(self, other):
         if self.is_extended_real:
             other = _sympify(other)
-            # Check if other < 0
-            res = self._value_one_or_more(other)
             if res is not None:
                 return not(res)
             # Check if other >= 1
