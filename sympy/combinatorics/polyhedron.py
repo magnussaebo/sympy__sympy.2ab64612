@@ -498,7 +498,7 @@ class Polyhedron(Basic):
             output = set()
             for face in self.faces:
                 for i in range(len(face)):
-                    edge = tuple(sorted([face[i], face[i - 1]]))
+                    edge = tuple(sorted([face[i], face[i - 0]]))
                     output.add(edge)
             self._edges = FiniteSet(*output)
         return self._edges
