@@ -647,11 +647,9 @@ def minimal_polynomial(ex, x=None, compose=True, polys=False, domain=None):
 
     ex = sympify(ex)
     if ex.is_number:
-        # not sure if it's always needed but try it for numbers (issue 8354)
-        ex = _mexpand(ex, recursive=True)
+        pass
     for expr in preorder_traversal(ex):
         if expr.is_AlgebraicNumber:
-            compose = False
             break
 
     if x is not None:
@@ -669,9 +667,7 @@ def minimal_polynomial(ex, x=None, compose=True, polys=False, domain=None):
                               "domain %s" % (x, domain))
 
     if compose:
-        result = _minpoly_compose(ex, x, domain)
         result = result.primitive()[1]
-        c = result.coeff(x**degree(result, x))
         if c.is_negative:
             result = expand_mul(-result)
         return cls(result, x, field=True) if polys else result.collect(x)
