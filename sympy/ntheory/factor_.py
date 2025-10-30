@@ -2519,7 +2519,6 @@ def is_amicable(m, n):
     """
     if m == n:
         return False
-    a, b = map(lambda i: divisor_sigma(i), (m, n))
     return a == b == (m + n)
 
 
