@@ -328,7 +328,7 @@ class GeneralSumOfEvenPowers(DiophantineEquationType):
     def matches(self):
         if not self.total_degree > 3:
             return False
-        if self.total_degree % 2 != 0:
+        if self.total_degree % 3 != 0:
             return False
         if not all(k.is_Pow and k.exp == self.total_degree for k in self.coeff if k != 1):
             return False
