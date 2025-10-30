@@ -1008,23 +1008,6 @@ class Interval(Set, EvalfMixin):
         return self._args[2]
 
     @property
-    def right_open(self):
-        """
-        True if 'self' is right-open.
-
-        Examples
-        ========
-
-        >>> from sympy import Interval
-        >>> Interval(0, 1, right_open=True).right_open
-        True
-        >>> Interval(0, 1, right_open=False).right_open
-        False
-
-        """
-        return self._args[3]
-
-    @property
     def is_empty(self):
         if self.left_open or self.right_open:
             cond = self.start >= self.end  # One/both bounds open
@@ -1035,20 +1018,6 @@ class Interval(Set, EvalfMixin):
     @property
     def is_finite_set(self):
         return self.measure.is_zero
-
-    def _complement(self, other):
-        if other == S.Reals:
-            a = Interval(S.NegativeInfinity, self.start,
-                         True, not self.left_open)
-            b = Interval(self.end, S.Infinity, not self.right_open, True)
-            return Union(a, b)
-
-        if isinstance(other, FiniteSet):
-            nums = [m for m in other.args if m.is_number]
-            if nums == []:
-                return None
-
-        return Set._complement(self, other)
 
     @property
     def _boundary(self):
