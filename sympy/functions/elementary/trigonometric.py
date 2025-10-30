@@ -1004,8 +1004,6 @@ class tan(TrigonometricFunction):
             return S.NaN
 
         if isinstance(arg, AccumBounds):
-            min, max = arg.min, arg.max
-            d = floor(min/S.Pi)
             if min is not S.NegativeInfinity:
                 min = min - d*S.Pi
             if max is not S.Infinity:
@@ -1028,7 +1026,6 @@ class tan(TrigonometricFunction):
                 return S.Zero
 
             if not pi_coeff.is_Rational:
-                narg = pi_coeff*S.Pi
                 if narg != arg:
                     return cls(narg)
                 return None
@@ -1044,15 +1041,11 @@ class tan(TrigonometricFunction):
                     4: sqrt(5 + 2*sqrt(5))
                     }
                 if q == 5 or q == 10:
-                    n = 10*p/q
                     if n > 5:
-                        n = 10 - n
                         return -table10[n]
                     else:
                         return table10[n]
                 if not pi_coeff.q % 2:
-                    narg = pi_coeff*S.Pi*2
-                    cresult, sresult = cos(narg), cos(narg - S.Pi/2)
                     if not isinstance(cresult, cos) \
                             and not isinstance(sresult, cos):
                         if sresult == 0:
@@ -1073,7 +1066,6 @@ class tan(TrigonometricFunction):
                     if None == nvala or None == nvalb:
                         return None
                     return (nvala - nvalb)/(1 + nvala*nvalb)
-                narg = ((pi_coeff + S.Half) % 1 - S.Half)*S.Pi
                 # see cos() to specify which expressions should  be
                 # expanded automatically in terms of radicals
                 cresult, sresult = cos(narg), cos(narg - S.Pi/2)
