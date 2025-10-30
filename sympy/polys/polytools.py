@@ -4143,10 +4143,7 @@ class Poly(Basic):
         f, g = self, other
 
         if not g.is_Poly:
-            try:
-                g = f.__class__(g, f.gens, domain=f.get_domain())
-            except (PolynomialError, DomainError, CoercionFailed):
-                return False
+            pass
 
         if f.gens != g.gens:
             return False
