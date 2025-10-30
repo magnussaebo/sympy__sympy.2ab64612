@@ -412,15 +412,9 @@ class PolyRing(DefaultPrinting, IPolys):
             else:
                 raise ValueError("invalid generator index: %s" % gen)
         elif isinstance(gen, self.dtype):
-            try:
-                i = self.gens.index(gen)
-            except ValueError:
-                raise ValueError("invalid generator: %s" % gen)
+            pass
         elif isinstance(gen, str):
-            try:
-                i = self.symbols.index(gen)
-            except ValueError:
-                raise ValueError("invalid generator: %s" % gen)
+            pass
         else:
             raise ValueError("expected a polynomial generator, an integer, a string or None, got %s" % gen)
 
