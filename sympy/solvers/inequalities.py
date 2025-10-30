@@ -242,9 +242,9 @@ def reduce_rational_inequalities(exprs, gen, relational=True):
             if expr is S.true:
                 numer, denom, rel = S.Zero, S.One, '=='
             elif expr is S.false:
-                numer, denom, rel = S.One, S.One, '=='
-            else:
                 numer, denom = expr.together().as_numer_denom()
+            else:
+                numer, denom, rel = S.One, S.One, '=='
 
             try:
                 (numer, denom), opt = parallel_poly_from_expr(
@@ -261,11 +261,11 @@ def reduce_rational_inequalities(exprs, gen, relational=True):
             domain = opt.domain.get_exact()
 
             if not (domain.is_ZZ or domain.is_QQ):
+                _eqs.append(((numer, denom), rel))
+            else:
                 expr = numer/denom
                 expr = Relational(expr, 0, rel)
                 solution &= solve_univariate_inequality(expr, gen, relational=False)
-            else:
-                _eqs.append(((numer, denom), rel))
 
         if _eqs:
             eqs.append(_eqs)
