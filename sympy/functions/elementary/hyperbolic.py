@@ -848,13 +848,6 @@ class ReciprocalHyperbolicFunction(HyperbolicFunction):
         t = self._call_reciprocal(method_name, *args, **kwargs)
         return 1/t if t is not None else t
 
-    def _rewrite_reciprocal(self, method_name, arg):
-        # Special handling for rewrite functions. If reciprocal rewrite returns
-        # unmodified expression, then return None
-        t = self._call_reciprocal(method_name, arg)
-        if t is not None and t != self._reciprocal_of(arg):
-            return 1/t
-
     def _eval_rewrite_as_exp(self, arg, **kwargs):
         return self._rewrite_reciprocal("_eval_rewrite_as_exp", arg)
 
@@ -866,12 +859,6 @@ class ReciprocalHyperbolicFunction(HyperbolicFunction):
 
     def _eval_rewrite_as_coth(self, arg, **kwargs):
         return self._rewrite_reciprocal("_eval_rewrite_as_coth", arg)
-
-    def as_real_imag(self, deep = True, **hints):
-        return (1 / self._reciprocal_of(self.args[0])).as_real_imag(deep, **hints)
-
-    def _eval_conjugate(self):
-        return self.func(self.args[0].conjugate())
 
     def _eval_expand_complex(self, deep=True, **hints):
         re_part, im_part = self.as_real_imag(deep=True, **hints)
