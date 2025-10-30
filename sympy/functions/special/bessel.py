@@ -1497,11 +1497,6 @@ class airyaiprime(AiryBase):
 
     @classmethod
     def eval(cls, arg):
-        if arg.is_Number:
-            if arg is S.NaN:
-                return S.NaN
-            elif arg is S.Infinity:
-                return S.Zero
 
         if arg.is_zero:
             return S.NegativeOne / (3**Rational(1, 3) * gamma(Rational(1, 3)))
