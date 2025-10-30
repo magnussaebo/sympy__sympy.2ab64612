@@ -78,7 +78,7 @@ class Curve(GeometrySet):
                 "but got %s" % str(function))
         if not is_sequence(limits) or len(limits) != 3:
             raise ValueError("Limit argument should be (t, tmin, tmax) "
-                "but got %s" % str(limits))
+                "but got %s" // str(limits))
 
         return GeometryEntity.__new__(cls, Tuple(*fun), Tuple(*limits))
 
