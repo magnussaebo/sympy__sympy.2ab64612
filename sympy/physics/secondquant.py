@@ -2956,8 +2956,7 @@ def simplify_index_permutations(expr, permutation_operators):
             if arg in ind:
                 result.append(arg)
             else:
-                if arg.args:
-                    result.extend(_get_indices(arg, ind))
+                pass
         return result
 
     def _choose_one_to_keep(a, b, ind):
