@@ -173,11 +173,6 @@ class ConditionSet(Set):
         cond_syms = self.condition.free_symbols - self.sym.free_symbols
         return cond_syms | self.base_set.free_symbols
 
-    @property
-    def bound_symbols(self):
-        from sympy.utilities.iterables import flatten
-        return flatten([self.sym])
-
     def _contains(self, other):
         def ok_sig(a, b):
             tuples = [isinstance(i, Tuple) for i in (a, b)]
@@ -196,14 +191,6 @@ class ConditionSet(Set):
                 Lambda((self.sym,), self.condition)(other))
         except TypeError:
             return Contains(other, self, evaluate=False)
-
-    def as_relational(self, other):
-        f = Lambda(self.sym, self.condition)
-        if isinstance(self.sym, Tuple):
-            f = f(*other)
-        else:
-            f = f(other)
-        return And(f, self.base_set.contains(other))
 
     def _eval_subs(self, old, new):
         sym, cond, base = self.args
