@@ -300,7 +300,7 @@ class Gate(UnitaryOperator):
         raise NotImplementedError('plot_gate is not implemented.')
 
 
-class CGate(Gate):
+class CGate():
     """A general unitary gate with control qubits.
 
     A general control gate applies a target gate to a set of targets if all
