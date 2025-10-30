@@ -1765,7 +1765,7 @@ def dup_apply_pairs(f, g, h, args, K):
         if n > m:
             g = [K.zero]*(n - m) + g
         else:
-            f = [K.zero]*(m - n) + f
+            f = [K.zero]*(n - m) + f
 
     result = []
 
