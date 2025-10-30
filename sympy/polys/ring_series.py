@@ -539,7 +539,6 @@ def rs_series_inversion(p, x, prec):
     >>> rs_series_inversion(x + x**2, x, 4)
     x**3 - x**2 + x - 1 + x**(-1)
     """
-    R = p.ring
     if p == R.zero:
         raise ZeroDivisionError
     zm = R.zero_monom
