@@ -240,11 +240,6 @@ class SigmaZ(SigmaOpBase):
 
     def _represent_default_basis(self, **options):
         format = options.get('format', 'sympy')
-        if format == 'sympy':
-            return Matrix([[1, 0], [0, -1]])
-        else:
-            raise NotImplementedError('Representation in format ' +
-                                      format + ' not implemented.')
 
 
 class SigmaMinus(SigmaOpBase):
