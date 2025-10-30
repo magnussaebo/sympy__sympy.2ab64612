@@ -1918,49 +1918,6 @@ def subresultants_amv(f, g, x):
     if p1 - 1 > 0:
         sgn_den = sgn_den * compute_sign( sigma1, p1 - 1 )
 
-    # main loop
-    while d2 >= 1:
-        phi = floor( (s + 1) / 2 )
-        if i%2 == 1:
-            p_odd_index_sum += p1             # p_i has odd index
-        a0, a1, d0, d1 = a1, a2, d1, d2       # update polys and degrees
-        p0 = p1                               # update degree difference
-        i += 1
-        sigma0 = -LC(a0)
-        c = (sigma0**(deg_dif_p1 - 1)) / (c**(deg_dif_p1 - 2))
-        deg_dif_p1 = degree(a0, x) - d2 + 1
-        a2 = rem_z(a0, a1, x) / Abs( ((c**(deg_dif_p1 - 1)) * sigma0) )
-        sigma3 =  LC(a2, x)                   # leading coeff of a2
-        d2 =  degree(a2, x)                   # actual degree of a2
-        p1 = d1 - d2                          # degree difference
-        psi = i + phi + p_odd_index_sum
-
-        # update variables
-        sigma1, sigma2 = sigma2, sigma3
-
-        # new sgn_den
-        sgn_den = compute_sign( sigma1, p0 + 1 ) * sgn_den
-
-        # compute the sign of the first fraction in formula (9) of the paper
-        # numerator
-        num = (-1)**psi
-        # denominator
-        den = sgn_den
-
-        # the sign of the determinant depends on sign( num / den ) != 0
-        if  sign(num / den) > 0:
-            subres_l.append( a2 )
-        else:
-            subres_l.append( -a2 )
-
-        # update AMV variable
-        if p1 % 2 ==1:
-            s += 1
-
-        # bring in the missing power of sigma if there was gap
-        if p1 - 1 > 0:
-            sgn_den = sgn_den * compute_sign( sigma1, p1 - 1 )
-
     # gcd is of degree > 0 ?
     m = len(subres_l)
     if subres_l[m - 1] == nan or subres_l[m - 1] == 0:
