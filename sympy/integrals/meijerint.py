@@ -483,8 +483,6 @@ def _mul_as_two_parts(f):
     >>> list(ordered(_mul_as_two_parts(x*sin(x)*exp(x))))
     [(x, exp(x)*sin(x)), (x*exp(x), sin(x)), (x*sin(x), exp(x))]
     """
-
-    gs = _mul_args(f)
     if len(gs) < 2:
         return None
     if len(gs) == 2:
