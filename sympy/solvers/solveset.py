@@ -1261,8 +1261,6 @@ def _invert_modular(modterm, rhs, n, symbol):
             return _invert_modular(Mod(h, m), Mod(x_indep_term, m), n, symbol)
 
     if a.is_Pow:
-        # base**expo = a
-        base, expo = a.args
         if expo.has(symbol) and not base.has(symbol):
             # remainder -> solution independent of n of equation.
             # m, rhs are made coprime by dividing igcd(m, rhs)
@@ -1286,7 +1284,6 @@ def _invert_modular(modterm, rhs, n, symbol):
             return expo, ImageSet(Lambda(n, period*n + remainder), S.Naturals0)
         elif base.has(symbol) and not expo.has(symbol):
             try:
-                remainder_list = nthroot_mod(rhs, expo, m, all_roots=True)
                 if remainder_list == []:
                     return symbol, EmptySet
             except (ValueError, NotImplementedError):
