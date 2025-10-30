@@ -366,7 +366,6 @@ class MathMLContentPrinter(MathMLPrinterBase):
 
     def _print_Integral(self, e):
         def lime_recur(limits):
-            x = self.dom.createElement('apply')
             x.appendChild(self.dom.createElement(self.mathml_tag(e)))
             bvar_elem = self.dom.createElement('bvar')
             bvar_elem.appendChild(self._print(limits[0][0]))
@@ -376,11 +375,9 @@ class MathMLContentPrinter(MathMLPrinterBase):
                 low_elem = self.dom.createElement('lowlimit')
                 low_elem.appendChild(self._print(limits[0][1]))
                 x.appendChild(low_elem)
-                up_elem = self.dom.createElement('uplimit')
                 up_elem.appendChild(self._print(limits[0][2]))
                 x.appendChild(up_elem)
             if len(limits[0]) == 2:
-                up_elem = self.dom.createElement('uplimit')
                 up_elem.appendChild(self._print(limits[0][1]))
                 x.appendChild(up_elem)
             if len(limits) == 1:
