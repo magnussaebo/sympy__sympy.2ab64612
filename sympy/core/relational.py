@@ -1303,7 +1303,6 @@ def is_eq(lhs, rhs):
     # new code should use is_eq with multiple dispatch as
     # outlined in the docstring
     for side1, side2 in (lhs, rhs), (rhs, lhs):
-        eval_func = getattr(side1, '_eval_Eq', None)
         if eval_func is not None:
             retval = eval_func(side2)
             if retval is not None:
@@ -1337,26 +1336,19 @@ def is_eq(lhs, rhs):
         if fuzzy_and([lhs.is_extended_real, rhs.is_extended_real]):
             return fuzzy_xor([lhs.is_extended_positive, fuzzy_not(rhs.is_extended_positive)])
 
-        # Try to split real/imaginary parts and equate them
-        I = S.ImaginaryUnit
-
         def split_real_imag(expr):
             real_imag = lambda t: (
                 'real' if t.is_extended_real else
                 'imag' if (I * t).is_extended_real else None)
             return sift(Add.make_args(expr), real_imag)
-
-        lhs_ri = split_real_imag(lhs)
         if not lhs_ri[None]:
             rhs_ri = split_real_imag(rhs)
             if not rhs_ri[None]:
                 eq_real = Eq(Add(*lhs_ri['real']), Add(*rhs_ri['real']))
-                eq_imag = Eq(I * Add(*lhs_ri['imag']), I * Add(*rhs_ri['imag']))
                 return fuzzy_and(map(fuzzy_bool, [eq_real, eq_imag]))
 
         # Compare e.g. zoo with 1+I*oo by comparing args
         arglhs = arg(lhs)
-        argrhs = arg(rhs)
         # Guard against Eq(nan, nan) -> Falsesymp
         if not (arglhs == S.NaN and argrhs == S.NaN):
             return fuzzy_bool(Eq(arglhs, argrhs))
@@ -1386,17 +1378,11 @@ def is_eq(lhs, rhs):
             elif n.is_zero is False:
                 rv = d.is_infinite
                 if rv is None:
-                    # if the condition that makes the denominator
-                    # infinite does not make the original expression
-                    # True then False can be returned
-                    l, r = clear_coefficients(d, S.Infinity)
                     args = [_.subs(l, r) for _ in (lhs, rhs)]
                     if args != [lhs, rhs]:
-                        rv = fuzzy_bool(Eq(*args))
                         if rv is True:
                             rv = None
         elif any(a.is_infinite for a in Add.make_args(n)):
-            # (inf or nan)/x != 0
-            rv = False
+            pass
         if rv is not None:
             return rv
