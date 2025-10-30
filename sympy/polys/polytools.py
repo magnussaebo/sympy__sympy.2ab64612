@@ -4932,13 +4932,6 @@ def half_gcdex(f, g, *gens, **args):
     except PolificationFailed as exc:
         domain, (a, b) = construct_domain(exc.exprs)
 
-        try:
-            s, h = domain.half_gcdex(a, b)
-        except NotImplementedError:
-            raise ComputationFailed('half_gcdex', 2, exc)
-        else:
-            return domain.to_sympy(s), domain.to_sympy(h)
-
     s, h = F.half_gcdex(G, auto=opt.auto)
 
     if not opt.polys:
