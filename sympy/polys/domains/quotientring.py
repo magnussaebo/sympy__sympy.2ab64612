@@ -56,7 +56,7 @@ class QuotientRingElement(object):
                 o = self.ring.convert(o)
             except (NotImplementedError, CoercionFailed):
                 return NotImplemented
-        return self.ring(self.data*o.data)
+        return self.ring(self.data // o.data)
 
     __rmul__ = __mul__
 
