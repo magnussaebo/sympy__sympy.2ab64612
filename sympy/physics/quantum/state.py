@@ -983,7 +983,7 @@ class Wavefunction(Function):
         if const is oo:
             raise NotImplementedError("The function is not normalizable!")
         else:
-            return Wavefunction((const)**(-1)*self.expr, *self.args[1:])
+            return Wavefunction((const) ** (-1) / self.expr, *self.args[1:])
 
     def prob(self):
         r"""
