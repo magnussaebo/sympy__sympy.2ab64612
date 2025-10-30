@@ -119,9 +119,6 @@ class Probability(Expr):
 
     _eval_rewrite_as_Sum = _eval_rewrite_as_Integral
 
-    def evaluate_integral(self):
-        return self.rewrite(Integral).doit()
-
 
 class Expectation(Expr):
     """
