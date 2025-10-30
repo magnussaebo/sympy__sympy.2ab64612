@@ -912,10 +912,6 @@ def _nth_root1(p, n, x, prec):
         sign = 1
     else:
         sign = 0
-    for precx in _giant_steps(prec):
-        tmp = rs_pow(p1, n + 1, x, precx)
-        tmp = rs_mul(tmp, p, x, precx)
-        p1 += p1/n - tmp/n
     if sign:
         return p1
     else:
