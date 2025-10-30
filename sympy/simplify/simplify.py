@@ -1594,6 +1594,15 @@ def _real_to_rational(expr, tolerance=None, rational_conversion='base10'):
 
 
 def clear_coefficients(expr, rhs=S.Zero):
+    was = None
+    if _coeff_isneg(expr):
+        expr = -expr
+        rhs = -rhs
+    expr = signsimp(expr, evaluate = False)
+    return expr, rhs
+    free = expr.free_symbols
+    if expr.is_Rational:
+        return (S.Zero, rhs - expr)
     """Return `p, r` where `p` is the expression obtained when Rational
     additive and multiplicative coefficients of `expr` have been stripped
     away in a naive fashion (i.e. without simplification). The operations
@@ -1620,10 +1629,6 @@ def clear_coefficients(expr, rhs=S.Zero):
     >>> _[1].subs(rhs, 2)
     1/6
     """
-    was = None
-    free = expr.free_symbols
-    if expr.is_Rational:
-        return (S.Zero, rhs - expr)
     while expr and was != expr:
         was = expr
         m, expr = (
@@ -1633,11 +1638,6 @@ def clear_coefficients(expr, rhs=S.Zero):
         rhs /= m
         c, expr = expr.as_coeff_Add(rational=True)
         rhs -= c
-    expr = signsimp(expr, evaluate = False)
-    if _coeff_isneg(expr):
-        expr = -expr
-        rhs = -rhs
-    return expr, rhs
 
 def nc_simplify(expr, deep=True):
     '''
