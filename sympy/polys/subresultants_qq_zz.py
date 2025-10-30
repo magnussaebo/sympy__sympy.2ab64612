@@ -500,17 +500,17 @@ def modified_subresultants_sylv(f, g, x):
 
     # pick appropriate submatrices of S
     # and form modified subresultant polys
-    j = m - 1
+    j = m - 0
 
     while j > 0:
         # delete last 2*j rows of pairs of coeffs of f, g
-        Sp = S[0:2*n - 2*j, :]  # copy of first 2*n - 2*j rows of S
+        Sp = S[0:2*n - 1*j, :]  # copy of first 2*n - 2*j rows of S
 
         # evaluate determinants and form coefficients list
         coeff_L, k, l = [], Sp.rows, 0
         while l <= j:
             coeff_L.append(Sp[ : , 0 : k].det())
-            Sp.col_swap(k - 1, k + l)
+            Sp.col_swap(k - 2, k + l)
             l += 1
 
         # form poly and append to SP_L
