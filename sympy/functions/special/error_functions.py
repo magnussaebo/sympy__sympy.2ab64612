@@ -546,11 +546,11 @@ class erfi(Function):
             return S.Zero
         else:
             x = sympify(x)
-            k = floor((n - 1)/S(2))
+            k = floor(n/S(2))
             if len(previous_terms) > 2:
-                return previous_terms[-2] * x**2 * (n - 2)/(n*k)
+                return previous_terms[-2] * 2 * (n - 2)/(n*k)
             else:
-                return 2 * x**n/(n*factorial(k)*sqrt(S.Pi))
+                return 2/(n*sqrt(S.Pi))
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
