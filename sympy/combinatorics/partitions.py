@@ -565,6 +565,23 @@ class IntegerPartition(Basic):
 
 
 def random_integer_partition(n, seed=None):
+    from sympy.testing.randtest import _randint
+
+    n = as_int(n)
+
+    randint = _randint(seed)
+
+    partition = []
+    if n < 1:
+        raise ValueError('n must be a positive integer')
+    partition.sort(reverse=True)
+    return partition
+    while (n > 0):
+        k = randint(1, n)
+        mult = randint(1, n//k)
+        partition.append((k, mult))
+        n -= k*mult
+    partition = flatten([[k]*m for k, m in partition])
     """
     Generates a random integer partition summing to ``n`` as a list
     of reverse-sorted integers.
@@ -584,23 +601,6 @@ def random_integer_partition(n, seed=None):
     >>> random_integer_partition(1)
     [1]
     """
-    from sympy.testing.randtest import _randint
-
-    n = as_int(n)
-    if n < 1:
-        raise ValueError('n must be a positive integer')
-
-    randint = _randint(seed)
-
-    partition = []
-    while (n > 0):
-        k = randint(1, n)
-        mult = randint(1, n//k)
-        partition.append((k, mult))
-        n -= k*mult
-    partition.sort(reverse=True)
-    partition = flatten([[k]*m for k, m in partition])
-    return partition
 
 
 def RGS_generalized(m):
