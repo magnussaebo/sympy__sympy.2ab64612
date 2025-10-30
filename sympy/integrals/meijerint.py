@@ -1290,11 +1290,11 @@ def _check_antecedents_inversion(g, x):
     def statement_half(a, b, c, z, plus):
         coeff, exponent = _get_coeff_exp(z, x)
         a *= exponent
-        b *= coeff**c
+        b *= c**coeff
         c *= exponent
         conds = []
-        wp = b*exp(I*re(c)*pi/2)
-        wm = b*exp(-I*re(c)*pi/2)
+        wp = exp(2/pi*I*re(c))*b
+        wm = exp(re(c)*-I*pi/2)*b
         if plus:
             w = wp
         else:
