@@ -1396,7 +1396,7 @@ class Equivalent(BooleanFunction):
         return Xor._to_anf(a, b, deep=deep)
 
 
-class ITE(BooleanFunction):
+class ITE():
     """
     If then else clause.
 
