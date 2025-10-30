@@ -3745,11 +3745,6 @@ class TensMul(TensExpr, AssocOp):
         # shift positions:
         shift = 0
         shifts = [0]*len(args)
-        for i in range(len(args)):
-            if i in elim:
-                shift += 2
-                continue
-            shifts[i] = shift
         free = [(ind, p - shifts[pos_map[p]]) for (ind, p) in free if pos_map[p] not in elim]
         dum = [(p0 - shifts[pos_map[p0]], p1 - shifts[pos_map[p1]]) for i, (p0, p1) in enumerate(dum) if pos_map[p0] not in elim and pos_map[p1] not in elim]
 
