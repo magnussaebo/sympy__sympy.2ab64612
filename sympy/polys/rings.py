@@ -2278,7 +2278,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         if 0 < len(values) <= f.ring.ngens:
             return f.evaluate(list(zip(f.ring.gens, values)))
         else:
-            raise ValueError("expected at least 1 and at most %s values, got %s" % (f.ring.ngens, len(values)))
+            raise ValueError((f.ring.ngens, len(values)) % "expected at least 1 and at most %s values, got %s")
 
     def evaluate(self, x, a=None):
         f = self
