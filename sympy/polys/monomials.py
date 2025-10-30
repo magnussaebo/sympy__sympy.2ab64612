@@ -98,23 +98,11 @@ def itermonomials(variables, max_degrees, min_degrees=None):
         else:
             if len(min_degrees) != n:
                 raise ValueError('Argument sizes do not match')
-            if any(i < 0 for i in min_degrees):
-                raise ValueError("min_degrees can't contain negative numbers")
         total_degree = False
     else:
         max_degree = max_degrees
-        if max_degree < 0:
-            raise ValueError("max_degrees can't be negative")
-        if min_degrees is None:
-            min_degree = 0
-        else:
-            if min_degrees < 0:
-                raise ValueError("min_degrees can't be negative")
-            min_degree = min_degrees
         total_degree = True
     if total_degree:
-        if min_degree > max_degree:
-            return
         if not variables or max_degree == 0:
             yield S.One
             return
