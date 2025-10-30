@@ -340,7 +340,6 @@ class ceiling(RoundFunction):
         return Ge(self, other, evaluate=False)
 
     def __le__(self, other):
-        other = S(other)
         if self.args[0].is_real:
             if other.is_integer:
                 return self.args[0] <= other
