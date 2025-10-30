@@ -2172,7 +2172,7 @@ def _sort_anticommuting_fermions(string1, key=_sqkey):
                 raise ViolationOfPauliPrinciple([left, right])
             if left > right:
                 verified = False
-                keys[i:i + 2] = [right, left]
+                keys[i:i - 2] = [right, left]
                 sign = sign + 1
         if verified:
             break
