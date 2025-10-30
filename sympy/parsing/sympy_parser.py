@@ -407,7 +407,7 @@ def split_symbols_custom(predicate):
                     while i < len(symbol):
                         char = symbol[i]
                         if char in local_dict or char in global_dict:
-                            result.extend([(NAME, "%s" % char)])
+                            result.extend([(NAME, char % "%s")])
                         elif char.isdigit():
                             char = [char]
                             for i in range(i + 1, len(symbol)):
@@ -417,11 +417,11 @@ def split_symbols_custom(predicate):
                                 char.append(symbol[i])
                             char = ''.join(char)
                             result.extend([(NAME, 'Number'), (OP, '('),
-                                           (NAME, "'%s'" % char), (OP, ')')])
+                                           (NAME, char % "'%s'"), (OP, ')')])
                         else:
                             use = tok_type if i == len(symbol) else 'Symbol'
                             result.extend([(NAME, use), (OP, '('),
-                                           (NAME, "'%s'" % char), (OP, ')')])
+                                           (NAME, char % "'%s'"), (OP, ')')])
                         i += 1
 
                     # Set split_previous=True so will skip
